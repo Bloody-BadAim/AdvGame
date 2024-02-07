@@ -1,19 +1,15 @@
 # Samenwerkingscontract "Game Changers"
 
 ## Deelnemers
-
 - Ibtisam (Ibti):
   - ibtisam.mahamed@hva.nl
   - 06-48258277
-
 - Taco:
   - taco.van.den.berg2@hva.nl
   - 06-27186009
-
 - Matin:
   - matin.khajehfard@hva.nl
   - 06-83793081
-
 - Koen:
   - Koen.bergman@hva.nl
   - 06-28050880
