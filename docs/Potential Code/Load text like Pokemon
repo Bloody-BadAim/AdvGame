@@ -46,11 +46,14 @@
 <body>
     <div id="story">
         <p id="paragraph1"></p>
+        <br>
+        <br>
+        <p id="paragraph2"></p>
     </div>
-    <button id="speedUpButton">Speed Up</button>
+    <button id="speedUpButton">Load Entire Text</button>
 
     <script>
-        const storyParagraphs = [
+        const storyParagraphs1 = [
             "Once upon a time in a peaceful village nestled between the mountains and the sea...",
             "There lived a young trainer named Ash who dreamed of becoming a Pokémon Master.",
             "Every day, Ash would venture into the tall grass with his trusted Pikachu by his side...",
@@ -59,32 +62,49 @@
             "Until one day, they stood face to face with the legendary Pokémon, Mewtwo..."
         ];
 
-        const storyElement = document.getElementById('paragraph1');
-        let letterDelay = 50; // Initial delay between letters in milliseconds
+        const storyParagraphs2 = [
+            "In another realm, a knight named Arthur sought to retrieve the legendary Excalibur...",
+            "With his loyal companions by his side, Arthur faced trials and tribulations on his quest...",
+            "Through bravery and honor, Arthur proved himself worthy and claimed Excalibur from the stone...",
+            "With Excalibur in hand, Arthur became the rightful king, ushering in an era of prosperity and chivalry..."
+        ];
 
-        function displayText(text, index, callback) {
+        const storyElement1 = document.getElementById('paragraph1');
+        const storyElement2 = document.getElementById('paragraph2');
+        let letterDelay = 50; // Initial delay between letters in milliseconds
+        let timeoutID; // Variable to hold the timeout ID
+
+        function displayText(text, index, element, callback) {
             if (index < text.length) {
-                storyElement.textContent += text[index];
-                setTimeout(function() {
-                    displayText(text, index + 1, callback);
+                element.textContent += text[index];
+                timeoutID = setTimeout(function() {
+                    displayText(text, index + 1, element, callback);
                 }, letterDelay);
             } else {
-                setTimeout(callback, 1000); // Adjust the delay before displaying the next paragraph (in milliseconds) here
+                timeoutID = setTimeout(callback, 1000); // Adjust the delay before displaying the next paragraph (in milliseconds) here
             }
         }
 
         function displayStory() {
-            if (storyParagraphs.length > 0) {
-                const paragraph = storyParagraphs.shift();
-                displayText(paragraph, 0, displayStory);
+            clearTimeout(timeoutID); // Clear any ongoing timeout
+            if (storyParagraphs1.length > 0) {
+                const paragraph = storyParagraphs1.shift();
+                displayText(paragraph, 0, storyElement1, displayStory);
+            } else if (storyParagraphs2.length > 0) {
+                const paragraph = storyParagraphs2.shift();
+                displayText(paragraph, 0, storyElement2, displayStory);
             }
         }
 
-        function speedUpLoading() {
-            letterDelay = Math.max(letterDelay - 45, 10); // Decrease the delay by 10 milliseconds, but not below 10
+        function loadEntireText() {
+            clearTimeout(timeoutID); // Clear any ongoing timeout
+            const entireText1 = storyParagraphs1.join(' ');
+            const entireText2 = storyParagraphs2.join(' ');
+            storyElement1.textContent = entireText1;
+            storyElement2.textContent = entireText2;
         }
 
-        document.getElementById('speedUpButton').addEventListener('click', speedUpLoading);
+        document.getElementById('speedUpButton').addEventListener('click', loadEntireText);
 
         displayStory();
     </script>
