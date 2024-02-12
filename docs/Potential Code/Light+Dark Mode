@@ -10,6 +10,11 @@
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
   }
   
   /* Light mode styles */
@@ -24,97 +29,61 @@
     color: #f0f0f0;
   }
 
-  .toggle-container {
-    position: fixed;
-    top: 20px;
-    right: 20px;
+  .mode-buttons {
+    display: flex;
+    margin-bottom: 20px;
   }
 
-  .toggle-label {
-    display: inline-block;
+  .mode-button {
     margin-right: 10px;
     font-size: 16px;
-  }
-
-  .toggle-checkbox {
-    display: inline-block;
-    position: relative;
-    width: 50px;
-    height: 26px;
-    border-radius: 13px;
-    background-color: #ccc;
-  }
-
-  .toggle-checkbox input[type="checkbox"] {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-
-  .toggle-slider {
-    position: absolute;
+    padding: 8px 12px;
+    border-radius: 5px;
     cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+  }
+
+  .light-button {
     background-color: #fff;
-    border-radius: 13px;
-    transition: .4s;
+    color: #333;
   }
 
-  .toggle-slider:before {
-    position: absolute;
-    content: "";
-    height: 20px;
-    width: 20px;
-    left: 3px;
-    bottom: 3px;
-    background-color: #999;
-    border-radius: 50%;
-    transition: .4s;
+  .dark-button {
+    background-color: #333;
+    color: #fff;
   }
 
-  input[type="checkbox"]:checked + .toggle-slider {
-    background-color: #2196F3;
-  }
-
-  input[type="checkbox"]:checked + .toggle-slider:before {
-    transform: translateX(24px);
+  .info-text {
+    font-size: 14px;
+    text-align: center;
   }
 </style>
 </head>
 <body class="light-mode">
-  <div class="toggle-container">
-    <span class="toggle-label">Dark Mode</span>
-    <label class="toggle-checkbox">
-      <input type="checkbox" id="mode-toggle">
-      <span class="toggle-slider"></span>
-    </label>
+  <div class="mode-buttons">
+    <button class="mode-button light-button" onclick="setLightMode()">Light Mode</button>
+    <button class="mode-button dark-button" onclick="setDarkMode()">Dark Mode</button>
   </div>
 
+  <p class="info-text">Matin is erg goed in coderen en is op zoek naar een vriendin door middel van First Dates.</p>
+
   <script>
-    const toggleSwitch = document.querySelector('#mode-toggle');
+    function setLightMode() {
+      document.body.classList.remove('dark-mode');
+      document.body.classList.add('light-mode');
+      localStorage.setItem('theme', 'light-mode');
+    }
+
+    function setDarkMode() {
+      document.body.classList.remove('light-mode');
+      document.body.classList.add('dark-mode');
+      localStorage.setItem('theme', 'dark-mode');
+    }
+
     const currentTheme = localStorage.getItem('theme');
 
     if (currentTheme) {
       document.body.classList.toggle(currentTheme);
-      if (currentTheme === 'dark-mode') {
-        toggleSwitch.checked = true;
-      }
     }
-
-    function switchTheme(e) {
-      if (e.target.checked) {
-        document.body.classList.add('dark-mode');
-        localStorage.setItem('theme', 'dark-mode');
-      } else {
-        document.body.classList.remove('dark-mode');
-        localStorage.setItem('theme', 'light-mode');
-      }
-    }
-
-    toggleSwitch.addEventListener('change', switchTheme);
   </script>
 </body>
 </html>
