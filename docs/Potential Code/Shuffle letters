@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shuffled Labyrinth Header</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+  .letter {
+    display: inline-block;
+    font-size: 44px;
+    color: #333;
+    margin: 0 10px; /* Use this to adjust the space in between letters */
+    margin-top: 200px;
+  }
+
+  
+</style>
+</head>
+<body>
+  <div id="randomWord"></div>
+  <script>
+    // Function to shuffle the letters of a word
+    function shuffleWord(word) {
+      var shuffledWord = '';
+      word = word.split('');
+      while (word.length > 0) {
+        shuffledWord += word.splice(word.length * Math.random() << 0, 1);
+      }
+      return shuffledWord;
+    }
+
+    // Get the element where the letters will be displayed, the word that has to be shuffled and shuffle each letter
+    var wordContainer = document.getElementById("randomWord");
+    var word = "labyrinth";
+    var shuffledWord = shuffleWord(word);
+
+    // Display each letter separately
+    for (var i = 0; i < shuffledWord.length; i++) {
+      var letterSpan = document.createElement("span");
+      letterSpan.textContent = shuffledWord[i];
+      letterSpan.classList.add("letter");
+      wordContainer.appendChild(letterSpan);
+    }
+  </script>
+</body>
+</html>
