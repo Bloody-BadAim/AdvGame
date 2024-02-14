@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Equations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .correct {
+            color: green;
+        }
+        .incorrect {
+            color: red;
+        }
+        #gameOverMessage {
+            font-size: 36px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h2>Math Equations</h2>
+    <div id="equation"></div>
+    <input type="text" id="userAnswer">
+    <button id="startButton" onclick="startGame()">Start</button>
+    <h3 id="answerFeedback"></h3>
+    <div id="timer">30s</div>
+    <div id="gameOverMessage"></div>
+    <div id="stats" style="display: none;">
+        <p>Correct Answers: <span id="correctCount">0</span></p>
+        <p>Remaining Questions: <span id="remainingCount">10</span></p>
+    </div>
+
+    <script>
+        var correctCount = 0;
+        var remainingCount = 10;
+        var timer;
+        
+        // Function to start the game
+        function startGame() {
+            document.getElementById('startButton').style.display = 'none';
+            document.getElementById('stats').style.display = 'block';
+            displayEquation();
+            startTimer();
+        }
+        
+        // Start the timer
+        function startTimer() {
+            var timeLeft = 30;
+            timer = setInterval(function() {
+                if (timeLeft <= 0 || correctCount === 10) {
+                    clearInterval(timer);
+                    if (correctCount === 10) {
+                        document.getElementById('gameOverMessage').textContent = 'YOU HAVE MADE IT UP THE LADDER';
+                        document.getElementById('gameOverMessage').style.color = 'green';
+                        document.getElementById('gameOverMessage').style.display = 'block';
+                        document.getElementById('equation').style.display = 'none';
+                        document.getElementById('userAnswer').style.display = 'none';
+                        document.getElementById('answerFeedback').style.display = 'none';
+                        document.getElementById('timer').style.display = 'none';
+                        document.getElementById('stats').style.display = 'none';
+                    } else {
+                        document.getElementById('gameOverMessage').textContent = 'YOU FELL DOWN THE LADDER';
+                        document.getElementById('gameOverMessage').style.color = 'red';
+                        document.getElementById('gameOverMessage').style.display = 'block';
+                        document.getElementById('equation').style.display = 'none';
+                        document.getElementById('userAnswer').style.display = 'none';
+                        document.getElementById('answerFeedback').style.display = 'none';
+                        document.getElementById('timer').style.display = 'none';
+                        document.getElementById('stats').style.display = 'none';
+                    }
+                } else {
+                    document.getElementById('timer').textContent = timeLeft + " seconds remaining";
+                    timeLeft--;
+                }
+            }, 1000);
+        }
+
+        // Function to generate a random integer between min and max (inclusive)
+        function getRandomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        // Function to generate a random math equation
+        function generateEquation() {
+            var num1 = getRandomInt(1, 10);
+            var num2 = getRandomInt(1, 10);
+            var operator = ['+', '-', '*', ][getRandomInt(0, 2)];
+
+            var equationString = num1 + " " + operator + " " + num2;
+            var answer = eval(equationString);
+
+            return {
+                equation: equationString,
+                answer: answer
+            };
+        }
+
+        // Function to display a new math equation
+        function displayEquation() {
+            var equation = generateEquation();
+            document.getElementById('equation').textContent = equation.equation;
+            document.getElementById('userAnswer').value = ''; // Clear the input field
+            document.getElementById('userAnswer').focus(); // Focus on the input field
+            document.getElementById('userAnswer').setAttribute('data-answer', equation.answer); // Store the correct answer as a data attribute
+            document.getElementById('remainingCount').textContent = remainingCount;
+        }
+
+        // Function to check the user's answer
+        function checkAnswer() {
+            var userAnswer = parseFloat(document.getElementById('userAnswer').value);
+            var correctAnswer = parseFloat(document.getElementById('userAnswer').getAttribute('data-answer'));
+            var answerFeedback = document.getElementById('answerFeedback');
+
+            if (!isNaN(userAnswer)) {
+                if (userAnswer === correctAnswer) {
+                    answerFeedback.textContent = 'Correct!';
+                    answerFeedback.className = 'correct';
+                    correctCount++;
+                    remainingCount--;
+                    document.getElementById('correctCount').textContent = correctCount;
+                    displayEquation();
+                    if (correctCount === 10) {
+                        clearInterval(timer);
+                        document.getElementById('gameOverMessage').textContent = 'YOU HAVE MADE IT UP THE LADDER';
+                        document.getElementById('gameOverMessage').style.color = 'green';
+                        document.getElementById('gameOverMessage').style.display = 'block';
+                        document.getElementById('equation').style.display = 'none';
+                        document.getElementById('userAnswer').style.display = 'none';
+                        document.getElementById('answerFeedback').style.display = 'none';
+                        document.getElementById('timer').style.display = 'none';
+                        document.getElementById('stats').style.display = 'none';
+                    }
+                } else {
+                    answerFeedback.textContent = 'Incorrect. Try again.';
+                    answerFeedback.className = 'incorrect';
+                    clearInterval(timer);
+                    document.getElementById('gameOverMessage').textContent = 'YOU FELL DOWN THE LADDER';
+                    document.getElementById('gameOverMessage').style.color = 'red';
+                    document.getElementById('gameOverMessage').style.display = 'block';
+                    document.getElementById('equation').style.display = 'none';
+                    document.getElementById('userAnswer').style.display = 'none';
+                    document.getElementById('answerFeedback').style.display = 'none';
+                    document.getElementById('timer').style.display = 'none';
+                    document.getElementById('stats').style.display = 'none';
+                }
+            } else {
+                answerFeedback.textContent = 'Please enter a valid number.';
+                answerFeedback.className = 'incorrect';
+            }
+        }
+
+        // Display the first equation when the page loads
+        // displayEquation();
+
+        // Add event listener to input field to submit answer on "Enter"
+        document.getElementById("userAnswer").addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                checkAnswer();
+            }
+        });
+    </script>
+</body>
+</html>
