@@ -14,6 +14,25 @@
         .incorrect {
             color: red;
         }
+        .difficultyButton {
+            border: none;
+            outline: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        .difficultyButton:focus {
+            outline: none;
+        }
+        .difficultyButton.easy {
+            background-color: transparent;
+            border: 2px solid green;
+        }
+        .difficultyButton.hard {
+            background-color: transparent;
+            border: 2px solid red;
+        }
         #gameOverMessage {
             font-size: 36px;
             display: none;
@@ -25,6 +44,8 @@
     <div id="equation"></div>
     <input type="text" id="userAnswer">
     <button id="startButton" onclick="startGame()">Start</button>
+    <button class="difficultyButton easy" onclick="setDifficulty('easy')">Easy</button>
+    <button class="difficultyButton hard" onclick="setDifficulty('hard')">Hard</button>
     <h3 id="answerFeedback"></h3>
     <div id="timer">30s</div>
     <div id="gameOverMessage"></div>
@@ -34,11 +55,24 @@
     </div>
 
     <script>
+        var difficulty = 'easy';
+
+        function setDifficulty(diff) {
+            difficulty = diff;
+            var buttons = document.querySelectorAll('.difficultyButton');
+            buttons.forEach(button => {
+                button.classList.remove('easy');
+                button.classList.remove('hard');
+                if (button.textContent.toLowerCase() === diff) {
+                    button.classList.add(diff);
+                }
+            });
+        }
+
         var correctCount = 0;
         var remainingCount = 10;
         var timer;
         
-        // Function to start the game
         function startGame() {
             document.getElementById('startButton').style.display = 'none';
             document.getElementById('stats').style.display = 'block';
@@ -46,7 +80,6 @@
             startTimer();
         }
         
-        // Start the timer
         function startTimer() {
             var timeLeft = 30;
             timer = setInterval(function() {
@@ -72,22 +105,27 @@
                         document.getElementById('stats').style.display = 'none';
                     }
                 } else {
-                    document.getElementById('timer').textContent = timeLeft + " seconds remaining";
+                    document.getElementById('timer').textContent = timeLeft + "s";
                     timeLeft--;
                 }
             }, 1000);
         }
 
-        // Function to generate a random integer between min and max (inclusive)
         function getRandomInt(min, max) {
             return Math.floor(Math.random() * (max - min + 1)) + min;
         }
-
-        // Function to generate a random math equation
+        //Verander hier de potentiele getallen
         function generateEquation() {
-            var num1 = getRandomInt(1, 10);
-            var num2 = getRandomInt(1, 20);
-            var operator = ['+', '-', '*', ][getRandomInt(0, 2)];
+            var num1, num2;
+            if (difficulty === 'easy') {
+                num1 = getRandomInt(1, 10);
+                num2 = getRandomInt(1, 10);
+            } else if (difficulty === 'hard') {
+                num1 = getRandomInt(10, 20);
+                num2 = getRandomInt(1, 20);
+            }
+
+            var operator = ['+', '-', '*'][getRandomInt(0, 2)];
 
             var equationString = num1 + " " + operator + " " + num2;
             var answer = eval(equationString);
@@ -98,17 +136,15 @@
             };
         }
 
-        // Function to display a new math equation
         function displayEquation() {
             var equation = generateEquation();
             document.getElementById('equation').textContent = equation.equation;
-            document.getElementById('userAnswer').value = ''; // Clear the input field
-            document.getElementById('userAnswer').focus(); // Focus on the input field
-            document.getElementById('userAnswer').setAttribute('data-answer', equation.answer); // Store the correct answer as a data attribute
+            document.getElementById('userAnswer').value = ''; 
+            document.getElementById('userAnswer').focus(); 
+            document.getElementById('userAnswer').setAttribute('data-answer', equation.answer); 
             document.getElementById('remainingCount').textContent = remainingCount;
         }
 
-        // Function to check the user's answer
         function checkAnswer() {
             var userAnswer = parseFloat(document.getElementById('userAnswer').value);
             var correctAnswer = parseFloat(document.getElementById('userAnswer').getAttribute('data-answer'));
@@ -152,10 +188,6 @@
             }
         }
 
-        // Display the first equation when the page loads
-        // displayEquation();
-
-        // Add event listener to input field to submit answer on "Enter"
         document.getElementById("userAnswer").addEventListener("keydown", function(event) {
             if (event.key === "Enter") {
                 event.preventDefault();
