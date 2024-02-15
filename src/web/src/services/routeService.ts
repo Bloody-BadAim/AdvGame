@@ -1,0 +1,46 @@
+import { GameObjectFormResult } from "@shared/gameObjectFormResult";
+
+export async function updateGameObjectDetails(formData: GameObjectFormResult): Promise<boolean> {
+    try {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}gameobject/update-details`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+        });
+
+        if (response.ok) {
+            return true;
+        } else {
+            console.error("Failed to update game object details", await response.text(), response.status);
+            return false;
+        }
+    } catch (error) {
+        console.error("Error updating game object details:", error);
+        return false;
+    }
+}
+
+export async function addGameObject(formData: GameObjectFormResult): Promise<boolean> {
+    try {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}gameobject/add`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+        });
+   
+        if (response.ok) {
+            return true;
+        } else {
+            console.error("Failed to add game object", await response.text(), response.status);
+            return false;
+        }
+    } catch (error) {
+        console.error("Error adding game object:", error);
+        return false;
+    }
+    
+}
