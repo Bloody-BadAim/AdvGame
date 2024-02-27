@@ -14,12 +14,13 @@ Zodra dit allemaal toegevoegd is kan het testen beginnen.
 
 ## Stappen
 [Geef hier aan welke de tester moet uitvoeren.]
-1. [Eerste stap: ]
-2. [Tweede stap: ]
-3. [Derde stap: ]
+1. [Als eerst moet de gebruiker op zoek gaan naar de rots. Deze ligt ergens verstopt in het bos. ]
+2. [Als de gebruiker de rots heeft gevonden moet de rots opgepakt worden zodat die in de inventaris komt en meegenomen kan worden.]
+3. [De laatste stap is de functies van de rots oplossen zodat je meer antwoorden krijgt over de puzzel en je door kan gaan naar het volgende deel.]
 
 ## Verwachte Resultaat
-[Geef hier aan wat er verwacht wordt nadat de stappen zijn uitgevoerd.]
+[ De ideale uitkomst zou zijn dat de gebruiker de rots oppakt in de inventaris. Nadat de gebruker dit heeft gedaan raadsels krijgt uit de rots wat voor meer antwoorden voor de puzzel zorgt. Als alles is opgelost mag de gebruiker door naar de volgende kamer.
+]
 
 ## Testgegevens
 - [Geef hier eventuele specifieke testgegevens aan die nodig zijn voor de testcase zoals inloggegevens.]
