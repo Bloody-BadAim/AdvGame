@@ -7,7 +7,10 @@
 ]
 
 ## Voorwaarden
-[Geef hier aan welke eventuele voorwaarden die moeten worden voldaan voordat de testcase kan worden uitgevoerd.]
+[ De voorwaarden die voldaan moeten zijn, is dat de rots als item toegevoegd moet zijn aan de kamer. De rots heeft functies 
+waarmee je stukjes van de puzzel om moet kunnen lossen. Ook moet je als gebruiker de rots op kunnen pakken of erop kunnen klikken.
+Zodra dit allemaal toegevoegd is kan het testen beginnen.
+]
 
 ## Stappen
 [Geef hier aan welke de tester moet uitvoeren.]
