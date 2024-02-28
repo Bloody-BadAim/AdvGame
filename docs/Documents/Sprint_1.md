@@ -24,4 +24,6 @@ Het is moeilijk om je aan een planning te houden als de taken niet verdeeld zijn
 
 - **Taco**: Net als Matin is Taco deze sprint verantwoordelijk voor het leveren van twee pagina’s: de settings-pagina en de andere kamer. 
 
-Ook is het aan Matin en Taco de taak om ervoor te zorgen dat ze de game-engine zo goed begrijpen dat ze eventuele vragen van Ibti en Koen kunnen beantwoorden. De planning van Sprint 1 richt zich op doelgerichtheid en taakverdeling om zo de sprint zo succesvol mogelijk af te ronden. Om dit te realiseren heeft elk teamlid eigen taken gekregen die afgerond moeten worden maar wij vinden het geen enkel probleem als er hulp nodig is van andere teamleden. Communicatie staat net zoals afgelopen sprint weer centraal.
+Ook is het aan Matin en Taco de taak om ervoor te zorgen dat ze de game-engine zo goed begrijpen dat ze eventuele vragen van Ibti en Koen kunnen beantwoorden. 
+
+De planning van Sprint 1 richt zich op doelgerichtheid en taakverdeling om zo de sprint zo succesvol mogelijk af te ronden. Om dit te realiseren heeft elk teamlid eigen taken gekregen die afgerond moeten worden maar wij vinden het geen enkel probleem als er hulp nodig is van andere teamleden. Communicatie staat net zoals afgelopen sprint weer centraal.
