@@ -42,5 +42,20 @@ export async function addGameObject(formData: GameObjectFormResult): Promise<boo
         console.error("Error adding game object:", error);
         return false;
     }
+
     
+}
+
+
+export async function fetchAllGameObjects(): Promise<any[]> {
+    try {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}gameobjects`);
+        if (!response.ok) {
+            throw new Error("Network response was not ok");
+        }
+        return await response.json();
+    } catch (error) {
+        console.error("Could not fetch game objects:", error);
+        return [];
+    }
 }

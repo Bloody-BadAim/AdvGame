@@ -139,5 +139,22 @@ export class GameObjectController {
             }
         }
     }
+
+    public async fetchAllGameObjects(_req: Request, res: Response): Promise<void> {
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            const fetchAllSql: string = "SELECT * FROM gameobject";
+            const [gameObjects]: any = await connection.execute(fetchAllSql);
     
+            res.status(200).json(gameObjects);
+        } catch (error) {
+            console.error("Failed to fetch GameObjects:", error);
+            res.status(500).send("Failed to fetch GameObjects.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
 }

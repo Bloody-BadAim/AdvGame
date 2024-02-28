@@ -1,12 +1,13 @@
 import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
+import { fetchAllGameObjects } from "../services/routeService";
+
 
 interface GameObject {
     alias: string;
     name: string;
     description: string;
     type: string;
-    // Include any other properties that GameObject may have
 }
 
 @customElement("gameobject-overview")
@@ -59,14 +60,6 @@ export class GameObjectOverview extends LitElement {
     }
 
     public async fetchGameObjects(): Promise<void> {
-        try {
-            const response: Response = await fetch("/gameobjects");
-            if (!response.ok) {
-                throw new Error("Network response was not ok");
-            }
-            this.gameObjects = await response.json();
-        } catch (error) {
-            console.error("Could not fetch game objects:", error);
-        }
+        this.gameObjects = await fetchAllGameObjects();
     }
 }
