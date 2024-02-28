@@ -7,4 +7,5 @@ const gameObjectController:any = new GameObjectController();
 router.post("/gameobject/add", gameObjectController.addGameObject.bind(gameObjectController));
 router.post("/gameobject/update-details", gameObjectController.updateGameObjectDetails.bind(gameObjectController));
 
+
 export { router };
