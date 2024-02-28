@@ -157,4 +157,48 @@ export class GameObjectController {
             }
         }
     }
+    public async deleteGameObject(req: Request, res: Response): Promise<void> {
+        const { id } = req.params; // Assuming you're sending the ID as a URL parameter
+    
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            await connection.beginTransaction();
+    
+            const deleteSql: string = "DELETE FROM gameobject WHERE id = ?";
+            await connection.execute(deleteSql, [id]);
+    
+            await connection.commit();
+            res.status(204).send();
+        } catch (error) {
+            console.error("Failed to delete GameObject:", error);
+            res.status(500).send("Failed to delete GameObject.");
+            if (connection) {
+                await connection.rollback();
+                await connection.release();
+            }
+        }
+    }
+
+    public async updateGameObject(req: Request, res: Response): Promise<void> {
+        const { id, alias, name, description } = req.body;
+        const parameters: any[] = [alias, name, description, id].map(param => param === undefined ? null : param);
+    
+        let connection: any = null;
+        try {
+            connection = await getConnection();
+            const updateSql: string = "UPDATE gameobject SET alias = ?, name = ?, description = ? WHERE id = ?";
+            await connection.execute(updateSql, parameters);
+            res.status(200).send({ message: "GameObject updated successfully" });
+        } catch (error) {
+            console.error("Failed to update GameObject:", error);
+            res.status(500).send("Failed to update GameObject.");
+        } finally {
+            if (connection) {
+                await connection.release();
+            }
+        }
+    }
+    
+    
 }

@@ -13,6 +13,7 @@ export async function updateGameObjectDetails(formData: GameObjectFormResult): P
         if (response.ok) {
             return true;
         } else {
+            // Log or inspect the response for more details
             console.error("Failed to update game object details", await response.text(), response.status);
             return false;
         }
@@ -21,6 +22,7 @@ export async function updateGameObjectDetails(formData: GameObjectFormResult): P
         return false;
     }
 }
+
 
 export async function addGameObject(formData: GameObjectFormResult): Promise<boolean> {
     try {
@@ -57,5 +59,34 @@ export async function fetchAllGameObjects(): Promise<any[]> {
     } catch (error) {
         console.error("Could not fetch game objects:", error);
         return [];
+    }
+}
+
+export async function deleteGameObjectById(id: number): Promise<boolean> {
+    try {
+        const response : Response= await fetch(`${viteConfiguration.API_URL}gameobject/${id}`, {
+            method: "DELETE",
+        });
+        return response.ok;
+    } catch (error) {
+        console.error("Error deleting GameObject:", error);
+        return false;
+    }
+}
+
+export async function updateGameObject(formData: any): Promise<boolean> { // Replace 'any' with your actual type
+    try {
+        const response: Response = await fetch(`${viteConfiguration.API_URL}gameobject/update`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(formData),
+        });
+
+        return response.ok;
+    } catch (error) {
+        console.error("Error updating game object:", error);
+        return false;
     }
 }
