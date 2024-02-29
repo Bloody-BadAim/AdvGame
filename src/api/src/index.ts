@@ -1,7 +1,7 @@
 import express, { Express } from "express";
 import { config } from "dotenv";
 import cors from "cors";
-import { router } from "./routes"; // Ensure this path matches where you define your router
+import { router } from "./routes";
 
 export const app: Express = express();
 

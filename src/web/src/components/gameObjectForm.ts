@@ -2,8 +2,7 @@ import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import "./inputComponent";
 import { GameObjectFormResult } from "@shared/gameObjectFormResult";
-import { addGameObject, updateGameObjectDetails } from "../services/routeService"; // Assume updateGameObjectDetails is a method you will implement
-
+import { addGameObject, updateGameObjectDetails } from "../services/routeService"; 
 @customElement("gameobject-form")
 export class GameObjectForm extends LitElement {
     @state() private selectedType: string = "Item";
@@ -14,7 +13,7 @@ export class GameObjectForm extends LitElement {
     @state() private hp: number = 0;
     @state() private message: string = "";
     @state() private isSuccess: boolean | null = null;
-    @state() private operationMode: "create" | "update" = "create"; // New state for operation mode
+    @state() private operationMode: "create" | "update" = "create";
 
     public static styles = css`
         .hidden {
@@ -82,8 +81,6 @@ export class GameObjectForm extends LitElement {
             price: this.selectedType === "Item" ? this.price : undefined,
             hp: this.selectedType === "Character" ? this.hp : undefined,
         };
-
-        // Choose the function based on the operation mode
         const operationFunction:any = this.operationMode === "create" ? addGameObject : updateGameObjectDetails;
 
         operationFunction(formData).then((success: any) => {

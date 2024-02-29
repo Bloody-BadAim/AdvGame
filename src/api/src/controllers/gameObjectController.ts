@@ -1,42 +1,3 @@
-// // import { Request, Response } from "express";
-// // import { getConnection } from "../services/databaseService";
-// // import { GameObjectFormResult } from "@shared/gameObjectFormResult";
-
-
-// // export class GameObjectController {
-// //     public async addGameObject(req: Request, res: Response): Promise<void> {
-// //         const { alias, name, description, type, price, hp }: GameObjectFormResult = req.body;
-
-// //         let connection: any = null;
-// //         try {
-// //             connection = await getConnection();
-// //             await connection.beginTransaction();
-
-// //             const gameObjectInsertSql: string = "INSERT INTO GameObject (alias, name, description) VALUES (?, ?, ?)";
-// //             const gameObjectInsertResult: any = await connection.execute((gameObjectInsertSql), alias, name, description);
-
-// //             const objectId: number = gameObjectInsertResult.insertId;
-
-// //             if (type === "Item") {
-// //                 const itemInsertSql: string = "INSERT INTO Item (id, price) VALUES (?, ?)";
-// //                 await connection.execute((itemInsertSql), objectId, price);
-// //             } else if (type === "Character") {
-// //                 const characterInsertSql: string = "INSERT INTO Character (id, hp) VALUES (?, ?)";
-// //                 await connection.execute((characterInsertSql), objectId, hp);
-// //             }
-
-// //             await connection.commit();
-// //             res.status(204).send();
-// //         } catch (error) {
-// //             console.error("Failed to add GameObject:", error);
-// //             res.status(500).send("Failed to add GameObject.");
-// //             if (connection) {
-// //                 await connection.rollback();
-// //                 await connection.release();
-// //             }
-// //         }
-// //     }
-// // }
 import { Request, Response } from "express";
 import { getConnection } from "../services/databaseService";
 import { GameObjectFormResult } from "@shared/gameObjectFormResult";
@@ -51,7 +12,6 @@ export class GameObjectController {
             connection = await getConnection();
             await connection.beginTransaction();
 
-            // Check if GameObject with the same alias already exists
             const checkAliasSql: string = "SELECT COUNT(*) AS count FROM gameobject WHERE alias = ?";
             const [aliasCheckResult]: any = await connection.execute(checkAliasSql, [alias]);
             if (aliasCheckResult[0].count > 0) {
@@ -62,7 +22,6 @@ export class GameObjectController {
             const [gameObjectInsertResult]: any = await connection.execute(gameObjectInsertSql, [alias, name, description]);
             const objectId: number = gameObjectInsertResult.insertId;
 
-            // Based on the type, insert into the respective table
             switch (type) {
                 case "Item":
                     const itemInsertSql: string = "INSERT INTO item (id, price) VALUES (?, ?)";
@@ -73,7 +32,6 @@ export class GameObjectController {
                         await connection.execute(characterInsertSql, [objectId, hp]);
                         break;
                 case "Room":
-                    // Assuming Room does not require additional attributes besides ID
                     const roomInsertSql: string = "INSERT INTO Room (id) VALUES (?)";
                     await connection.execute(roomInsertSql, [objectId]);
                     break;
@@ -158,7 +116,7 @@ export class GameObjectController {
         }
     }
     public async deleteGameObject(req: Request, res: Response): Promise<void> {
-        const { id } = req.params; // Assuming you're sending the ID as a URL parameter
+        const { id } = req.params;
     
         let connection: any = null;
         try {

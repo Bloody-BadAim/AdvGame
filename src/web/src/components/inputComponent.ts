@@ -12,7 +12,6 @@ export class InputComponent extends LitElement {
 
     
     public static styles = css`
-        /* Je stijlen hier Ibti*/
     `;
 
     public render(): TemplateResult {

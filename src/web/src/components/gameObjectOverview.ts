@@ -57,7 +57,7 @@ export class GameObjectOverview extends LitElement {
         `;
     }
 
-    // Render row normally
+  
     private renderNormalRow(obj: GameObject): TemplateResult {
         return html`
             <td>${obj.alias}</td>
@@ -108,7 +108,7 @@ export class GameObjectOverview extends LitElement {
         const success:boolean = await updateGameObject(formData); 
         if (success) {
             this.toggleEdit(gameObject.id, false);
-            await this.fetchGameObjects(); // Refresh the list
+            await this.fetchGameObjects();
         } else {
             console.error("Failed to save changes for GameObject");
         }

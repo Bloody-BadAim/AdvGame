@@ -1,5 +1,6 @@
 import { GameObjectFormResult } from "@shared/gameObjectFormResult";
 
+
 export async function updateGameObjectDetails(formData: GameObjectFormResult): Promise<boolean> {
     try {
         const response: Response = await fetch(`${viteConfiguration.API_URL}gameobject/update-details`, {
@@ -13,7 +14,6 @@ export async function updateGameObjectDetails(formData: GameObjectFormResult): P
         if (response.ok) {
             return true;
         } else {
-            // Log or inspect the response for more details
             console.error("Failed to update game object details", await response.text(), response.status);
             return false;
         }
@@ -74,7 +74,7 @@ export async function deleteGameObjectById(id: number): Promise<boolean> {
     }
 }
 
-export async function updateGameObject(formData: any): Promise<boolean> { // Replace 'any' with your actual type
+export async function updateGameObject(formData:any): Promise<boolean> {
     try {
         const response: Response = await fetch(`${viteConfiguration.API_URL}gameobject/update`, {
             method: "POST",
