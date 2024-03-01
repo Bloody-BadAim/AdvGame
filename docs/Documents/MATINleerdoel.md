@@ -1,4 +1,4 @@
-<h1>Professionele Leerdoel</h1>
+<h1>SMART Leerdoel</h1>
 
 Binnen de mogelijke 2 weken wil ik mijn vaardigheden in het ontvangen en geven van feedback verbeteren door in 80% van de gevallen feedback constructief te ontvangen zonder in discussie te gaan en in 80% van de gevallen feedback te geven op een manier die als positief en behulpzaam wordt ervaren, gemeten door zelfreflectie en feedback van leraren en klasgenoten.
 
