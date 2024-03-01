@@ -38,7 +38,7 @@ router.get("/state", (_, res) => {
         return;
     }
 
-    //NOTE: Rooms always implement Examinedtr
+    //NOTE: Rooms always implement Examine
     const examineActionResult: ActionResult = ExamineAction.handle(room)!;
 
     const gameState: GameState | undefined = convertActionResultToGameState(examineActionResult);
