@@ -1,6 +1,6 @@
 <h1>SMART Leerdoel</h1>
 
-Binnen de mogelijke 2 weken wil ik mijn vaardigheden in het ontvangen en geven van feedback verbeteren door in 80% van de gevallen feedback constructief te ontvangen zonder in discussie te gaan en in 80% van de gevallen feedback te geven op een manier die als positief en behulpzaam wordt ervaren, gemeten door zelfreflectie en feedback van leraren en klasgenoten.
+Binnen de mogelijke 5 weken wil ik mijn vaardigheden in het ontvangen en geven van feedback verbeteren door in 80% van de gevallen feedback constructief te ontvangen zonder in discussie te gaan en in 80% van de gevallen feedback te geven op een manier die als positief en behulpzaam wordt ervaren, gemeten door zelfreflectie en feedback van leraren en klasgenoten.
 
 <h3>Specifiek</h3>
 
@@ -20,4 +20,4 @@ Gezien mijn huidige vaardigheidsniveau en de steun van mijn docenten en medestud
 
 <h3>Tijdsgebonden</h3>
 
-Ik stel mezelf een termijn van 2 weken om dit doel te bereiken. Aan het einde van deze periode zal ik mijn constante door zelfreflectie en feedback van anderen te vragen om te beoordelen of ik mijn doel heb bereikt.
+Ik stel mezelf een termijn van 5 weken om dit doel te bereiken. Aan het einde van deze periode zal ik mijn constante door zelfreflectie en feedback van anderen te vragen om te beoordelen of ik mijn doel heb bereikt.
