@@ -1,6 +1,7 @@
 import express, { Express } from "express";
 import { config } from "dotenv";
 import cors from "cors";
+import { router } from "./routes";
 
 
 export const app: Express = express();
@@ -10,7 +11,7 @@ config({ path: ".env.local", override: true });
 
 app.use(cors());
 app.use(express.json());
-
+app.use(router);
 
 
 
