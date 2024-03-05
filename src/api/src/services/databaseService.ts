@@ -46,7 +46,7 @@ async function saveGameObject(gameObject: any) {
         // Het gegenereerde id ophalen van het ingevoegde GameObject
         const gameObjectId = gameObjectInsertResult.insertId;
 
-        // Afhankelijk van het type, een Room, Item of Character invoegen in de database
+        
         switch (gameObject.type) {
             case "Room":
                 const roomInsertQuery = "INSERT INTO rooms (gameobject_id) VALUES (?)";
