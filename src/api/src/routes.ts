@@ -1,6 +1,11 @@
 import { Router } from "express";
 import { GameObjectController } from "./controllers/gameObjectController";
- 
+ /**
+  * Create an instance of the router.
+  * Create an instance of the GameObjectController.
+  * Define routes and ind controller methods to route handlers.
+  * Export the router for use in application.
+  */
 const router: Router = Router();
 const gameObjectController:any = new GameObjectController();
  
@@ -11,9 +16,9 @@ router.delete("/gameobject/:id", gameObjectController.deleteGameObject.bind(game
 router.post("/gameobject/update", gameObjectController.updateGameObject.bind(gameObjectController));
  
  
- 
- 
- 
+
+
+
 export { router };
  
 

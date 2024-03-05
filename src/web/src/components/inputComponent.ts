@@ -1,5 +1,9 @@
 import { LitElement, TemplateResult, html, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
+
+/**
+ * Input component that can be used for text input.
+ */
  
 @customElement("input-component")
 export class InputComponent extends LitElement {
@@ -11,8 +15,15 @@ export class InputComponent extends LitElement {
     @property({ type: String }) public step: string = "";
  
    
+    /**
+     * Add styling if necessary
+     */
     public static styles = css`
     `;
+
+    /**
+     * Renders the input component based on the seleced type.
+     */
  
     public render(): TemplateResult {
         return html`
@@ -24,6 +35,10 @@ export class InputComponent extends LitElement {
         `;
     }
  
+    /**
+     * Handles the input event and dispatches a custom event with this updated value.
+     * @param event The input event
+     */
     private handleInput(event: Event): void {
         const target: HTMLInputElement | HTMLTextAreaElement = event.target as HTMLInputElement | HTMLTextAreaElement;
         this.value = target.value;

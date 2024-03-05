@@ -2,6 +2,9 @@ import { LitElement, html, css, TemplateResult } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { fetchAllGameObjects, deleteGameObjectById, updateGameObject } from "../services/routeService";
  
+/**
+ * Displays a table of game objects with the ability to delete and edit them.
+ */
  
 interface GameObject {
     id: number;
@@ -15,18 +18,27 @@ interface GameObject {
 export class GameObjectOverview extends LitElement {
     @state() private gameObjects: GameObject[] = [];
  
+    /**
+     * Styles for the table.
+     */
+
     public static styles = css`
         table {
             width: 100%;
             border-collapse: collapse;
+            border: solid black 3px;
+            margin-top: 12px;
         }
         th, td {
             border: 1px solid black;
             padding: 8px;
-            text-align: left;
+            text-align: center
+         
         }
         th {
             background-color: #f2f2f2;
+            text-align: left;
+            font-weight: bold;
         }
         input, select {
             padding: 8px;
@@ -35,6 +47,10 @@ export class GameObjectOverview extends LitElement {
         }
     `;
  
+    /**
+    * Renders the template of the compontent (Table Headers).
+    */
+
     public render(): TemplateResult {
         return html`
             <table>
@@ -57,7 +73,11 @@ export class GameObjectOverview extends LitElement {
         `;
     }
  
- 
+    /**
+     * Renders a normal row for a game object.
+     * @param obj - The game object to render
+     */
+
     private renderNormalRow(obj: GameObject): TemplateResult {
         return html`
             <td>${obj.alias}</td>
@@ -69,6 +89,11 @@ export class GameObjectOverview extends LitElement {
             </td>
         `;
     }
+
+    /**
+     * Renders an edit row for each game object.
+     * @param obj - The game object to render. 
+     */
  
     private renderEditRow(obj: GameObject): TemplateResult {
         return html`
@@ -83,10 +108,21 @@ export class GameObjectOverview extends LitElement {
     }
  
  
+    /**
+     * Toggle the edit moder for each game object.
+     * @param id - The id of the game object.
+     * @param isEditing Indicates whtether to enter edit mode.
+     */
+
     private toggleEdit(id: number, isEditing: boolean): void {
         this.gameObjects = this.gameObjects.map(obj => obj.id === id ? { ...obj, isEditing } : obj);
     }
  
+    /**
+     * Deletes a game object.
+     * @param id - The id of the game object to delete.
+     */
+
     public async deleteGameObject(id: number): Promise<void> {
         if (!confirm("Are you sure you want to delete this GameObject?")) return;
         const success: boolean = await deleteGameObjectById(id);
@@ -97,6 +133,11 @@ export class GameObjectOverview extends LitElement {
         }
     }
  
+    /**
+     * Saves changes made to a game object.
+     * @param gameObject - The game object to save.
+     */
+
     public async saveGameObject(gameObject: GameObject): Promise<void> {
         const formData:GameObject = {
             id: gameObject.id,
@@ -114,11 +155,19 @@ export class GameObjectOverview extends LitElement {
         }
     }
  
+    /**
+     * Fetch game objects from the server.
+     */
+
     public async fetchGameObjects(): Promise<void> {
         this.gameObjects = await fetchAllGameObjects();
         this.gameObjects.forEach(obj => obj.isEditing = false);
     }
  
+    /**
+     * Method called when the element is added to the DOM. 
+     */
+
     public connectedCallback(): void {
         super.connectedCallback();
         void this.fetchGameObjects();

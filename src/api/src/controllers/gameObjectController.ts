@@ -2,12 +2,29 @@ import { Request, Response } from "express";
 import { getConnection } from "../services/databaseService";
 import { GameObjectFormResult } from "@shared/gameObjectFormResult";
  
+/**
+ * Controller class responsible for handling operations related to game objects.
+ */
+
 export class GameObjectController {
+
+    /**
+     * Function to add a new game object.
+     * @param req - Express request object.
+     * @param res - Express response object.
+     * Retrieve form data from request body.
+     */
  
     public async addGameObject(req: Request, res: Response): Promise<void> {
         const { alias, name, description, type, price, hp }: GameObjectFormResult = req.body;
  
         let connection: any = null;
+
+        /**
+         * Checks if a game object with the samen alias already exists.
+         * Insert the game object into the database based on its type (Item, Character or Room).
+         */
+
         try {
             connection = await getConnection();
             await connection.beginTransaction();
@@ -50,11 +67,22 @@ export class GameObjectController {
             }
         }
     }
+
+    /**
+     * Function to update the details of a game object.
+     * @param req - Express request object.
+     * @param res - Express response object.
+     * Retrieve form data from request body.
+     */
  
     public async updateGameObjectDetails(req: Request, res: Response): Promise<void> {
         const { alias, type, price, hp }: GameObjectFormResult = req.body;
  
         let connection: any = null;
+
+        /**
+         * Find the game object based on alias and upsert specific data.
+         */
         try {
             connection = await getConnection();
             await connection.beginTransaction();
@@ -97,6 +125,12 @@ export class GameObjectController {
             }
         }
     }
+
+    /**
+     * Funtion to fetch all game objects.
+     * @param _req - Express request object.
+     * @param res  - Express response object.
+     */
  
     public async fetchAllGameObjects(_req: Request, res: Response): Promise<void> {
         let connection: any = null;
@@ -115,6 +149,12 @@ export class GameObjectController {
             }
         }
     }
+
+    /**
+     * Function to delete a game object by its id.
+     * @param req - Express request object containing the game object id.
+     * @param res - Express response object.
+     */
     public async deleteGameObject(req: Request, res: Response): Promise<void> {
         const { id } = req.params;
    
@@ -137,6 +177,12 @@ export class GameObjectController {
             }
         }
     }
+
+    /**
+     * Function to update a game object.
+     * @param req - Express request object containing the game object details to update.
+     * @param res - Express response object.
+     */
  
     public async updateGameObject(req: Request, res: Response): Promise<void> {
         const { id, alias, name, description } = req.body;

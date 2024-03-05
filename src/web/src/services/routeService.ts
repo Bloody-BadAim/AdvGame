@@ -1,5 +1,10 @@
 import { GameObjectFormResult } from "@shared/gameObjectFormResult";
  
+ /**
+  * Function that updates the details of a game object.
+  * @param formData - The data repesenting the updated game object details.
+  * @returns A promise that resolves to a boolean indicating either succes or error.
+  */
  
 export async function updateGameObjectDetails(formData: GameObjectFormResult): Promise<boolean> {
     try {
@@ -22,6 +27,12 @@ export async function updateGameObjectDetails(formData: GameObjectFormResult): P
         return false;
     }
 }
+
+/**
+ * Function to add a new game object.
+ * @param formData - The data representing the new game object.
+ * @returns A promise that resolves to a boolean indicating either succes or error.
+ */
  
  
 export async function addGameObject(formData: GameObjectFormResult): Promise<boolean> {
@@ -48,6 +59,10 @@ export async function addGameObject(formData: GameObjectFormResult): Promise<boo
    
 }
  
+/**
+ * Function that fetches all game objects.
+ * @returns A promise that resolves to an array of game objects.
+ */
  
 export async function fetchAllGameObjects(): Promise<any[]> {
     try {
@@ -61,6 +76,12 @@ export async function fetchAllGameObjects(): Promise<any[]> {
         return [];
     }
 }
+
+/**
+ * Function to delete a game object by id.
+ * @param id The id of the game object to delete.
+ * @returns A promise that resolves to a boolean indicating either succes or error.
+ */
  
 export async function deleteGameObjectById(id: number): Promise<boolean> {
     try {
@@ -73,6 +94,12 @@ export async function deleteGameObjectById(id: number): Promise<boolean> {
         return false;
     }
 }
+
+/**
+ * Function that updates a game object.
+ * @param formData - The data representing the updated game object.
+ * @returns A promise that resolves to a boolean indicating either succes or error.
+ */
  
 export async function updateGameObject(formData:any): Promise<boolean> {
     try {

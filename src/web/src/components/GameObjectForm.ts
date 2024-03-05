@@ -4,6 +4,9 @@ import "./inputComponent";
 import { GameObjectFormResult } from "@shared/gameObjectFormResult";
 import { addGameObject } from "../services/routeService";
 
+/**
+ * Form to add game object.
+ */
 @customElement("gameobject-form")
 export class GameObjectForm extends LitElement {
     @state() private selectedType: string = "Item";
@@ -14,8 +17,11 @@ export class GameObjectForm extends LitElement {
     @state() private hp: number = 0;
     @state() private isSuccess: boolean | null = null;
     @state() private errorMessage: string | null = null;
-
-    public static styles = css`
+/**
+ * Add styling for the message.
+ */
+   
+   public static styles = css`
         .hidden {
             display: none;
         }
@@ -26,6 +32,9 @@ export class GameObjectForm extends LitElement {
             color: red;
         }
     `;
+    /**
+     * Renders the component.
+     */
 
     public render(): TemplateResult {
         return html`
@@ -55,11 +64,18 @@ export class GameObjectForm extends LitElement {
         `;
     }
 
+    /**
+     * Handles the change of of the selected dropdown.
+     * @param event - The change event(Item, Room, Character).
+     */
     public handleTypeChange(event: Event): void {
         const select: HTMLSelectElement = event.target as HTMLSelectElement;
         this.selectedType = select.value;
     }
 
+    /**
+     * Handles the submission of the form.
+     */
     public async handleSubmit(): Promise<void> {
         const formData: GameObjectFormResult = {
             alias: this.alias,
