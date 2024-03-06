@@ -19,10 +19,10 @@ Mijn eigenschappen:
 2. Taco, ik vind Taco is een hardwerkende persoon die ook efficiënt werkt en graag wil leren.Hij is nieuwsgierig en stelt altijd vragen.
 Zijn eigenschappen zijn namelijk:
 
--Rustig
+- Rustig
 - Sociaal
--Oprecht
--Begriepvol
+- Oprecht
+- Begriepvol
 
 3. Koen, een aardige sociale jongen die ook efficiënt werkt en ook de leiding wel op zich kan nemen. Dit maakt hem eigenlijk wel een beetje in alle categorieën passagiers. Als ik één categorie zou moeten kiezen, zou dat Consciëntieus zijn.<br> Aangezien ik Koen een beetje in dezelfde categorie plaats, denk ik dat ik wel weet hoe ik Koen het beste kan bereiken.<br>
 Zijn eigenschappen zijn namelijk:
