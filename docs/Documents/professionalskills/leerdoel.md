@@ -44,4 +44,5 @@ professioneel presenteren:
 4. realistisch:
 - Dit doel is realistisch omdat het haalbaar is om presentatievaardigheden te verbeteren door middel van oefenen en feedback van klasgenoten en docenten.
 
-5. 
+5. Tijdsgebonden: 
+- Het doel is tijdsgebonden omdat het is in verbinding met de product review, wat op een specifiek moment is. Aan het eind van het blok is de product review. Hier kan ik al mijn verbeteringen ten opzichte van de vorige product review laten zien 
