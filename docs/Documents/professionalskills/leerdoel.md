@@ -18,7 +18,7 @@ Dit zijn skills zoals:
     - Je overweegt alternatieve oplossingen en komt tot een keuze of aanbeveling.
 
 <br>
-Welke skills zou ik nog beter willen/moeten ontwikkelen om productief mee te werken aan dit project.<br>
+Welke leerdoelen/skills zou ik nog beter willen/moeten ontwikkelen om productief mee te werken aan dit project.<br>
 Naar mijn persoonlijke opvatting zijn er nog een aantal punten waarin ik mijzelf kan verbeteren.<br>
 Waaronder:
 
