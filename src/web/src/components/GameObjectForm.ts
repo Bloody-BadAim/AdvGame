@@ -22,6 +22,10 @@ export class GameObjectForm extends LitElement {
  */
    
    public static styles = css`
+        :host {
+            font-size: 17px;
+            font-weight: bold;
+        }
         .hidden {
             display: none;
         }
