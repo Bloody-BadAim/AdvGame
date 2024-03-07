@@ -1,14 +1,10 @@
-import { Router } from "express";
- 
+import asyncHandler from "express-async-handler";
+import { Router, Request, Response, NextFunction } from "express";
+
 export const router: Router = Router();
- 
-router.get("/", (req, res) => {
-    res.json({
-        hello: "world",
-    });
-});
- 
-router.post("/gameobject/add", (req, res) => {
+
+router.post("/gameobject/add", async (req: Request, res: Response, next: NextFunction) => {
+    try {
         const { alias, name, description, type, price, hp } = req.body;
 
         // Validate required fields
@@ -26,8 +22,13 @@ router.post("/gameobject/add", (req, res) => {
             return res.status(400).send("HP is required for characters.");
         }
 
-        // If validation passes
-        console.log(req.body);
-        res.status(204).send();
-    });
- 
+        // If validation passes, proceed with your logic here
+        // ...
+
+        // Example response when creation is successful
+        res.status(201).json({ message: "GameObject added successfully" });
+    } catch (error) {
+        // Handle errors here
+        next(error); // Pass errors to the error handling middleware
+    }
+});

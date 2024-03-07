@@ -61,7 +61,6 @@ export class GameObjectForm extends LitElement {
         this.selectedType = select.value;
     }
  
-   // In GameObjectForm.ts
  
 public handleSubmit(): void {
     const formData: GameObjectFormResult = {
