@@ -27,3 +27,21 @@ Waaronder:
 - Ook moet ik nog werken aan mijn documentatie skills. Dit is erg belangrijk in een groepsproject, want zonder goede documentatie begrijpen je collega's misschien niet wat je bedoelt en vatten ze dingen verkeerd op. Dit kan ik verbeteren door telkens feedback te vragen op mijn documentatie dat ik weer verder kan verwerken in mijn documentatie.
 
 - Als laatst moet ik mijzelf verbeteren in proffesioneel presenteren. Zoals ik al zei ben ik niet echt een grote prater. Hierdoor vindt ik het ook lastig om voor een groep een goede presentatie te geven. Dit valt wel te leren door je presentatie zodanig goed voor te bereiden dat er niks fout kan gaan. Dan ga ik ook niet stressen en fouten maken. 
+
+**SMART-leerdoel:**
+professioneel presenteren:
+1. Specifiek:
+- Ik wil tijdens het presenteren mijn houding aanpassen. Hieronder valt: handgebruik, oogcontact en positie.
+- Ook wil ik professionele powerpoint hebben die mij helpt met het presenteren.
+- Ik wil niet vastlopen midden in mijn presentatie, als ik opeens iets ben vergeten, of als ik geen antwoord weet op een vraag.
+
+2. Meetbaar:
+- Dit is meetbaar na het geven van een presentatie bij de product review. Hier moeten wij met ons groepje onze product en progressie tonen. Dit moet voor de klas en docenten, die jou beoordelen/feedback geven op alle vlakken van je presentatie.
+
+3. Acceptabel:
+- Dit leerdoel is acceptabel omdat het doelend is op het verbeteren van presentatievaardigheden die nodig zijn voor de mij en mijn prestaties.
+
+4. realistisch:
+- Dit doel is realistisch omdat het haalbaar is om presentatievaardigheden te verbeteren door middel van oefenen en feedback van klasgenoten en docenten.
+
+5. 
