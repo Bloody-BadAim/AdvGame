@@ -1,5 +1,5 @@
 import { LitElement, TemplateResult, html, css } from "lit";
-import { customElement, property } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 
 /**
  * Input component that can be used for text input.
@@ -7,12 +7,12 @@ import { customElement, property } from "lit/decorators.js";
  
 @customElement("input-component")
 export class InputComponent extends LitElement {
-    @property({ type: String }) public label: string = "";
-    @property({ type: String }) public type: string = "text";
-    @property({ type: String }) public name: string = "";
-    @property({ type: String }) public value: string = "";
-    @property({ type: String }) public min: string = "";
-    @property({ type: String }) public step: string = "";
+    @property({type: String}) public label: string = "";
+    @state() public type: string = "text";
+    @state() public name: string = "";
+    @state() public value: string = "";
+    @state() public min: string = "";
+    @state() public step: string = "";
  
    
     /**
