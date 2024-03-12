@@ -1,4 +1,4 @@
-# UI/UX-documentatie voor op tekst gebaseerde avonturenspel
+# UI/UX documentatie voor op tekst gebaseerde avonturenspel
 
 ## Inleiding
 
