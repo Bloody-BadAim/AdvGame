@@ -1,45 +1,18 @@
-Vandaag hebben we van Chrissy een workshop gehad over stereotypen en het gedrag van mensen.<br>
-Hier kwamen 4 verschillende soorten soorten uit, namelijk:
+Vandaag hebben we een workshop van Chrissy gekregen over stereotypen en menselijk gedrag. Daarbij kwamen vier verschillende types naar voren, namelijk:
+
 1. Stabiel
 2. Daadkrachtig
 3. Consciëntieus
 4. Invloedrijk
 
-Nu ga ik in mijn verslagje mijn teamgenoten beschrijven en in een categorie plaatsen.<br>
-Laten we beginnen met mezelf.<br>
+Ik zal nu mijn eigen reflectie opstellen.
 
-1. Matin,ik ben een heel uitgesproken en sociaal persoon. Ik werk heel hard, en help medestudenten mee op weg als ze ergens niet uitkomen. Persoonlijk zou ik mezelf tussen invloedrijk en daad krachtig zetten, hoewel ik eigenschappen van de vier categorie toon.<br> Ik ben een spraakzaam persoon.Wanneer het nodig is, ben ik kritisch.
-Mijn eigenschappen:
-- Vriendelijk
-- Sociaal
-- Menslievend
-- besluitvaardig
-- Stressbestendig
+Tijdens de workshop moesten we paar vragen beantwoorden door een stap naar rechts of links te zetten. Uiteindelijk bleek op het bord dat aan de  linkerkant introverte mensen stonden en aan de rechterkant de extraverte mensen. Zoals verwacht stond ik volledig aan de kant van de extraverten. Ik wist dat ik al extravert was en ben er trots op. Dit was voor mij een bevestiging van mijn verandering. Vroeger was ik introvert, verlegen en nam ik niet graag risico's. Nu sta ik opener in het leven en voel ik me comfortabeler bij mensen, al zou ik niet zeggen dat ik volledig extravert ben. Ik herken namelijk aspecten van alle vier de stereotypen in mezelf, afhankelijk van de context. Ik zie mezelf als een veelzijdig persoon, wat positief is; ik kan mijn energie en gedrag aanpassen aan anderen, waardoor ik goed met iedereen kan omgaan. Op school sta ik bekend als een extravert en invloedrijk persoon, dus meer op mensen gericht. Ik denk dat ik de volgende karaktereigenschappen bezit:
 
-2. Taco, ik vind Taco is een hardwerkende persoon die ook efficiënt werkt en graag wil leren.Hij is nieuwsgierig en stelt altijd vragen.
-Zijn eigenschappen zijn namelijk:
+1. Sterke communicatievaardigheden: vaak ben ik een uitstekende spreker en luisteraar, wat mij in staat stelt effectief te communiceren en invloed uit te oefenen op anderen.
 
-- Rustig
-- Sociaal
-- Oprecht
-- Begriepvol
+2. Sociale vaardigheden: Ik ben vaardig in het leggen en onderhouden van vertrouwd, weet hoe ik in verschillende sociale situaties moet worden gedragen en gemakkelijk relaties kan opbouwen.
 
-3. Koen, een aardige sociale jongen die ook efficiënt werkt en ook de leiding wel op zich kan nemen. Dit maakt hem eigenlijk wel een beetje in alle categorieën passagiers. Als ik één categorie zou moeten kiezen, zou dat Consciëntieus zijn.<br> Aangezien ik Koen een beetje in dezelfde categorie plaats, denk ik dat ik wel weet hoe ik Koen het beste kan bereiken.<br>
-Zijn eigenschappen zijn namelijk:
-- efficiënt.
-- gerichte taak.
-- laat goed op de details letten
-- En ook stelt hij de nodige vragen.
+3. Zelfvertrouwen: Vaak heb ik een hoog zelfvertrouwen, wat mij helpt leiderschapsrollen op mij te nemen en mijn creatieve effectieve over te brengen.
 
-
-
-4. Ibti, onze scrummaster. Ibti plaats ik in invloedrijk. Ze is overtuigend, een teamwerker en spraakzam.<br>
-Ook Ibti is spraakzaam dus kan ik goed naar haar luisteren. Als we ergens niet uitkomen, moet ik ook mijn eigen perspectief duidelijk maken en beargumenteren. Ibti is ook een goede luisteraar, dus ik denk niet dat we ooit diep in de problemen komen.<br>
-Ibti's eigenschappen:
-- sociaal
-- Vriendelijk
-- meelevend
-- begripvol
-- betrouwbaar
-- en als laatst bevestigd.
-
+4. Energie en enthousiasme: Ik breng veel energie en enthousiasme naar mijn interacties, wat aanstekelijk werkt en anderen kunnen inspireren en inspireren.
