@@ -1,55 +1,46 @@
-# UI/UX Documentatie voor Game Engine
+# UI/UX-documentatie voor op tekst gebaseerde avonturenspel
 
 ## Inleiding
 
-Deze documentatie biedt een gedetailleerd overzicht van de User Interface (UI) en User Experience (UX) aspecten van de game engine die is ontwikkeld voor een interactief avonturenspel. De focus ligt op het waarborgen van een intuïtieve, boeiende en gebruiksvriendelijke ervaring voor de speler.
+Dit document beschrijft de User Interface (UI) en User Experience (UX) richtlijnen voor het ontwikkelen van een op tekst gebaseerd avonturenspel. Het spel bestaat uit meerdere kamers met verschillende items die de speler kan interacteren. Het doel is om een intuïtieve en meeslepende ervaring te bieden die de speler begeleidt door het avontuur zonder overweldigd te worden door overmatige navigatietekst.
 
-## Kamerstructuur
+## Ontwerpprincipes
 
-### UI Elementen
-Elke kamer (Room1, Room2, etc.) heeft een consistente UI die spelers helpt te navigeren en interactie te hebben met de game. Dit omvat duidelijk gelabelde interactieve objecten en gemakkelijk te lezen beschrijvingen.
+1. **Compactheid:** Om te voorkomen dat spelers moeten scrollen, is het cruciaal om informatie compact en toegankelijk te houden. Dit betekent dat elke kamer en de samengevoegde interacties duidelijk en beknopt moeten worden gebruikt.
 
-### Navigatie
-Navigatie-elementen zijn ontworpen volgens best practices om de gebruikerservaring te optimaliseren, zoals aanbevolen door Krug (2000) in "Don't Make Me Think".
+2. **Duidelijkheid:** Elk element op het scherm moet een duidelijk doel hebben. De functie van interactieve elementen, zoals knoppen van links, moet onmiddellijk duidelijk zijn voor de speler.
 
-### Consistentie
-Consistentie in UI door alle kamers heen minimaliseert de leercurve en verbetert de gebruiksvriendelijkheid, in lijn met de principes beschreven door Norman (2013) in "The Design of Everyday Things".
+3. **Toegankelijkheid:** Het ontwerp moet rekening houden met spelers met verschillende behoeften, inclusief het aanbieden van opties voor tekstgrootte en kleurcontrast.
 
-## Raadsels
+## UI-elementen
 
-### Interactiviteit
-Raadsels zijn ontworpen om interactief en boeiend te zijn, waarbij feedbackmechanismen zijn geïntegreerd die direct reageren op gebruikersacties.
+1. **Tekstweergave:** De tekst moet goed gewaardeerd zijn met voldoende contrast op de achtergrond. Gebruik een duidelijk lettertype en eerder lange alinea's om de verslavendheid te verhogen.
 
-### Feedback
-Directe feedback bij raadsels is geïmplementeerd, waarbij foutieve en correcte acties duidelijk worden gecommuniceerd naar de speler, in overeenstemming met Nielsen's usability heuristieken (Nielsen Norman Group).
+2. **Interactieve Elementen:** Knoppen van links voor interacties moeten duidelijk gemarkeerd zijn. Overweeg het gebruik van symbolen van kleurcodering om verschillende soorten acties aan te koppelen.
 
-## Spelersinteracties
+3. **Statusindicatoren:** Voorwerpen van keuzes die de status van de speler of het spel beïnvloeden, moeten duidelijk worden weergegeven. Een inventarislijst kan bijvoorbeeld de huidige items van de speler weergeven.
 
-### Inventaris UI
-De inventaris UI stelt spelers in staat om verzamelde items gemakkelijk te bekijken en te gebruiken, met een focus op gebruiksgemak en toegankelijkheid.
+## UX Overwegingen
 
-### Voortgangsopslag
-Een intuïtief systeem voor het opslaan van de voortgang zorgt ervoor dat spelers eenvoudig hun spel kunnen hervatten, waarbij de best practices voor UX-design worden gevolgd, zoals besproken door Cooper et al. (2014) in "About Face: The Essentials of Interaction Design".
+1. **Publicatie en Bronvermelding:**
 
-## Narratief en Context
+Afbeeldingen : Ai gegenereerd
 
-De integratie van het verhaal in de UI/UX design bevordert een meeslepende ervaring, waarbij visuele en tekstuele cues worden gebruikt om de context en het verhaal te versterken.
+Verhaal lijn : door onze team game channgers bedacht
 
-## Onderbouwing en Bronnen
+Ui/Ux documentatie en principes:
+https://sainsmat.org/index.php/jetech/article/view/532/364
+https://acnsci.org/journal/index.php/cte/article/view/114/113
+https://www.linkedin.com/advice/0/how-can-you-effectively-document-your-game-user
 
-### Onderbouwing
-Designkeuzes zijn onderbouwd met gevestigde UI/UX-principes, waarbij specifiek gekeken is naar hoe deze principes bijdragen aan een intuïtieve en gebruiksvriendelijke game-ervaring.
+2. **Onderbouw:** Het is belangrijk dat we voor elke keuze die we maken in het ontwerp van ons op tekst gebaseerde avontuur spel een goede reden hebben. Deze redenen komen niet zomaar uit de lucht vallen; we baseren ze op bewezen tips en technieken die experts aanbevelen voor het maken van een goede gebruikersinterface (UI) en gebruikerservaring (UX).
+Neem bijvoorbeeld onze keuze om alles simpel en overzichtelijk te houden, zodat spelers niet veel hoeven te scrollen. Dit idee komt uit een bekende ontwerpregel die zegt dat een simpel ontwerp beter is omdat het gemakkelijker te gebruiken is. Voor ons spel betekent dit dat spelers zich kunnen volgen op het verhaal en de interacties, in plaats van te worstelen met een ingewikkelde layout.
+Ook het geven van duidelijke feedback aan spelers als ze iets doen in het spel is een keuze die we hebben gemaakt op basis van goed advies van docenten. Dit helpt spelers om te begrijpen wat er gebeurt en maakt het spel leuker om te spelen.
+Elke keuze, van de soort letters die we gebruiken tot hoe we de knoppen neerzetten, is gemaakt met een duidelijk doel. We willen dat het spel niet alleen mooi is, maar ook prettig om te spelen. Door uit te leggen waarom we bepaalde besluiten hebben genomen, laten we zien dat we goed hebben besloten en ons best hebben gedaan om een spel te maken dat makkelijk en leuk is om te spelen.Dus uiteindelijk onze focus is meer op het verhaal en we willen dat het verhaal op een duidelijk en interresante manier aan onze spelers doorbrengen en simple houden inplaats van alle afleidingen met knoopjes en links.
 
-### Bronvermelding
-- Krug, S. (2000). Don't Make Me Think: A Common Sense Approach to Web Usability. New Riders Publishing.
-- Norman, D. A. (2013). The Design of Everyday Things: Revised and Expanded Edition. Basic Books.
-- Cooper, A., Reimann, R., Cronin, D., & Noessel, C. (2014). About Face: The Essentials of Interaction Design. Wiley.
+3. **Adaptiviteit:** Het spel kan op computer en telefoon gespeeld worden want het is volledig responsive.
 
-## Technische Implementatie
-
-Gedetailleerde beschrijving van hoe de UI/UX-elementen technisch geïmplementeerd zijn binnen de game engine, met specifieke taken en de gebruikte technologieën.
 
 ## Conclusie
 
-Samenvatting van de belangrijkste punten van de documentatie, waarbij de focus ligt op hoe de UI/UX design van de game engine bijdraagt aan een intuïtieve en meeslepende spelervaring.
-
+Een effectieve UI/UX strategie is cruciaal voor het succes van het op tekst gebaseerde avonturenspel. Door deze richtlijnen te volgen, kan het team een spelervaring creëren die zowel boeiend als intuïtief is, waardoor spelers volledig opgaan in het verhaal. en de interactie binnen de spelwereld.
