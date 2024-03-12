@@ -23,15 +23,23 @@ Dit document beschrijft de User Interface (UI) en User Experience (UX) richtlijn
 ## UX Overwegingen
 
 1. **Publicatie en Bronvermelding:**
-
+<br>
 Afbeeldingen : Ai gegenereerd
-
+<br>
 Verhaal lijn : door onze team game channgers bedacht
-
+<br>
 Ui/Ux documentatie en principes:
 https://sainsmat.org/index.php/jetech/article/view/532/364
+<br>
 https://acnsci.org/journal/index.php/cte/article/view/114/113
+<br>
 https://www.linkedin.com/advice/0/how-can-you-effectively-document-your-game-user
+<br>
+https://link.springer.com/chapter/10.1007/978-1-4842-9328-7_4
+<br>
+https://blog.logrocket.com/ux-design/ux-documentation-guide-best-practices-template/
+
+UI design : https://www.figma.com/file/yFX2kFdhWTxz8p7FfqoMwG/Game-Changers?type=design&node-id=0-1&mode=design&t=5VXO62gm3oEnehKv-0
 
 2. **Onderbouw:** Het is belangrijk dat we voor elke keuze die we maken in het ontwerp van ons op tekst gebaseerde avontuur spel een goede reden hebben. Deze redenen komen niet zomaar uit de lucht vallen; we baseren ze op bewezen tips en technieken die experts aanbevelen voor het maken van een goede gebruikersinterface (UI) en gebruikerservaring (UX).
 Neem bijvoorbeeld onze keuze om alles simpel en overzichtelijk te houden, zodat spelers niet veel hoeven te scrollen. Dit idee komt uit een bekende ontwerpregel die zegt dat een simpel ontwerp beter is omdat het gemakkelijker te gebruiken is. Voor ons spel betekent dit dat spelers zich kunnen volgen op het verhaal en de interacties, in plaats van te worstelen met een ingewikkelde layout.
