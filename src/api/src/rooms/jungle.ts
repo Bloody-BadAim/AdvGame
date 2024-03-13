@@ -1,0 +1,41 @@
+import { ActionResult } from "../base/actionResults/ActionResult";
+import { TextActionResult } from "../base/actionResults/TextActionResult";
+import { Action } from "../base/actions/Action";
+import { CustomAction } from "../base/actions/CustomAction";
+import { ExamineAction } from "../base/actions/ExamineAction";
+import { GameObject } from "../base/gameObjects/GameObject";
+import { Room } from "../base/gameObjects/Room";
+import { resetPlayerSession } from "../instances";
+
+
+export const JungleRoomAlias:string = "Jungle";
+export class JungleRoom extends Room {
+    public constructor () {
+        super(JungleRoomAlias);
+    }
+    public name(): string {
+        return "Jungle";
+    }
+    public examine(): ActionResult | undefined {
+       return new TextActionResult(["As your journey toward the fortress, a peculiar gleam diverts your path. Hidden among the wilderness, you discover a rock emitting a mysterious, otherworldly glow. Unlike any mundane stone, its surface is eerily smooth, and it vibrates with a faint, yet unsettling hum, as if containing a storm within its bounds.The choice you face now is filled with uncertainty. Leave it, and you continue your journey untouched by its potential peril. This decision is more than a mere fork in the road."]);
+    }
+    public images(): string[] {
+        return ["jungle"];
+    }
+    public objects(): GameObject[] {
+        return [this];
+    }
+    public actions(): Action[] {
+        return [new ExamineAction(), new CustomAction("take","Take the stone",false),new CustomAction("exit", "Exit the game", false)];
+    }
+    public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
+        if (alias === "take") {
+            return new TextActionResult(["This is so heavy deamn..."]);
+    }
+    if (alias === "exit") {
+        resetPlayerSession();
+        return new TextActionResult(["Welcom!!"]);
+    }
+    return undefined;
+}
+}
