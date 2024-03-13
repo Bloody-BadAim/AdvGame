@@ -1,4 +1,5 @@
 import { PoolConnection, Pool, createPool, Connection } from "mysql2/promise";
+export type { PoolConnection };//export to routes.ts
 
 let connectionPool: Pool;
 
