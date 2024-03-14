@@ -3,7 +3,7 @@
 
 import { css, html, LitElement, TemplateResult } from "lit";
 import { customElement } from "lit/decorators.js";
-import { GameObjectFormResult } from "/Users/Amina/The.Game/kuudeexuutee72/src/shared/GameObjectFormResult";
+import { GameObjectFormResult } from "../../../shared/gameObjectFormResult";
 import { addGameObject } from "../services/routeService";
 
 @customElement("gameobject-form")
@@ -152,7 +152,6 @@ export class GameObjectForm extends LitElement {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: ;
         }
         
         .success-message {
