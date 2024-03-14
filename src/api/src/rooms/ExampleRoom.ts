@@ -18,7 +18,7 @@ export class ExampleRoom extends Room implements Example {
     }
 
     public name(): string {
-        return "Example Room";
+        return "About Room";
     }
 
     public images(): string[] {
@@ -36,7 +36,7 @@ export class ExampleRoom extends Room implements Example {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["This is an example room."]);
+        return new TextActionResult(["About Game channgers : no idea why its called game (channgers) with two N but its alright we will carry on ignoring that..."]);
     }
 
     public example(): ActionResult | undefined {

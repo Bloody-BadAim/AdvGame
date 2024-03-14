@@ -7,7 +7,7 @@ import { getState, performAction } from "../services/routeService";
 export class GameCanvas extends LitElement {
     public static styles = css`
         .game {
-            height: 100%;
+            height: 80%;
             display: grid;
             grid-template-columns: 1fr;
             grid-template-rows: auto auto 1fr auto;
@@ -27,11 +27,13 @@ export class GameCanvas extends LitElement {
             flex-grow: 1;
             position: relative;
             margin-top: 10px;
+            height: 85%
         }
 
         .header img {
-            width: 100%;
-            height: auto;
+            max-width: 70%;
+            width: 96vw;
+            height: 100%;
             image-rendering: pixelated;
         }
 
@@ -41,13 +43,12 @@ export class GameCanvas extends LitElement {
 
         .content {
             flex-grow: 1;
-            overflow: auto;
-            margin-top: 10px;
+            margin-top: 1px;
             padding: 0 10px;
         }
 
         .content p {
-            margin: 0 0 10px 0;
+            margin: 0 0 1px 0;
         }
 
         .content p:last-of-type {
@@ -58,7 +59,7 @@ export class GameCanvas extends LitElement {
             border-radius: 10px 10px 0 0;
             background-color: #52478b;
             border: 1px solid #332c57;
-            margin-top: 10px;
+            margin-top: 20px;
             display: flex;
             height: 105px;
         }
