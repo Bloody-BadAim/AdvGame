@@ -6,7 +6,7 @@ import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession } from "../instances";
 import { DwergRoom } from "./DwergRoom";
-import { ExampleRoom } from "./ExampleRoom";
+// import { ExampleRoom } from "./ExampleRoom";
 
 export const StartupRoomAlias: string = "startup";
 
