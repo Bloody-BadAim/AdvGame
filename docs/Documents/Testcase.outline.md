@@ -6,17 +6,30 @@
 ## Voorwaarden
 [Geef hier aan welke eventuele voorwaarden die moeten worden voldaan voordat de testcase kan worden uitgevoerd.]
 
-## Stappen
-[Geef hier aan welke de tester moet uitvoeren.]
-1. [Eerste stap: ]
-2. [Tweede stap: ]
-3. [Derde stap: ]
+**Happy Flow**
 
-## Verwachte Resultaat
-[Geef hier aan wat er verwacht wordt nadat de stappen zijn uitgevoerd.]
+| Stap | Omschrijving   | Invoer    | Verwachte resultaat    |
+|-------|-------------|-------------|-------------|
+| 1 | Row 1 Col 2 | Row 1 Col 3 | Row 1 Col 4 |
+| 2 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+| 3 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+| 4 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+| 5 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+| 6 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
 
-## Testgegevens
-- [Geef hier eventuele specifieke testgegevens aan die nodig zijn voor de testcase zoals inloggegevens.]
+**Sad Flow**
+
+| Stap | Omschrijving   | Invoer    | Verwachte resultaat    |
+|-------|-------------|-------------|-------------|
+| 1 | Row 1 Col 2 | Row 1 Col 3 | Row 1 Col 4 |
+| 2 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+| 3 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+| 4 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+| 5 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+| 6 | Row 2 Col 2 | Row 2 Col 3 | Row 2 Col 4 |
+
+
+
 
 ## Resultaat
 - [Geef hier opmerkingen over het werkelijke resultaat na het uitvoeren van de testcase.]

@@ -3,11 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shuffled Labyrinth Header</title>
+<title>Shuffled Word Game</title>
 <style>
   body {
     font-family: Arial, sans-serif;
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
   }
   .letter {
     display: inline-block;
@@ -17,12 +23,43 @@
     margin-top: 200px;
   }
 
-  
+  #guessInput {
+    display: none;
+    margin-top: 20px;
+    padding: 10px;
+    font-size: 18px;
+  }
+
+  #message {
+    margin-top: 20px;
+    font-size: 20px;
+  }
+
+  #timer {
+    margin-top: 20px;
+    font-size: 20px;
+  }
+
+  #startButton {
+    padding: 15px 30px;
+    font-size: 20px;
+    margin-top: 20px;
+  }
 </style>
 </head>
 <body>
   <div id="randomWord"></div>
+  <input type="text" id="guessInput" placeholder="Enter your guess" disabled>
+  <button id="startButton" onclick="startGame()">Start</button>
+  <button id="submitButton" onclick="checkGuess()" style="display: none;">Submit</button>
+  <div id="message"></div>
+  <div id="timer"></div>
+
   <script>
+    var timerInterval;
+    var words = ["labyrinth", "matin", "taco", "koen", "ibti"];
+    var selectedWord;
+
     // Function to shuffle the letters of a word
     function shuffleWord(word) {
       var shuffledWord = '';
@@ -33,18 +70,81 @@
       return shuffledWord;
     }
 
-    // Get the element where the letters will be displayed, the word that has to be shuffled and shuffle each letter
-    var wordContainer = document.getElementById("randomWord");
-    var word = "labyrinth";
-    var shuffledWord = shuffleWord(word);
+    // Function to start the game
+    function startGame() {
+      // Hide the start button
+      document.getElementById("startButton").style.display = "none";
 
-    // Display each letter separately
-    for (var i = 0; i < shuffledWord.length; i++) {
-      var letterSpan = document.createElement("span");
-      letterSpan.textContent = shuffledWord[i];
-      letterSpan.classList.add("letter");
-      wordContainer.appendChild(letterSpan);
+      // Display the input field
+      document.getElementById("guessInput").style.display = "inline";
+      document.getElementById("guessInput").disabled = false;
+      document.getElementById("guessInput").focus();
+
+      // Randomly choose a word from the list
+      selectedWord = words[Math.floor(Math.random() * words.length)];
+      var wordContainer = document.getElementById("randomWord");
+      var shuffledWord = shuffleWord(selectedWord);
+
+      // Display each letter separately
+      for (var i = 0; i < shuffledWord.length; i++) {
+        var letterSpan = document.createElement("span");
+        letterSpan.textContent = shuffledWord[i];
+        letterSpan.classList.add("letter");
+        wordContainer.appendChild(letterSpan);
+      }
+
+      // Show submit button
+      document.getElementById("submitButton").style.display = "inline";
+
+      // Start the timer
+      var timeLeft = 8;
+      updateTimer(timeLeft);
+      timerInterval = setInterval(function() {
+        timeLeft--;
+        if (timeLeft >= 0) {
+          updateTimer(timeLeft);
+        } else {
+          clearInterval(timerInterval);
+          document.getElementById("guessInput").disabled = true;
+          document.getElementById("submitButton").disabled = true;
+          document.getElementById("startButton").disabled = true;
+          document.getElementById("message").textContent = "Time's up!";
+        }
+      }, 1000);
     }
+
+    // Function to update the timer display
+    function updateTimer(seconds) {
+      var timerDiv = document.getElementById("timer");
+      timerDiv.textContent = "Time left: " + seconds + " seconds";
+    }
+
+    // Function to check the guess
+    function checkGuess() {
+      clearInterval(timerInterval); // Stop the timer
+      var guess = document.getElementById("guessInput").value.toLowerCase();
+      var messageDiv = document.getElementById("message");
+      if (guess === selectedWord) {
+        messageDiv.textContent = "Congratulations! You guessed it right!";
+        messageDiv.style.color = "green";
+      } else {
+        messageDiv.textContent = "Oops! Try again!";
+        messageDiv.style.color = "red";
+      }
+      // Hide the submit button
+      document.getElementById("submitButton").style.display = "none";
+      // Clear and disable the input field
+      document.getElementById("guessInput").value = "";
+      document.getElementById("guessInput").disabled = true;
+    }
+
+    // Event listener for the Enter key
+    document.getElementById("guessInput").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault(); // Prevent form submission
+        checkGuess();
+      }
+    });
   </script>
 </body>
 </html>
