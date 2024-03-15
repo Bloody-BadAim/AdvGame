@@ -1,4 +1,4 @@
-Concert afspraken maken over mergen:
+Concrete afspraken maken over mergen:
 We moeten algemeen meer afspraken maken over onze werkwijze om miscommunicatie te voorkomen. Voortaan zullen we alleen samenvoegen (mergen) als iedereen aanwezig is; we doen dit nooit thuis of in afzondering.
 
 Duidelijkere afspraken over wanneer we wat af willen hebben en gaan doen:
