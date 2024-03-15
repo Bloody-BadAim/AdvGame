@@ -1,7 +1,12 @@
 import { ActionResult } from "../base/actionResults/ActionResult";
 import { TextActionResult } from "../base/actionResults/TextActionResult";
+import { Action } from "../base/actions/Action";
+import { ExamineAction } from "../base/actions/ExamineAction";
+import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
+import { DwergCharacter } from "../characters/DwergCharachter";
+import { GoudenMuntItem } from "../items/GoudenMuntItem";
 
  export const DwergRoomAlias: string = "Dwerg";
 
@@ -12,20 +17,24 @@ import { Room } from "../base/gameObjects/Room";
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult (["praat met de dwerg"]);
+        return new TextActionResult (["this dwarf is waiting for you"]);
     }
 
     public name(): string {
-        return "Dwerg";
+        return "room";
     } 
 
     public images(): string[]{
         return [
-            "dwerg"
+            "dwerg",
         ];
+    }
+    
+    public actions(): Action[] { 
+        return[new ExamineAction(), new TalkAction()];
     }
 
     public objects(): GameObject[]{
-        return[];
+        return[this, new GoudenMuntItem(), new DwergCharacter()];
     }
 }
