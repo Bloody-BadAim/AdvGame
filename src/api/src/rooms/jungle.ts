@@ -30,7 +30,7 @@ export class JungleRoom extends Room {
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "take") {
-            return new TextActionResult(["This is so heavy deamn..."]);
+            return new TextActionResult(["The stone in your grasp was heavy, laden with an invisible burden that now rested on your shoulders. And yet, there was an undeniable urge to claim it, to make it yours. Its gleam and subtle vibrations hinted at a hidden splendor and arcane might, compelling you to shield it from the world's eyes. So, you tucked it away in your pocket, a secret gem, imbued with mystery and significance, too precious to expose to the daylight."]);
     }
     if (alias === "exit") {
         resetPlayerSession();
