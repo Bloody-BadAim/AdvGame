@@ -16,7 +16,7 @@ export class GameCanvas extends LitElement {
             grid-column-gap: 0px;
             grid-row-gap: 0px;
             flex-direction: column;
-            justify-content: space-between; /* This will push the footer to the bottom */
+            justify-content: space-between;
             height: 100%;
         }
 
@@ -36,9 +36,9 @@ export class GameCanvas extends LitElement {
 
 .header img {
     max-width: 100%;
-    max-height: 100%; /* Ensure the image doesn't exceed the header's height */
-    width: auto; /* Maintain aspect ratio */
-    height: auto; /* Maintain aspect ratio */
+    max-height: 100%;
+    width: auto; 
+    height: auto; 
     image-rendering: pixelated;
 }
 
@@ -91,6 +91,10 @@ export class GameCanvas extends LitElement {
         .footer .button:hover {
             background-color: #332c57;
         }
+        .disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
     `;
 
     private roomTitle?: string;
@@ -162,18 +166,22 @@ export class GameCanvas extends LitElement {
     }
 
     private async handleClickAction(button: ActionReference): Promise<void> {
+        if (this.isTextDisplaying) {
+            return;
+        }
+    
         if (button.needsObject) {
             this.selectedActionButton = button;
             this.selectedGameObjectButtons.clear();
-
+    
             this.requestUpdate();
         } else {
             const state: any = await performAction(button.alias);
-
+    
             if (state === undefined) {
                 return;
             }
-
+    
             this.updateState(state);
         }
     }
@@ -243,7 +251,7 @@ export class GameCanvas extends LitElement {
                     <div>
                         ${this.actionButtons?.map(
                             (button) => html`<a
-                                class="button ${this.selectedActionButton === button ? "active" : ""}"
+                                class="button ${this.selectedActionButton === button ? "active" : ""} ${this.isTextDisplaying ? "disabled" : ""}"
                                 @click=${(): void => void this.handleClickAction(button)}
                                 >${button.label}</a
                             >`
@@ -253,9 +261,7 @@ export class GameCanvas extends LitElement {
                         ${this.selectedActionButton
                             ? this.gameObjectButtons?.map(
                                   (button) => html`<a
-                                      class="button ${this.selectedGameObjectButtons.has(button)
-                                          ? "active"
-                                          : ""}"
+                                      class="button ${this.selectedGameObjectButtons.has(button) ? "active" : ""} ${this.isTextDisplaying ? "disabled" : ""}"
                                       @click=${(): void => void this.handleClickObject(button)}
                                       >${button.name}</a
                                   >`
@@ -265,5 +271,6 @@ export class GameCanvas extends LitElement {
                 </div>
             </div>
         `;
+        }
     }
-}
+
