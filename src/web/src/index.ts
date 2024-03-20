@@ -1,3 +1,2 @@
-export * from "./components/GameObjectForm";
-
-console.log("Sprint 0");
+//NOTE: This makes sure the component can be rendered by the browser
+export * from "./components/GameCanvas";

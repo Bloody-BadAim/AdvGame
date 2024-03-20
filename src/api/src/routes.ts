@@ -1,60 +1,152 @@
-import { Router, Request, Response } from "express";
-import asyncHandler from "express-async-handler";
-import { getConnection, queryDatabase, PoolConnection } from "./services/databaseService";
+import { GameState, PerformActionRequest, ActionReference } from "@shared/types";
+import { Router } from "express";
+import { ActionResult } from "./base/actionResults/ActionResult";
+import { TalkActionResult } from "./base/actionResults/TalkActionResult";
+import { TextActionResult } from "./base/actionResults/TextActionResult";
+import { CustomAction } from "./base/actions/CustomAction";
+import { ExamineAction, ExamineActionAlias } from "./base/actions/ExamineAction";
+import { TalkActionAlias, TalkAction } from "./base/actions/TalkAction";
+import { GameObject } from "./base/gameObjects/GameObject";
+import { Room } from "./base/gameObjects/Room";
+import { playerSessionMiddleware } from "./base/playerSessionMiddleware";
+import {
+    createNewPlayerSession,
+    getPlayerSession,
+    getRoomByAlias,
+    getGameObjectByAlias,
+    getGameObjectsByAliases,
+} from "./instances";
+import { PlayerSession } from "./types";
+import { ExampleAction, ExampleActionAlias } from "./actions/ExampleAction";
 
 export const router: Router = Router();
 
-// Post information into database
-router.post("/gameobject/add", asyncHandler(async (req: Request, res: Response) => {
-    const { alias, name, description, type, price, hp } = req.body;
+router.get("/", (_, res) => {
+    res.send("Game");
+});
 
-    // Validate fields
-    if (!alias || !name || !description || !type) {
-        return res.status(400).json({ error: "Alias, name, description, and type are required." });
+router.use(playerSessionMiddleware("game", createNewPlayerSession));
+
+router.get("/state", (_, res) => {
+    const playerSession: PlayerSession = getPlayerSession();
+
+    const room: Room | undefined = getRoomByAlias(playerSession.currentRoom);
+
+    if (room === undefined) {
+        res.status(500).end();
+
+        return;
     }
 
-    
-        const connection: PoolConnection = await getConnection();
-        try {
-            await connection.beginTransaction();
+    //NOTE: Rooms always implement Examine
+    const examineActionResult: ActionResult = ExamineAction.handle(room)!;
 
-        // Save into GameObject
-        const gameObjectQuery: string = `INSERT INTO gameobject (alias, name, description) VALUES ('${alias}', '${name}', '${description}' )`;
-        const gameObjectResult: any = await queryDatabase(connection, gameObjectQuery, [alias, name, description]);
+    const gameState: GameState | undefined = convertActionResultToGameState(examineActionResult);
 
+    if (gameState === undefined) {
+        res.status(500).end();
 
-        
-    if (gameObjectResult && gameObjectResult.insertId) {
-        const gameObjectId: any = gameObjectResult.insertId;
+        return;
+    }
 
-        // Save type
-        switch (type) {
-            case "room":
-                const roomQuery: string = `INSERT INTO room (id) VALUES ('${gameObjectId}')`;
-                await queryDatabase(connection, roomQuery, [gameObjectId]);
-                break;
-            case "item":
-                const itemQuery: string = `INSERT INTO item (id, price) VALUES ('${gameObjectId}', '${price}')`;
-                await queryDatabase(connection, itemQuery, [gameObjectId, price]);
-                break;
-            case "character":
-                const characterQuery: string = `INSERT INTO \`character\` (id, hp) VALUES ('${gameObjectId}', '${hp}')`;
-                await queryDatabase(connection, characterQuery, [gameObjectId, hp]);
-                break;
-            default:
-                throw new Error("Invalid type");
+    res.json(gameState);
+});
+
+router.post("/action", (req, res) => {
+    const actionRequest: PerformActionRequest = req.body as PerformActionRequest;
+
+    const playerSession: PlayerSession = getPlayerSession();
+
+    const room: Room | undefined = getRoomByAlias(playerSession.currentRoom);
+
+    if (room === undefined) {
+        res.status(500).end();
+
+        return;
+    }
+
+    const actionResult: ActionResult | undefined = handleActionInRoom(
+        room,
+        actionRequest.action,
+        actionRequest.objects
+    );
+
+    const gameState: GameState | undefined = convertActionResultToGameState(actionResult);
+
+    if (gameState === undefined) {
+        res.status(500).end();
+
+        return;
+    }
+
+    res.json(gameState);
+});
+
+function handleActionInRoom(room: Room, alias: string, objectAliases?: string[]): ActionResult | undefined {
+    const gameObjects: GameObject[] = getGameObjectsByAliases(objectAliases);
+
+    //If there are no GameObjects, execute the action on the room instead.
+    if (gameObjects.length < 1) {
+        gameObjects[0] = room;
+    }
+
+    if (alias.startsWith(TalkActionAlias)) {
+        const splitAlias: string[] = alias.split(":");
+
+        if (splitAlias.length < 3) {
+            if (!gameObjects || gameObjects.length < 1) {
+                return undefined;
+            }
+
+            return TalkAction.handle(gameObjects[0]);
         }
 
-        await connection.commit(); 
-        res.status(204).send();
-    } else {
-        throw new Error("Failed to insert into gameobject");
+        const character: GameObject | undefined = getGameObjectByAlias(splitAlias[1]);
+
+        if (!character) {
+            return undefined;
+        }
+
+        const choiceId: number = parseInt(splitAlias[2]);
+
+        return TalkAction.handle(character, choiceId);
     }
-} catch (error) {
-    console.error("Error:", error);
-    await connection.rollback(); 
-    res.status(400).json({ error: "An error occurred while saving to the database." });
-} finally {
-    connection.release();
+
+    switch (alias) {
+        case ExamineActionAlias:
+            return ExamineAction.handle(gameObjects[0]);
+
+        case ExampleActionAlias:
+            return ExampleAction.handle(gameObjects[0]);
+    }
+
+    return CustomAction.handle(alias, gameObjects);
 }
-})); 
+
+function convertActionResultToGameState(actionResult?: ActionResult): GameState | undefined {
+    //NOTE: Seems like repeated code, but the room can have changed after performing an action!
+    const playerSession: PlayerSession = getPlayerSession();
+
+    const room: Room | undefined = getRoomByAlias(playerSession.currentRoom);
+
+    if (!room) {
+        return undefined;
+    }
+
+    let actions: ActionReference[];
+
+    if (actionResult instanceof TalkActionResult) {
+        actions = actionResult.choices.map((e) => e.toReference(actionResult.character));
+    } else {
+        actions = room.actions().map((e) => e.toReference());
+    }
+
+    return {
+        roomAlias: room.alias,
+        roomTitle: room.name(),
+        roomImages: room.images(),
+        text: (actionResult as TextActionResult)?.text || ["That doesn't make any sense."],
+        actions: actions,
+        objects: room.objects().map((e) => e.toReference()),
+    };
+}

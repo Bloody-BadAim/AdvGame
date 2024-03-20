@@ -1,21 +1,20 @@
-import { GameObjectFormResult } from "/Users/Amina/The.Game/kuudeexuutee72/src/shared/GameObjectFormResult";
+import { GameState, PerformActionRequest } from "@shared/types";
+import { getJsonApi, postJsonApi } from "../helpers";
 
-export async function addGameObject(gameObject: GameObjectFormResult): Promise<boolean> {
+export async function getState(): Promise<GameState> {
+    return getJsonApi<GameState>("state");
+}
+
+export async function performAction(
+    actionAlias: string,
+    objectAliases?: string[]
+): Promise<GameState | undefined> {
     try {
-        const response: Response = await fetch(`${viteConfiguration.API_URL}gameobject/add`, {
-            method: "post",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify(gameObject),
+        return postJsonApi<GameState, PerformActionRequest>("action", {
+            action: actionAlias,
+            objects: objectAliases,
         });
-        if (response.ok) {
-            return true;
-        } else {
-            return false;
-        }
-    } catch (error) {
-        console.error("Error adding the GameObject", error);
-        return false;
+    } catch {
+        return undefined;
     }
 }
