@@ -3,10 +3,13 @@ import { Room } from "./base/gameObjects/Room";
 import { getPlayerSessionFromContext, resetPlayerSessionInContext } from "./base/playerSessionMiddleware";
 import { ExampleCharacter, ExampleCharacterAlias } from "./characters/ExampleCharacter";
 import { ExampleItem, ExampleItemAlias } from "./items/ExampleItem";
+import { ThroneBannerItem, ThroneBannerItemAlias } from "./items/throneBanner";
+import { ThronePaintingItem, ThronePaintingItemAlias } from "./items/thronePainting";
 import { ExampleRoom, ExampleRoomAlias } from "./rooms/ExampleRoom";
 import { StartupRoom, StartupRoomAlias } from "./rooms/StartupRoom";
 import { JungleRoom, JungleRoomAlias } from "./rooms/jungle";
 import { LakeSideRoom, LakeSideRoomAlias } from "./rooms/lakeSideRoom";
+import { ThroneRoom, ThroneRoomAlias } from "./rooms/throneRoom";
 import { PlayerSession } from "./types";
 
 /**
@@ -52,11 +55,15 @@ export function getRoomByAlias(alias: string): Room | undefined {
         case ExampleRoomAlias:
             return new ExampleRoom();
 
-            case LakeSideRoomAlias:
-                return new LakeSideRoom();
+        case LakeSideRoomAlias:
+            return new LakeSideRoom();
 
-                case JungleRoomAlias:
-                    return new JungleRoom();
+        case JungleRoomAlias:
+            return new JungleRoom();
+        
+        case ThroneRoomAlias:
+            return new ThroneRoom();
+
     }
 
     return undefined;
@@ -76,6 +83,12 @@ export function getGameObjectByAlias(alias: string): GameObject | undefined {
 
         case ExampleCharacterAlias:
             return new ExampleCharacter();
+
+        case ThroneBannerItemAlias:
+            return new ThroneBannerItem();
+
+        case ThronePaintingItemAlias:
+            return new ThronePaintingItem();
 
         //NOTE: Fall back to rooms, since those are game objects too.
         default:
