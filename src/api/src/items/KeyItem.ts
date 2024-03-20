@@ -3,17 +3,17 @@ import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { Item } from "../base/gameObjects/Item";
 
-export const GoudenMuntItemAlias: string = "gouden-munt";
-export class GoudenMuntItem extends Item implements Examine {
+export const KeyItemAlias: string = "gouden-munt";
+export class KeyItem extends Item implements Examine {
     public constructor(){
-        super(GoudenMuntItemAlias, ExamineActionAlias);
+        super(KeyItemAlias, ExamineActionAlias);
     }
 
     public name(): string {
-       return "gouden-munt";
+       return "Key";
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["je hebt een gouden munt ontvangen"]);
+        return new TextActionResult(["This key may be used in a different room!"]);
     }
 }

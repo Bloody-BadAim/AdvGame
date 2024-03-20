@@ -6,7 +6,7 @@ import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { DwergCharacter } from "../characters/DwergCharachter";
-import { GoudenMuntItem } from "../items/GoudenMuntItem";
+import { KeyItem } from "../items/KeyItem";
 
  export const DwergRoomAlias: string = "Dwerg";
 
@@ -35,6 +35,6 @@ import { GoudenMuntItem } from "../items/GoudenMuntItem";
     }
 
     public objects(): GameObject[]{
-        return[this, new GoudenMuntItem(), new DwergCharacter()];
+        return[this, new KeyItem(), new DwergCharacter()];
     }
 }
