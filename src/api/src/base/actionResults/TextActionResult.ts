@@ -9,7 +9,7 @@ export class TextActionResult extends ActionResult {
     /**
      * Create a new instance of this action result
      * 
-     * @param text Text to show
+     * @param text Text to showj
      */
     public constructor(text: string[]) {
         super();

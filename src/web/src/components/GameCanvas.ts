@@ -5,14 +5,19 @@ import { getState, performAction } from "../services/routeService";
 
 @customElement("game-canvas")
 export class GameCanvas extends LitElement {
+
+
     public static styles = css`
         .game {
             height: 80%;
-            display: grid;
+            display: flex;
             grid-template-columns: 1fr;
             grid-template-rows: auto auto 1fr auto;
             grid-column-gap: 0px;
             grid-row-gap: 0px;
+            flex-direction: column;
+            justify-content: space-between; /* This will push the footer to the bottom */
+            height: 100%;
         }
 
         .title {
@@ -21,25 +26,27 @@ export class GameCanvas extends LitElement {
         }
 
         .header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            flex-grow: 1;
-            position: relative;
-            margin-top: 10px;
-            height: 85%
-        }
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    margin-top: 10px;
+    height: 400px; /* Set a fixed height for the header */
+}
 
-        .header img {
-            max-width: 70%;
-            width: 96vw;
-            height: 100%;
-            image-rendering: pixelated;
-        }
+.header img {
+    max-width: 100%;
+    max-height: 100%; /* Ensure the image doesn't exceed the header's height */
+    width: auto; /* Maintain aspect ratio */
+    height: auto; /* Maintain aspect ratio */
+    image-rendering: pixelated;
+}
 
-        .header img:nth-child(n + 2) {
-            position: absolute;
-        }
+.header img:nth-child(n + 2) {
+    position: absolute;
+}
+
+
 
         .content {
             flex-grow: 1;
@@ -57,23 +64,22 @@ export class GameCanvas extends LitElement {
 
         .footer {
             border-radius: 10px 10px 0 0;
-            background-color: #52478b;
-            border: 1px solid #332c57;
-            margin-top: 20px;
+            background-color: #0d1f5a;
+            border: 1px solid #2a00fe;
             display: flex;
             height: 105px;
         }
 
         .footer .buttons {
             display: flex;
-            flex-direction: column;
-            overflow: auto;
-            padding: 10px 10px 0 10px;
+    flex-direction: column;
+    overflow: auto;
+    padding: 10px 10px 0 10px;
         }
 
         .footer .button {
-            background-color: #7f6ed7;
-            border: 1px solid #332c57;
+            background-color: #664fd5;
+            border: 1px solid #2b00ff;
             padding: 5px 10px;
             margin: 0 0 10px 10px;
             text-transform: uppercase;
@@ -90,12 +96,15 @@ export class GameCanvas extends LitElement {
 
     private roomTitle?: string;
     private roomImages?: string[];
-    private contentText?: string[];
+    public contentText?: string[]| undefined;
     private actionButtons?: ActionReference[];
     private gameObjectButtons?: GameObjectReference[];
 
     private selectedActionButton?: ActionReference;
     private selectedGameObjectButtons: Set<GameObjectReference> = new Set<GameObjectReference>();
+
+     private displayedText: string[] = [];
+     private isTextDisplaying = false;
 
     public connectedCallback(): void {
         super.connectedCallback();
@@ -119,8 +128,38 @@ export class GameCanvas extends LitElement {
 
         this.selectedActionButton = undefined;
         this.selectedGameObjectButtons.clear();
+        
 
         this.requestUpdate();
+
+        this.displayedText = this.contentText.map(() => "");
+        this.contentText.forEach((text, index) => {
+            if (!this.isTextDisplaying) {
+                this.displayText(text, index);
+            }
+        });
+    }
+
+    public displayText(text: string, paragraphIndex: number): void {
+        if (this.isTextDisplaying || !this.contentText) {
+            return;
+        }
+    
+        this.isTextDisplaying = true;
+        const display:any = (index: number) => {
+            if (index < text.length) {
+                this.displayedText[paragraphIndex] += text[index];
+                this.requestUpdate();
+                setTimeout(() => display(index + 1), 10);
+            } else {
+                this.isTextDisplaying = false;
+                if (paragraphIndex < (this.contentText?.length ?? 0) - 1) {
+                    this.displayText(this.contentText![paragraphIndex + 1], paragraphIndex + 1);
+                }
+            }
+        };
+    
+        display(0);
     }
 
     private async handleClickAction(button: ActionReference): Promise<void> {
@@ -194,8 +233,8 @@ export class GameCanvas extends LitElement {
         return html`${nothing}`;
     }
 
-    private renderContent(): TemplateResult {
-        return html`<div class="content">${this.contentText?.map((text) => html`<p>${text}</p>`)}</div>`;
+    public renderContent(): TemplateResult {
+        return html`<div class="content">${this.displayedText.map((text) => html`<p>${text}</p>`)}</div>`;
     }
 
     private renderFooter(): TemplateResult {
