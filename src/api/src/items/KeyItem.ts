@@ -14,6 +14,6 @@ export class KeyItem extends Item implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["This key may be used in a different room!"]);
+        return new TextActionResult(["There is a key hidden in this room!"]);
     }
 }

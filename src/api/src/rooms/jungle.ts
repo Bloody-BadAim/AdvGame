@@ -5,7 +5,8 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
-import { resetPlayerSession } from "../instances";
+import { getPlayerSession, resetPlayerSession } from "../instances";
+import { DwergRoom } from "./DwergRoom";
 
 
 export const JungleRoomAlias:string = "Jungle";
@@ -26,7 +27,7 @@ export class JungleRoom extends Room {
         return [this];
     }
     public actions(): Action[] {
-        return [new ExamineAction(), new CustomAction("take","Take the stone",false),new CustomAction("exit", "Exit the game", false)];
+        return [new ExamineAction(), new CustomAction("take","Take the stone",false),new CustomAction("exit", "Exit the game", false), new CustomAction("dwarf", "go to dwarf", false)];
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "take") {
@@ -35,6 +36,12 @@ export class JungleRoom extends Room {
     if (alias === "exit") {
         resetPlayerSession();
         return new TextActionResult(["Welcom!!"]);
+    }
+    if (alias === "dwarf") {
+        const room: DwergRoom = new DwergRoom();
+
+        getPlayerSession().currentRoom = room.alias;
+        return room.examine();
     }
     return undefined;
 }
