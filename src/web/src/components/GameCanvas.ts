@@ -1,13 +1,35 @@
 import { ActionReference, GameObjectReference, GameState } from "@shared/types";
 import { LitElement, TemplateResult, css, html, nothing } from "lit";
-import { customElement } from "lit/decorators.js";
+import { customElement, property } from "lit/decorators.js";
 import { getState, performAction } from "../services/routeService";
+import { gsap } from "gsap";  
+import { CustomEase } from "gsap/CustomEase";
+import { RoughEase, ExpoScaleEase, SlowMo } from "gsap/EasePack";
+import { Flip } from "gsap/Flip";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Observer } from "gsap/Observer";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+import { Draggable } from "gsap/Draggable";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+import { EaselPlugin } from "gsap/EaselPlugin";
+import { PixiPlugin } from "gsap/PixiPlugin";
+import { TextPlugin } from "gsap/TextPlugin";
+
+
+gsap.registerPlugin(Flip,ScrollTrigger,Observer,ScrollToPlugin,Draggable,MotionPathPlugin,EaselPlugin,PixiPlugin,TextPlugin,RoughEase,ExpoScaleEase,SlowMo,CustomEase);
 
 @customElement("game-canvas")
 export class GameCanvas extends LitElement {
 
+    @property({ type: Object })
+    public gameState?: GameState;
 
     public static styles = css`
+    .footer .button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
         .game {
             height: 80%;
             display: flex;
@@ -19,31 +41,32 @@ export class GameCanvas extends LitElement {
             justify-content: space-between;
             height: 100%;
         }
-
         .title {
             text-align: center;
-            margin-top: 10px;
+            background-color: #364a7c;
+            height:20px;
+            border:2px solid #755fc5;
+            border-radius: 0 0 10px 10px;
         }
-
         .header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-    margin-top: 10px;
-    height: 400px; /* Set a fixed height for the header */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            height: 400px;
 }
 
-.header img {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto; 
-    height: auto; 
-    image-rendering: pixelated;
+        .header img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto; 
+            height: auto; 
+            image-rendering: pixelated;
+            display: flex;
 }
 
-.header img:nth-child(n + 2) {
-    position: absolute;
+        .header img:nth-child(n + 2) {
+            position: absolute;
 }
 
 
@@ -60,22 +83,19 @@ export class GameCanvas extends LitElement {
         .content p:last-of-type {
             margin: 0;
         }
-
         .footer {
             border-radius: 10px 10px 0 0;
-            background-color: #0d1f5a;
-            border: 1px solid #2a00fe;
+            background-color: #364a7c;
+            border: 1px solid #6b56d2;
             display: flex;
             height: 105px;
         }
-
         .footer .buttons {
             display: flex;
-    flex-direction: column;
-    overflow: auto;
-    padding: 10px 10px 0 10px;
+            flex-direction: column;
+            overflow: auto;
+            padding: 10px 10px 0 10px;
         }
-
         .footer .button {
             background-color: #664fd5;
             border: 1px solid #2b00ff;
@@ -86,28 +106,90 @@ export class GameCanvas extends LitElement {
             display: inline-block;
             user-select: none;
         }
-
-        .footer .button.active,
         .footer .button:hover {
-            background-color: #332c57;
+        background-color: #332c57;
         }
-        .disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+       
+    .sidebar {
+    box-sizing: border-box;
+    position: absolute;
+    max-width: 100%;
+    height: 100%;
+    width: 20%;
+    left: 0;
+    top: 0;
+    background: #364a7c;
+    border: 5px solid #755fc5;
+    border-radius: 0px 20px 0px 20px;
+    padding-right: 4px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
 }
-    `;
 
+.sidebar img {
+    max-width: 50%;
+    max-height: 50%;
+    width: auto;
+    height: auto;
+    image-rendering: pixelated;
+    justify-content: center;
+    align-items: center;
+    display: block;
+    margin: 0 auto;
+    display: flex;
+}
+.map img{
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    justify-content: center;
+    align-items: center;
+    display: block;
+    margin: 0 auto;
+    border: 4px solid #755fc5;
+    margin-top: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 30%; /* Increase width for smaller screens */
+        border-radius: 0px 10px 0px 10px; /* Adjust border-radius */
+    }
+
+    .sidebar img {
+        max-width: 70%; /* Allow images to take more space if needed */
+        margin-left: 15%; /* Adjust margin to keep the image centered */
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 40%; /* Further increase width for very small screens */
+    }
+
+    .sidebar img {
+        max-width: 80%; /* Allow even more space for the image */
+        margin-left: 10%; /* Adjust margin to keep the image centered */
+    }
+}
+
+    `;
+    
     private roomTitle?: string;
     private roomImages?: string[];
-    public contentText?: string[]| undefined;
+    private mapImages?: string[];
+    public contentText?: string[] | undefined;
     private actionButtons?: ActionReference[];
     private gameObjectButtons?: GameObjectReference[];
 
     private selectedActionButton?: ActionReference;
     private selectedGameObjectButtons: Set<GameObjectReference> = new Set<GameObjectReference>();
 
-     private displayedText: string[] = [];
-     private isTextDisplaying = false;
+    private displayedText: string[] = [];
+    private isTextDisplaying = false;
 
     public connectedCallback(): void {
         super.connectedCallback();
@@ -125,13 +207,14 @@ export class GameCanvas extends LitElement {
         //Reset the component
         this.roomTitle = state.roomTitle;
         this.roomImages = state.roomImages;
+        this.mapImages = state.mapImages;
         this.contentText = state.text;
         this.actionButtons = state.actions;
         this.gameObjectButtons = state.objects;
 
         this.selectedActionButton = undefined;
         this.selectedGameObjectButtons.clear();
-        
+
 
         this.requestUpdate();
 
@@ -147,21 +230,23 @@ export class GameCanvas extends LitElement {
         if (this.isTextDisplaying || !this.contentText) {
             return;
         }
-    
+
         this.isTextDisplaying = true;
-        const display:any = (index: number) => {
+        this.requestUpdate();
+        const display: any = (index: number) => {
             if (index < text.length) {
                 this.displayedText[paragraphIndex] += text[index];
                 this.requestUpdate();
                 setTimeout(() => display(index + 1), 10);
             } else {
                 this.isTextDisplaying = false;
+                this.requestUpdate();
                 if (paragraphIndex < (this.contentText?.length ?? 0) - 1) {
                     this.displayText(this.contentText![paragraphIndex + 1], paragraphIndex + 1);
                 }
             }
         };
-    
+
         display(0);
     }
 
@@ -169,19 +254,19 @@ export class GameCanvas extends LitElement {
         if (this.isTextDisplaying) {
             return;
         }
-    
+
         if (button.needsObject) {
             this.selectedActionButton = button;
             this.selectedGameObjectButtons.clear();
-    
+
             this.requestUpdate();
         } else {
             const state: any = await performAction(button.alias);
-    
+
             if (state === undefined) {
                 return;
             }
-    
+
             this.updateState(state);
         }
     }
@@ -213,13 +298,19 @@ export class GameCanvas extends LitElement {
     }
 
     protected render(): TemplateResult {
+     
         return html`
             <div class="game">
+                <div class="sidebar">
+                ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/logo.png"/>`)}
+                <div class="map">
+                ${this.mapImages?.map((url) => html`<img src="/assets/img/rooms/${url}.png" />`)}
+                    </div>
+                </div>
                 ${this.renderTitle()} ${this.renderHeader()} ${this.renderContent()} ${this.renderFooter()}
             </div>
         `;
     }
-
     private renderTitle(): TemplateResult {
         if (this.roomTitle) {
             return html`<div class="title">${this.roomTitle}</div>`;
@@ -227,7 +318,6 @@ export class GameCanvas extends LitElement {
 
         return html`${nothing}`;
     }
-
     private renderHeader(): TemplateResult {
         if (this.roomImages && this.roomImages.length > 0) {
             return html`
@@ -250,27 +340,27 @@ export class GameCanvas extends LitElement {
                 <div class="buttons">
                     <div>
                         ${this.actionButtons?.map(
-                            (button) => html`<a
-                                class="button ${this.selectedActionButton === button ? "active" : ""} ${this.isTextDisplaying ? "disabled" : ""}"
-                                @click=${(): void => void this.handleClickAction(button)}
-                                >${button.label}</a
+            (button) => html`<a
+             class="button ${this.selectedActionButton === button ? "active" : ""} ${this.isTextDisplaying ? "disabled" : ""}"
+             @click=${(): void => void this.handleClickAction(button)}
+             >${button.label}</a
                             >`
-                        )}
+        )}
                     </div>
                     <div>
                         ${this.selectedActionButton
-                            ? this.gameObjectButtons?.map(
-                                  (button) => html`<a
+                ? this.gameObjectButtons?.map(
+                    (button) => html`<a
                                       class="button ${this.selectedGameObjectButtons.has(button) ? "active" : ""} ${this.isTextDisplaying ? "disabled" : ""}"
                                       @click=${(): void => void this.handleClickObject(button)}
                                       >${button.name}</a
                                   >`
-                              )
-                            : nothing}
+                )
+                : nothing}
                     </div>
                 </div>
             </div>
         `;
-        }
     }
+}
 
