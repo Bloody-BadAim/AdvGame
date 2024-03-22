@@ -2,9 +2,11 @@ export type GameState = {
     roomAlias: string;
     roomTitle: string;
     roomImages: string[];
+    mapImages:string[];
     text: string[];
     actions: ActionReference[];
     objects: GameObjectReference[];
+    pointerPosition?: { x: number; y: number };
 };
 
 export type GameObjectReference = {

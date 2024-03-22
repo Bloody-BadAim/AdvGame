@@ -12,6 +12,10 @@ import { DwergRoom } from "./DwergRoom";
 export const StartupRoomAlias: string = "startup";
 
 export class StartupRoom extends Room {
+    public getPointerPosition(): { x: number; y: number; } {
+        return { x: 120, y: 235 };
+    }
+   
     public constructor() {
         super(StartupRoomAlias);
     }
@@ -19,7 +23,10 @@ export class StartupRoom extends Room {
     public name(): string {
         return "Start";
     }
-
+   
+    public image(): string[] {
+        return ["map"];
+    }
     public images(): string[] {
         return ["gamechangers"];
     }
