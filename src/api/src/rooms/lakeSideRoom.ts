@@ -23,11 +23,14 @@ export class LakeSideRoom extends Room {
     public images(): string[] {
         return ["lakeside"];
     }
+    public image(): string[] {
+        return ["map1"];
+    }
     public objects(): GameObject[] {
         return [this];
     }
     public actions(): Action[] {
-        return [new ExamineAction(), new CustomAction("swim","Swim",false),new CustomAction("nextrooml", "choose the left path", false),new CustomAction("nextroomr", "choose the right path", false),new CustomAction("exit", "Exit the game", false)];
+        return [new ExamineAction(), new CustomAction("swim","Swim",false),new CustomAction("nextrooml", "choose the right path", false),new CustomAction("nextroomr", "choose the left path", false),new CustomAction("exit", "Exit the game", false)];
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "swim") {
@@ -42,7 +45,7 @@ export class LakeSideRoom extends Room {
         return room.examine();
 }
 if (alias === "nextroomr") {
-    return new TextActionResult(["Oh, how the journey twisted and turned! There you were, meandering along a path fraught with deceit, when the silhouette of a wolf materialized before you. Alas, this choice had led you astray, a misstep in the murk. Now, you were compelled to backtrack, to seek out the correct trail—the RIGHT path."]);
+    return new TextActionResult(["Oh, how the journey twisted and turned! There you were, meandering along a path fraught with deceit, when the silhouette of a wolf materialized before you. Alas, this choice had led you astray, a misstep in the murk. Now, you were compelled to backtrack, to seek out the correct trail,the Other path."]);
 }
 if (alias === "exit") {
     resetPlayerSession();

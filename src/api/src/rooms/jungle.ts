@@ -23,6 +23,9 @@ export class JungleRoom extends Room {
     public images(): string[] {
         return ["jungle"];
     }
+    public image(): string[] {
+        return ["map2"];
+    }
     public objects(): GameObject[] {
         return [this];
     }
