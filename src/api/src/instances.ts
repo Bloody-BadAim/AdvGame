@@ -2,13 +2,18 @@ import { GameObject } from "./base/gameObjects/GameObject";
 import { Room } from "./base/gameObjects/Room";
 import { getPlayerSessionFromContext, resetPlayerSessionInContext } from "./base/playerSessionMiddleware";
 import { ExampleCharacter, ExampleCharacterAlias } from "./characters/ExampleCharacter";
+import { KingCharacter, KingCharacterAlias } from "./characters/kingCharacter";
+import { RiddleCharacterAlias, RiddlerCharacter } from "./characters/riddlerCharacter";
 import { ExampleItem, ExampleItemAlias } from "./items/ExampleItem";
+import { RiddleBookItem, RiddleBookItemAlias } from "./items/riddleBook";
+import { RiddlePaperItem, RiddlePaperItemAlias } from "./items/riddlePaper";
 import { ThroneBannerItem, ThroneBannerItemAlias } from "./items/throneBanner";
 import { ThronePaintingItem, ThronePaintingItemAlias } from "./items/thronePainting";
 import { ExampleRoom, ExampleRoomAlias } from "./rooms/ExampleRoom";
 import { StartupRoom, StartupRoomAlias } from "./rooms/StartupRoom";
 import { JungleRoom, JungleRoomAlias } from "./rooms/jungle";
 import { LakeSideRoom, LakeSideRoomAlias } from "./rooms/lakeSideRoom";
+import { RiddleRoom, RiddleRoomAlias } from "./rooms/riddleRoom";
 import { ThroneRoom, ThroneRoomAlias } from "./rooms/throneRoom";
 import { PlayerSession } from "./types";
 
@@ -63,6 +68,9 @@ export function getRoomByAlias(alias: string): Room | undefined {
         
         case ThroneRoomAlias:
             return new ThroneRoom();
+        
+        case RiddleRoomAlias:
+            return new RiddleRoom();
 
     }
 
@@ -89,6 +97,18 @@ export function getGameObjectByAlias(alias: string): GameObject | undefined {
 
         case ThronePaintingItemAlias:
             return new ThronePaintingItem();
+
+        case KingCharacterAlias:
+            return new KingCharacter();
+
+        case RiddleBookItemAlias:
+            return new RiddleBookItem();
+
+        case RiddlePaperItemAlias:
+            return new RiddlePaperItem();
+
+        case RiddleCharacterAlias:
+            return new RiddlerCharacter();
 
         //NOTE: Fall back to rooms, since those are game objects too.
         default:

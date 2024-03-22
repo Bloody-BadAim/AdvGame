@@ -3,11 +3,14 @@ import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Action } from "../base/actions/Action";
 import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
+import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
-import { resetPlayerSession } from "../instances";
+import { KingCharacter } from "../characters/kingCharacter";
+import { getPlayerSession, resetPlayerSession } from "../instances";
 import { ThroneBannerItem } from "../items/throneBanner";
 import { ThronePaintingItem } from "../items/thronePainting";
+import { RiddleRoom } from "./riddleRoom";
 
 
 export const ThroneRoomAlias: string = "throneroom";
@@ -26,12 +29,12 @@ export class ThroneRoom extends Room {
     }
 
     public actions(): Action[] {
-        return [ new ExamineAction(),new CustomAction("exit", "Exit the game", false)];
+        return [ new ExamineAction(), new TalkAction(),new CustomAction("exit", "Exit the game", false), new CustomAction("riddle", "go to riddler", false)];
 
     }
 
     public objects(): GameObject[] {
-        return [this, new ThroneBannerItem(), new ThronePaintingItem()];
+        return [this, new ThroneBannerItem(), new ThronePaintingItem(), new KingCharacter()];
     }
 
     public examine(): ActionResult | undefined {
@@ -43,6 +46,15 @@ export class ThroneRoom extends Room {
         if (alias === "exit") {
             resetPlayerSession();
             return (["Welcome back!!"]);
+        }
+
+        if (alias === "riddle") {
+            const room: RiddleRoom = new RiddleRoom();
+
+
+            getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
         }
         return undefined;
     }
