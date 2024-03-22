@@ -1,7 +1,6 @@
 import { ActionResult } from "../base/actionResults/ActionResult";
 import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Action } from "../base/actions/Action";
-import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
 import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
@@ -18,24 +17,29 @@ export class DwergRoom extends Room {
     }
 
     public examine(): ActionResult | undefined {
+        // if you examine the dwarf, this text will show.
         return new TextActionResult(["this dwarf is waiting for you"]);
     }
 
     public name(): string {
-        return "room";
+        //name of the room in the top
+        return "dwarf";
     } 
 
     public images(): string[]{
+        // The image of the room
         return [
             "dwerg",
         ];
     }
     
     public actions(): Action[] { 
+        //These are the standard action you can click on in the bottom.
         return [new ExamineAction(), new TalkAction()]; 
     }
 
     public objects(): GameObject[]{
+        //These are the gameobject. We have a Key and a dwarf.
         return [this, new KeyItem(), new DwergCharacter()];
     }
 }

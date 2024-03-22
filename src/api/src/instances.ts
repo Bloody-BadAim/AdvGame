@@ -3,8 +3,10 @@ import { Room } from "./base/gameObjects/Room";
 import { getPlayerSessionFromContext, resetPlayerSessionInContext } from "./base/playerSessionMiddleware";
 import { DwergCharacter, DwergcharacterAlias } from "./characters/DwergCharachter";
 import { ExampleCharacter, ExampleCharacterAlias } from "./characters/ExampleCharacter";
+import { GateCharacter, GatecharacterAlias } from "./characters/GateCharacter";
 import { ExampleItem, ExampleItemAlias } from "./items/ExampleItem";
 import { KeyItem, KeyItemAlias} from "./items/KeyItem";
+import { BackDoorRoom, BackDoorRoomAlias } from "./rooms/BackDoorRoom";
 import { DwergRoom, DwergRoomAlias } from "./rooms/DwergRoom";
 import { ExampleRoom, ExampleRoomAlias } from "./rooms/ExampleRoom";
 import { StartupRoom, StartupRoomAlias } from "./rooms/StartupRoom";
@@ -64,6 +66,11 @@ export function getRoomByAlias(alias: string): Room | undefined {
                 case JungleRoomAlias:
                     return new JungleRoom();
 
+                    
+                case BackDoorRoomAlias:
+                    return new BackDoorRoom();
+
+
     }
 
     return undefined;
@@ -89,6 +96,9 @@ export function getGameObjectByAlias(alias: string): GameObject | undefined {
 
         case DwergcharacterAlias:
             return new DwergCharacter();
+
+        case GatecharacterAlias:
+            return new GateCharacter();
 
         //NOTE: Fall back to rooms, since those are game objects too.
         default:

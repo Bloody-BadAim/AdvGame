@@ -5,9 +5,7 @@ import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
-import { KeyItemAlias } from "../items/KeyItem";
-import { LakeSideRoom } from "../rooms/lakeSideRoom";
-import { PlayerSession } from "../types";
+import { BackDoorRoom } from "../rooms/BackDoorRoom";
 
 export const DwergcharacterAlias: string = "dwarf";
 export class DwergCharacter extends Character implements Examine {
@@ -17,7 +15,9 @@ export class DwergCharacter extends Character implements Examine {
     }
 
     public talk(choiceId?: number | undefined): ActionResult | undefined {
+        // If user chooses option 1, the code below will happen.
         if (choiceId === 1) {
+            //This text will show when user chooses option 1
             return new TalkActionResult(this, ["You kept the stone to yourself. Enter the next room."], [
                 new TalkChoiceAction(5, "next room")
             ]);
@@ -28,21 +28,24 @@ export class DwergCharacter extends Character implements Examine {
             ]);
         }
         if (choiceId === 3) {
-            return new TalkActionResult(this, ["the key you received may be used in the future, keep it safe!"], [
+            return new TalkActionResult(this, ["the key you received may be used for a gate in the future, keep it safe!"], [
                 new TalkChoiceAction(4, "next room")
             ]);
         }
         if (choiceId === 4) {
-            const room: LakeSideRoom = new LakeSideRoom();
+            // If they choose 4, this code wil lead them to the next room so they can continue their journey.
+            const room: BackDoorRoom = new BackDoorRoom();
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }
 
         if (choiceId === 5) {
-            const room: LakeSideRoom = new LakeSideRoom();
+            // Same for option 5.
+            const room: BackDoorRoom = new BackDoorRoom();
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }
+        // these are the first 2 options when you talk to the dwarf.
         return new TalkActionResult(this, ["The dwarf wants the stone from you. Do you give the stone or do you keep the stone?"], [
             new TalkChoiceAction(1, "keep stone"),
             new TalkChoiceAction(2, "give stone")

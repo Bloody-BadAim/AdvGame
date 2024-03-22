@@ -3,7 +3,7 @@ import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { Item } from "../base/gameObjects/Item";
 
-export const KeyItemAlias: string = "gouden-munt";
+export const KeyItemAlias: string = "key";
 export class KeyItem extends Item implements Examine {
     public constructor(){
         super(KeyItemAlias, ExamineActionAlias);
