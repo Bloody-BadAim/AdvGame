@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 @font-face {
     font-family: "Onesize";
     src: url("/assets/fonts/Onesize.eot");
@@ -25,3 +26,32 @@ game-canvas {
     width: 100%;
     max-width: 1024px;
 }
+=======
+@font-face {
+    font-family: "Onesize";
+    src: url("/assets/fonts/Onesize.eot");
+    src: url("/assets/fonts/Onesize.eot?#iefix") format("embedded-opentype"),
+        url("/assets/fonts/Onesize.woff2") format("woff2"), url("/assets/fonts/Onesize.woff") format("woff"),
+        url("/assets/fonts/Onesize.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+body {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1.5em;
+    margin: 0;
+    background-color: #0b0b0b;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+}
+
+game-canvas {
+    font-family: "Onesize";
+    color: white;
+    width: 100%;
+    max-width: 1024px;
+}
+>>>>>>> 6fd6ae89f6d1200fd370f294683dabfcca1b5b26

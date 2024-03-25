@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light/Dark Mode Toggle</title>
+<style>
+  body {
+    transition: background-color 0.3s ease;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  /* Light mode styles */
+  body.light-mode {
+    background-color: #f0f0f0;
+    color: #333;
+  }
+
+  /* Dark mode styles */
+  body.dark-mode {
+    background-color: #333;
+    color: #ffffff; /* Neon Green */
+  }
+
+  .mode-buttons {
+    display: flex;
+    margin-bottom: 20px;
+  }
+
+  .mode-button {
+    margin-right: 10px;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+
+  .light-button {
+    background-color: #fff;
+    color: #333;
+  }
+
+  .dark-button {
+    background-color: #333;
+    color: #fff;
+  }
+
+  .light-button.toggled {
+    border-color: #333;
+  }
+
+  .dark-button.toggled {
+    border-color: #fff;
+  }
+
+  .info-text {
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .font-size-buttons {
+    display: flex;
+    margin-bottom: 10px;
+  }
+
+  .font-size-button {
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  .font-family-buttons {
+    display: flex;
+    margin-bottom: 10px;
+  }
+
+  .font-family-button {
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px;
+  }
+</style>
+</head>
+<body class="light-mode">
+  <div class="mode-buttons">
+    <button class="mode-button light-button toggled" onclick="setLightMode()">Light Mode</button>
+    <button class="mode-button dark-button" onclick="setDarkMode()">Dark Mode</button>
+  </div>
+
+  <p class="info-text" id="info-text">This is a small piece of text.</p>
+
+
+  <div class="font-size-buttons">
+    <button class="font-size-button" onclick="increaseFontSize()">+</button>
+    <button class="font-size-button" onclick="decreaseFontSize()">-</button>
+  </div>
+
+  <div class="font-family-buttons">
+    <button class="font-family-button" onclick="changeFont('Arial, sans-serif')">Arial</button>
+    <button class="font-family-button" onclick="changeFont('Times New Roman, serif')">Times New Roman</button>
+    <button class="font-family-button" onclick="changeFont('MedievalSharp, cursive')">MedievalSharp</button>
+  </div>
+
+  <script>
+    function setLightMode() {
+      document.body.classList.remove('dark-mode');
+      document.body.classList.add('light-mode');
+      document.querySelector('.light-button').classList.add('toggled');
+      document.querySelector('.dark-button').classList.remove('toggled');
+      localStorage.setItem('theme', 'light-mode');
+    }
+
+    function setDarkMode() {
+      document.body.classList.remove('light-mode');
+      document.body.classList.add('dark-mode');
+      document.querySelector('.dark-button').classList.add('toggled');
+      document.querySelector('.light-button').classList.remove('toggled');
+      localStorage.setItem('theme', 'dark-mode');
+    }
+
+    function increaseFontSize() {
+      var infoText = document.getElementById('info-text');
+      var currentSize = parseInt(window.getComputedStyle(infoText, null).getPropertyValue('font-size'));
+      infoText.style.fontSize = (currentSize + 2) + 'px';
+      localStorage.setItem('fontSize', infoText.style.fontSize);
+    }
+
+    function decreaseFontSize() {
+      var infoText = document.getElementById('info-text');
+      var currentSize = parseInt(window.getComputedStyle(infoText, null).getPropertyValue('font-size'));
+      infoText.style.fontSize = (currentSize - 2) + 'px';
+      localStorage.setItem('fontSize', infoText.style.fontSize);
+    }
+
+    function changeFont(fontFamily) {
+      var infoText = document.getElementById('info-text');
+      infoText.style.fontFamily = fontFamily;
+      localStorage.setItem('fontFamily', fontFamily);
+    }
+
+    const currentTheme = localStorage.getItem('theme');
+    const savedFontFamily = localStorage.getItem('fontFamily');
+    const savedFontSize = localStorage.getItem('fontSize');
+
+    if (currentTheme === 'dark-mode') {
+      setDarkMode();
+    } else {
+      setLightMode();
+    }
+
+    if (savedFontFamily) {
+      changeFont(savedFontFamily);
+    }
+
+    if (savedFontSize) {
+      document.getElementById('info-text').style.fontSize = savedFontSize;
+    }
+  </script>
+</body>
+</html>
+
+
+
+<!-- <!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light/Dark Mode Toggle</title>
+    <style>
+         
+      body {
+        transition: background-color 0.3s ease;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      
+      /* Light mode styles */
+      body.light-mode {
+        background-color: #f0f0f0;
+        color: #333;
+      }
+    
+      /* Dark mode styles */
+      body.dark-mode {
+        background-color: #333;
+        color: #ffffff; /* Neon Green */
+      }
+    
+      .mode-buttons {
+        display: flex;
+        margin-bottom: 20px;
+      }
+    
+      .mode-button {
+        margin-right: 10px;
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        border: 2px solid transparent;
+      }
+    
+      .light-button {
+        background-color: #fff;
+        color: #333;
+      }
+    
+      .dark-button {
+        background-color: #333;
+        color: #fff;
+      }
+    
+      .light-button.toggled {
+        border-color: #333;
+      }
+    
+      .dark-button.toggled {
+        border-color: #fff;
+      }
+    
+      .info-text {
+        font-size: 14px;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+    
+      .font-size-buttons {
+        display: flex;
+        margin-bottom: 10px;
+      }
+    
+      .font-size-button {
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 10px;
+      }
+    
+      .font-family-buttons {
+        display: flex;
+        margin-bottom: 10px;
+      }
+    
+      .font-family-button {
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 10px;
+      }
+
+      /* Styling for the back button */
+      .back-button {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 10px;
+        color: #333;
+        background-color: #fff;
+        border: 2px solid transparent;
+        width: 130px;
+      }
+
+      .back-button:hover {
+        background-color: #ddd;
+      }
+
+      .back-button.toggled {
+        border-color: #333;
+      }
+    
+    </style>
+    </head>
+    <h1>settings</h1>
+    <body class="light-mode">
+
+      <a href="hoofdmenu.html" class="back-button toggled"><h3>Back to menu</h3></a>
+      
+      <div class="mode-buttons">
+        <button class="mode-button light-button toggled" onclick="setLightMode()">Light Mode</button>
+        <button class="mode-button dark-button" onclick="setDarkMode()">Dark Mode</button>
+      </div>
+      <p class="info-text" id="info-text">This is a small piece of text.</p>
+    
+    
+      <div class="font-size-buttons">
+        <button class="font-size-button" onclick="increaseFontSize()">+</button>
+        <button class="font-size-button" onclick="decreaseFontSize()">-</button>
+      </div>
+    
+      <div class="font-family-buttons">
+        <button class="font-family-button" onclick="changeFont('Arial, sans-serif')">Arial</button>
+        <button class="font-family-button" onclick="changeFont('Times New Roman, serif')">Times New Roman</button>
+        <button class="font-family-button" onclick="changeFont('MedievalSharp, cursive')">MedievalSharp</button>
+      </div>
+
+      <div class="save-settings">
+        <button class="font-family-button" onclick="saveSettings()"><h3>Save Settings</h3></button>
+    </div>
+    
+      <script>
+        function setLightMode() {
+          document.body.classList.remove('dark-mode');
+          document.body.classList.add('light-mode');
+          document.querySelector('.light-button').classList.add('toggled');
+          document.querySelector('.dark-button').classList.remove('toggled');
+          localStorage.setItem('theme', 'light-mode');
+        }
+    
+        function setDarkMode() {
+          document.body.classList.remove('light-mode');
+          document.body.classList.add('dark-mode');
+          document.querySelector('.dark-button').classList.add('toggled');
+          document.querySelector('.light-button').classList.remove('toggled');
+          localStorage.setItem('theme', 'dark-mode');
+        }
+    
+        function increaseFontSize() {
+          var infoText = document.getElementById('info-text');
+          var currentSize = parseInt(window.getComputedStyle(infoText, null).getPropertyValue('font-size'));
+          infoText.style.fontSize = (currentSize + 2) + 'px';
+          localStorage.setItem('fontSize', infoText.style.fontSize);
+        }
+    
+        function decreaseFontSize() {
+          var infoText = document.getElementById('info-text');
+          var currentSize = parseInt(window.getComputedStyle(infoText, null).getPropertyValue('font-size'));
+          infoText.style.fontSize = (currentSize - 2) + 'px';
+          localStorage.setItem('fontSize', infoText.style.fontSize);
+        }
+    
+        function changeFont(fontFamily) {
+          var infoText = document.getElementById('info-text');
+          infoText.style.fontFamily = fontFamily;
+          localStorage.setItem('fontFamily', fontFamily);
+        }
+
+        function saveSettings(){
+            
+        }
+
+        const currentTheme = localStorage.getItem('theme');
+        const savedFontFamily = localStorage.getItem('fontFamily');
+        const savedFontSize = localStorage.getItem('fontSize');
+    
+        if (currentTheme === 'dark-mode') {
+          setDarkMode();
+        } else {
+          setLightMode();
+        }
+    
+        if (savedFontFamily) {
+          changeFont(savedFontFamily);
+        }
+    
+        if (savedFontSize) {
+          document.getElementById('info-text').style.fontSize = savedFontSize;
+        }
+
+        function saveSettings() {
+    // Instellingen opslaan in localStorage
+    const currentTheme = document.body.classList.contains('dark-mode') ? 'dark-mode' : 'light-mode';
+    localStorage.setItem('theme', currentTheme);
+
+    const infoText = document.getElementById('info-text');
+    const savedFontSize = infoText ? window.getComputedStyle(infoText, null).getPropertyValue('font-size') : null;
+    if (savedFontSize) {
+        localStorage.setItem('fontSize', savedFontSize);
+    }
+
+    const savedFontFamily = infoText ? window.getComputedStyle(infoText, null).getPropertyValue('font-family') : null;
+    if (savedFontFamily) {
+        localStorage.setItem('fontFamily', savedFontFamily);
+    }
+
+    // Geef feedback aan de gebruiker dat de instellingen zijn opgeslagen, bijvoorbeeld met een alert
+    alert('Settings saved successfully!');
+}
+      </script>
+    </body>
+</html> -->
+
