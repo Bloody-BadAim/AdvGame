@@ -6,6 +6,7 @@ import { ExampleItem, ExampleItemAlias } from "./items/ExampleItem";
 import { ExampleRoom, ExampleRoomAlias } from "./rooms/ExampleRoom";
 import { StartupRoom, StartupRoomAlias } from "./rooms/StartupRoom";
 import { JungleRoom, JungleRoomAlias } from "./rooms/jungle";
+import { kopmuntRoom, kopmuntRoomAlias } from "./rooms/kopmuntRoom";
 import { LakeSideRoom, LakeSideRoomAlias } from "./rooms/lakeSideRoom";
 import { portRoom, portRoomAlias } from "./rooms/portRoom";
 import { PlayerSession } from "./types";
@@ -53,14 +54,20 @@ export function getRoomByAlias(alias: string): Room | undefined {
         case ExampleRoomAlias:
             return new ExampleRoom();
 
-            case LakeSideRoomAlias:
-                return new LakeSideRoom();
+        case LakeSideRoomAlias:
+            return new LakeSideRoom();
 
-                case JungleRoomAlias:
-                    return new JungleRoom();
+        case JungleRoomAlias:
+            return new JungleRoom();
 
-                    case portRoomAlias:
-                        return new portRoom();
+        case portRoomAlias:
+            return new portRoom();
+
+        case kopmuntRoomAlias:
+            return new kopmuntRoom();
+
+
+
     }
 
     return undefined;
