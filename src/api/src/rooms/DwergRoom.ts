@@ -18,12 +18,12 @@ export class DwergRoom extends Room {
 
     public examine(): ActionResult | undefined {
         // if you examine the dwarf, this text will show.
-        return new TextActionResult(["this dwarf is waiting for you"]);
+        return new TextActionResult(["After pocketing the stone, you wander through the wilderness, navigating its many paths. Suddenly, you come across a small figure who introduces himself as the Dwarf of entrence. He calls out to you, capturing your attention."]);
     }
 
     public name(): string {
         //name of the room in the top
-        return "dwarf";
+        return "room";
     } 
 
     public images(): string[]{
@@ -41,5 +41,12 @@ export class DwergRoom extends Room {
     public objects(): GameObject[]{
         //These are the gameobject. We have a Key and a dwarf.
         return [this, new KeyItem(), new DwergCharacter()];
+    }
+
+    public getPointerPosition(): { x: number; y: number } {
+        return { x: 105, y: 275 };
+    }
+    public image(): string[] {
+        return ["map"];
     }
 }

@@ -36,4 +36,11 @@ export class BackDoorRoom extends Room{
         //These are the gameobject. We have a Key and a dwarf.
         return [this, new GateCharacter];
     }
+
+    public getPointerPosition(): { x: number; y: number } {
+        return { x: 160, y: 260 };
+    }
+    public image(): string[] {
+        return ["map"];
+    }
 }

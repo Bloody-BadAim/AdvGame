@@ -18,12 +18,12 @@ export class DwergCharacter extends Character implements Examine {
         // If user chooses option 1, the code below will happen.
         if (choiceId === 1) {
             //This text will show when user chooses option 1
-            return new TalkActionResult(this, ["You kept the stone to yourself. Enter the next room."], [
+            return new TalkActionResult(this, ["Deciding against giving up the stone, you hold onto it, feeling its presence in your pocket. The Dwarf of Letters watches you, waiting. You choose to keep the mysterious stone, ready to face whatever comes from this decision as you continue on your journey."], [
                 new TalkChoiceAction(5, "next room")
             ]);
         }
         if (choiceId === 2) {
-            return new TalkActionResult(this, ["The dwarf is happy you gave the stone. In return he gives you a key, and access to the next room!"], [
+            return new TalkActionResult(this, ["Yet, something inside you trusts him; you feel a compelling urge to give him the stone. So, you relinquish it. In exchange, he offers you guidance across the peculiar bridge and hands you a key."], [
                 new TalkChoiceAction(3, "inspect key"),
             ]);
         }
@@ -46,7 +46,7 @@ export class DwergCharacter extends Character implements Examine {
             return room.examine();
         }
         // these are the first 2 options when you talk to the dwarf.
-        return new TalkActionResult(this, ["The dwarf wants the stone from you. Do you give the stone or do you keep the stone?"], [
+        return new TalkActionResult(this, ["While speaking with this being, he expresses a need for the stone. To cross the river using his bridge, he insists you must hand over the stone to him or you can stride on the bridge without giving it up. He refers to it as his bridge, as though this small man could have constructed the formidable structure that stands behind him."], [
             new TalkChoiceAction(1, "keep stone"),
             new TalkChoiceAction(2, "give stone")
         ]);

@@ -25,7 +25,7 @@ export class GateCharacter extends Character implements Examine {
             ]);
         }
         if (choiceId === 2) {
-            return new TalkActionResult(this, ["You dropped the key. No you dont have anything to open the gate. you lost."], [
+            return new TalkActionResult(this, ["You dropped the key and lost it. Now you dont have anything to open the gate. you lost."], [
                 new TalkChoiceAction(3, "back to menus"),
             ]);
         }
@@ -44,7 +44,7 @@ export class GateCharacter extends Character implements Examine {
             return room.examine();
         }
         // these are the first 2 options when you talk to the dwarf.
-        return new TalkActionResult(this, ["You are standing in front of a gate. What are you doin?"], [
+        return new TalkActionResult(this, ["You are standing in front of a gate. What are you doing?"], [
             new TalkChoiceAction(1, "Enter key"),
             new TalkChoiceAction(2, "drop key")
         ]);
@@ -55,6 +55,6 @@ export class GateCharacter extends Character implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["The dwarf wants to be in contact with you!"]);
+        return new TextActionResult(["The gate wants to speak with you!"]);
     }
 }
