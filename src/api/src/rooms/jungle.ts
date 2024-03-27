@@ -5,7 +5,8 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
-import { resetPlayerSession } from "../instances";
+import { getPlayerSession, resetPlayerSession } from "../instances";
+import { portRoom } from "./portRoom";
 
 
 export const JungleRoomAlias:string = "Jungle";
@@ -32,12 +33,19 @@ export class JungleRoom extends Room {
         return [this];
     }
     public actions(): Action[] {
-        return [new ExamineAction(), new CustomAction("take","Take the stone",false),new CustomAction("exit", "Exit the game", false)];
+        return [new ExamineAction(), new CustomAction("take","Take the stone",false),new CustomAction("exit", "Exit the game", false), new CustomAction("naar-poort","Venture Further", false)];
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "take") {
             return new TextActionResult(["The stone in your grasp was heavy, laden with an invisible burden that now rested on your shoulders. And yet, there was an undeniable urge to claim it, to make it yours. Its gleam and subtle vibrations hinted at a hidden splendor and arcane might, compelling you to shield it from the world's eyes. So, you tucked it away in your pocket, a secret gem, imbued with mystery and significance, too precious to expose to the daylight."]);
-    }
+        }
+        if (alias === "naar-poort") {
+            const room: portRoom = new portRoom();
+
+            getPlayerSession().currentRoom = room.alias;
+    
+            return room.examine();
+        }
     if (alias === "exit") {
         resetPlayerSession();
         return new TextActionResult(["Welcom!!"]);
