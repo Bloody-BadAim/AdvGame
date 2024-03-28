@@ -1,6 +1,6 @@
 import { ActionReference, GameObjectReference, GameState } from "@shared/types";
 import { LitElement, TemplateResult, css, html, nothing } from "lit";
-import { customElement, state } from "lit/decorators.js";
+import { customElement } from "lit/decorators.js";
 import { getState, performAction } from "../services/routeService";
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
@@ -20,7 +20,6 @@ gsap.registerPlugin(Flip, ScrollTrigger, Observer, ScrollToPlugin, Draggable, Mo
 
 @customElement("game-canvas")
 export class GameCanvas extends LitElement {
-    @state() private hasTitleAnimated = false;
 
     public static styles = css`
      .footer .button.disabled {
@@ -41,11 +40,12 @@ export class GameCanvas extends LitElement {
 
 .title {
     text-align: center;
-    background-color: #364a7c;
     height: 20px;
-    border: 2px solid #755fc5;
-    border-radius: 0 0 10px 10px;
-    width:100%;
+    width:auto;
+}
+.letter {
+    display: inline-block;
+    transform-origin: center;
 }
 
 .header {
@@ -180,7 +180,6 @@ export class GameCanvas extends LitElement {
         transform: translate(-50%, -50%) scale(0.8);
     }
 }
-/* Adjust pointer and sidebar sizes on smaller screens */
 @media (max-width: 998px) {
     .sidebar {
         width: 30%;
@@ -350,12 +349,7 @@ export class GameCanvas extends LitElement {
         super.updated(changedProperties);
         if (changedProperties.has("roomTitle")) {
             this.animateTitle();
-          }
-        // If the title hasn't animated yet and it exists, animate it
-        if (!this.hasTitleAnimated && this.roomTitle) {
-            this.animateTitle();
-            this.hasTitleAnimated = true; // Set the flag so it doesn't animate again
-          }
+        }
         if (changedProperties.has("gameState")) {
             console.log("Game state updated:", this.gameState);
             if (this.gameState && this.gameState.pointerPosition) {
@@ -365,20 +359,6 @@ export class GameCanvas extends LitElement {
             }
         }
     }
-    private animateTitle(): void {
-        const titleElement: Element | null | undefined = this.shadowRoot?.querySelector(".title");
-        if (titleElement) {
-          gsap.from(titleElement, {
-            opacity: 0,
-            y: -20, // Start the animation from 20 pixels above its starting position
-            duration: 0.5, // The animation should take 0.5 seconds
-            ease: "power2.out", // Use a slight easing for smoothness
-            onComplete: () => {
-              // No need to log every time, but this is where you could handle something after the animation
-            }
-          });
-        }
-      }
     private updatePointerPosition(newPosition: { x: number, y: number }): void {
         console.log("Pointer will move to:", newPosition);
         this.animatePointerToNewPosition(newPosition);
@@ -408,6 +388,20 @@ export class GameCanvas extends LitElement {
 
         this.updateState(state);
     }
+    private animateTitle(): void {
+        const titleElement: HTMLElement | null |undefined= this.shadowRoot?.getElementById("title");
+        if (titleElement) {
+            gsap.to(titleElement.querySelectorAll(".letter"), {
+                duration: 0.8,
+                opacity: 1,
+                scale: 1,
+                stagger: 0.05,
+                ease: "back.out(1.7)",
+            });
+        }
+    }
+    
+    
 
     protected render(): TemplateResult {
 
@@ -441,9 +435,10 @@ export class GameCanvas extends LitElement {
 
     private renderTitle(): TemplateResult {
         if (this.roomTitle) {
-            return html`<div class="title">${this.roomTitle}</div>`;
+            const letters: TemplateResult<1>[] = this.roomTitle.split("").map((letter) => 
+                html`<span class="letter" style="opacity: 0; transform: scale(0);">${letter}</span>`);
+            return html`<div class="title" id="title">${letters}</div>`;
         }
-
         return html`${nothing}`;
     }
     private renderHeader(): TemplateResult {
