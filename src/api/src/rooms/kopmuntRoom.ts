@@ -22,11 +22,11 @@ export class kopmuntRoom extends Room {
         return { x: 118, y: 121 };
     }
     public examine(): ActionResult | undefined {
-       return new TextActionResult([ "The knight welcomes you to your castle, but before you can enter,", 
-       "he asks for you to choose a side on his coin.",
-       "The coin glows under the moonlight, and you feel a pressing urge to make a choice immediately.",
-       "THe tosses it into the air.", 
-       "As it spins, he asks you to choose which side of the coin you want it to land on.", 
+       return new TextActionResult([ `The knight welcomes you to your castle, but before you can enter, 
+       he asks for you to choose a side on his coin.,
+       The coin glows under the moonlight, and you feel a pressing urge to make a choice immediately.,
+       THe tosses it into the air., 
+       As it spins, he asks you to choose which side of the coin you want it to land on.,` 
     ]);
 
     }
