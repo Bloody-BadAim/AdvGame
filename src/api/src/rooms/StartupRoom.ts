@@ -5,8 +5,7 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession } from "../instances";
-import { DwergRoom } from "./DwergRoom";
-// import { LakeSideRoom } from "./lakeSideRoom";
+import { LakeSideRoom } from "./lakeSideRoom";
 
 
 
