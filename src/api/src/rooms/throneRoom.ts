@@ -19,6 +19,9 @@ export class ThroneRoom extends Room {
     public constructor() {
         super(ThroneRoomAlias);
     }
+    public getPointerPosition(): { x: number; y: number; } {
+        return { x: 0, y: 0 };
+    }
 
     public name(): string {
         return "Throneroom";

@@ -17,6 +17,9 @@ export class RiddleRoom extends Room {
     public constructor() {
         super(RiddleRoomAlias);
     }
+    public getPointerPosition(): { x: number; y: number; } {
+        return { x: 0, y: 0 };
+    }
     public name(): string {
         return "Riddleroom";
     }
