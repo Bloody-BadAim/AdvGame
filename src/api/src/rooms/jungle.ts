@@ -6,7 +6,6 @@ import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession, resetPlayerSession } from "../instances";
-import { portRoom } from "./portRoom";
 import { DwergRoom } from "./DwergRoom";
 
 

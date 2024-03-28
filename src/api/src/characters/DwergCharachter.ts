@@ -5,7 +5,7 @@ import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
-import { BackDoorRoom } from "../rooms/BackDoorRoom";
+import { portRoom } from "../rooms/portRoom";
 
 export const DwergcharacterAlias: string = "dwarf";
 export class DwergCharacter extends Character implements Examine {
@@ -34,14 +34,14 @@ export class DwergCharacter extends Character implements Examine {
         }
         if (choiceId === 4) {
             // If they choose 4, this code wil lead them to the next room so they can continue their journey.
-            const room: BackDoorRoom = new BackDoorRoom();
+            const room: portRoom = new portRoom();
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }
 
         if (choiceId === 5) {
             // Same for option 5.
-            const room: BackDoorRoom = new BackDoorRoom();
+            const room: portRoom = new portRoom();
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }

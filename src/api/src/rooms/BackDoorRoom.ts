@@ -7,7 +7,7 @@ import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { GateCharacter } from "../characters/GateCharacter";
 
-export const BackDoorRoomAlias: string = "BackDoor"
+export const BackDoorRoomAlias: string = "BackDoor";
 
 export class BackDoorRoom extends Room{
     
@@ -16,11 +16,11 @@ export class BackDoorRoom extends Room{
     }
     // examine function with text.
     public examine(): ActionResult | undefined{
-        return new TextActionResult(["This gate will lead you to the castle"])
+        return new TextActionResult(["This gate will lead you to the castle"]);
     }
     // Name of the room.
     public name(): string {
-        return "Backdoor"   
+        return "Backdoor";   
      }
      // The background image.
     public images(): string[] {

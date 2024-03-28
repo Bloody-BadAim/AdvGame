@@ -5,7 +5,9 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
-import { getPlayerSession, resetPlayerSession } from "../instances";
+import { getPlayerSession } from "../instances";
+import { BackDoorRoom } from "./BackDoorRoom";
+import { ThroneRoom } from "./throneRoom";
 
 
 export const kopmuntRoomAlias:string = "kopmuntRoom";
@@ -47,15 +49,17 @@ export class kopmuntRoom extends Room {
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
   
 if (alias === "kop") {
-   const room: koen = new koen();
+   const room: ThroneRoom = new ThroneRoom();
 
    getPlayerSession().currentRoom = room.alias;
    return room.examine();
 }
 
 if (alias === "munt") {
-    resetPlayerSession();
-    return (["Welcome back!!"]);
+    const room: BackDoorRoom = new BackDoorRoom();
+
+   getPlayerSession().currentRoom = room.alias;
+   return room.examine();
 }
 
 

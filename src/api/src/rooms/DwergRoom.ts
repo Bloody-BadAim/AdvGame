@@ -19,6 +19,7 @@ export class DwergRoom extends Room {
     public examine(): ActionResult | undefined {
         // if you examine the dwarf, this text will show.
         return new TextActionResult(["After pocketing the stone, you wander through the wilderness, navigating its many paths. Suddenly, you come across a small figure who introduces himself as the Dwarf of entrence. He calls out to you, capturing your attention."]);
+    
     }
 
     public name(): string {
