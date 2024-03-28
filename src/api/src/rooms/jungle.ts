@@ -16,11 +16,17 @@ export class JungleRoom extends Room {
     public name(): string {
         return "Jungle";
     }
+    public getPointerPosition(): { x: number; y: number } {
+        return { x: 20, y: 90 };
+    }
     public examine(): ActionResult | undefined {
        return new TextActionResult(["As your journey toward the fortress, a peculiar gleam diverts your path. Hidden among the wilderness, you discover a rock emitting a mysterious, otherworldly glow. Unlike any mundane stone, its surface is eerily smooth, and it vibrates with a faint, yet unsettling hum, as if containing a storm within its bounds.The choice you face now is filled with uncertainty. Leave it, and you continue your journey untouched by its potential peril. This decision is more than a mere fork in the road."]);
     }
     public images(): string[] {
         return ["jungle"];
+    }
+    public image(): string[] {
+        return ["map"];
     }
     public objects(): GameObject[] {
         return [this];
@@ -30,7 +36,7 @@ export class JungleRoom extends Room {
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "take") {
-            return new TextActionResult(["This is so heavy deamn..."]);
+            return new TextActionResult(["The stone in your grasp was heavy, laden with an invisible burden that now rested on your shoulders. And yet, there was an undeniable urge to claim it, to make it yours. Its gleam and subtle vibrations hinted at a hidden splendor and arcane might, compelling you to shield it from the world's eyes. So, you tucked it away in your pocket, a secret gem, imbued with mystery and significance, too precious to expose to the daylight."]);
     }
     if (alias === "exit") {
         resetPlayerSession();
@@ -38,4 +44,5 @@ export class JungleRoom extends Room {
     }
     return undefined;
 }
+
 }

@@ -47,6 +47,12 @@ export abstract class Room extends GameObject implements Examine, Custom {
         return [];
     }
 
+    public image(): string[] {
+        return [];
+    }
+    // Define an abstract method to get the pointer position
+    public abstract getPointerPosition():{x: number; y: number ;}
+
     public abstract examine(): ActionResult | undefined;
 
     // @ts-expect-error We don't want to prefix the unused arguments in a base class

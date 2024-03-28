@@ -13,6 +13,9 @@ import { ExampleItem } from "../items/ExampleItem";
 export const ExampleRoomAlias: string = "example-room";
 
 export class ExampleRoom extends Room implements Example {
+    public getPointerPosition(): { x: number; y: number; } {
+        return { x: 900, y: 400 }; 
+    }
     public constructor() {
         super(ExampleRoomAlias, ExampleActionAlias);
     }

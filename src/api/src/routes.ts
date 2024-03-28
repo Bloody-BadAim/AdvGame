@@ -127,12 +127,15 @@ function convertActionResultToGameState(actionResult?: ActionResult): GameState 
     //NOTE: Seems like repeated code, but the room can have changed after performing an action!
     const playerSession: PlayerSession = getPlayerSession();
 
-    const room: Room | undefined = getRoomByAlias(playerSession.currentRoom);
+    const room: Room|undefined = getRoomByAlias(playerSession.currentRoom);
+    
+   
 
     if (!room) {
+        console.error("Room is undefined. Cannot get pointer position.");
         return undefined;
     }
-
+    const pointerPosition: { x: number; y: number;} = room.getPointerPosition();
     let actions: ActionReference[];
 
     if (actionResult instanceof TalkActionResult) {
@@ -145,8 +148,10 @@ function convertActionResultToGameState(actionResult?: ActionResult): GameState 
         roomAlias: room.alias,
         roomTitle: room.name(),
         roomImages: room.images(),
+        mapImages:room.image(),
         text: (actionResult as TextActionResult)?.text || ["That doesn't make any sense."],
         actions: actions,
         objects: room.objects().map((e) => e.toReference()),
+        pointerPosition: pointerPosition,
     };
 }
