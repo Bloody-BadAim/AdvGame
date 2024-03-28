@@ -22,166 +22,200 @@ gsap.registerPlugin(Flip, ScrollTrigger, Observer, ScrollToPlugin, Draggable, Mo
 export class GameCanvas extends LitElement {
 
     public static styles = css`
-    .footer .button.disabled {
+     .footer .button.disabled {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
 }
-        .game {
-            height: 80%;
-            display: flex;
-            grid-template-columns: 1fr;
-            grid-template-rows: auto auto 1fr auto;
-            grid-column-gap: 0px;
-            grid-row-gap: 0px;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-        }
-        .title {
-            text-align: center;
-            background-color: #364a7c;
-            height:20px;
-            border:2px solid #755fc5;
-            border-radius: 0 0 10px 10px;
-        }
-        .header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            height: 400px;
-}
-
-        .header img {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto; 
-            height: auto; 
-            image-rendering: pixelated;
-            display: flex;
-}
-
-        .header img:nth-child(n + 2) {
-            position: absolute;
-}
-
-
-
-        .content {
-            flex-grow: 1;
-            margin-top: 1px;
-            padding: 0 10px;
-        }
-
-        .content p {
-            margin: 0 0 1px 0;
-        }
-
-        .content p:last-of-type {
-            margin: 0;
-        }
-        .footer {
-            border-radius: 10px 10px 0 0;
-            background-color: #364a7c;
-            border: 1px solid #6b56d2;
-            display: flex;
-            height: 105px;
-        }
-        .footer .buttons {
-            display: flex;
-            flex-direction: column;
-            overflow: auto;
-            padding: 10px 10px 0 10px;
-        }
-        .footer .button {
-            background-color: #664fd5;
-            border: 1px solid #2b00ff;
-            padding: 5px 10px;
-            margin: 0 0 10px 10px;
-            text-transform: uppercase;
-            cursor: pointer;
-            display: inline-block;
-            user-select: none;
-        }
-        .footer .button:hover {
-        background-color: #332c57;
-        }
-       
-    .sidebar {
-    box-sizing: border-box;
-    position: absolute;
-    max-width: 100%;
+   .game {
+    display: flex;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    flex-direction: column;
+    justify-content: space-between;
     height: 100%;
-    width: 17%;
+}
+
+.title {
+    text-align: center;
+    height: 20px;
+    width:auto;
+}
+.letter {
+    display: inline-block;
+    transform-origin: center;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    height: 350px;
+}
+
+.header img {
+    max-width: calc(100% - 15%);
+    max-height: 90%;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 8px auto;
+}
+
+.content {
+    flex-grow: 1;
+    margin-top: 2px;
+    padding: 0 10px;
+    overflow:wrap;
+    margin-left: 20px;
+    display: inline-block;
+}
+
+.content p {
+            margin: 0 0 1px 0;
+            overflow:wrap;
+            padding-left:20px;
+        }
+
+.footer {
+    border-radius: 10px 10px 0 0;
+    background-color: #364a7c;
+    border: 1px solid #6b56d2;
+    display: flex;
+    height: auto;
+    width:auto;
+    overflow:wrap;
+    flex-direction: column;
+}
+
+.footer .buttons {
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+    padding: 10px 10px 0 10px;
+}
+
+.footer .button {
+    background-color: #664fd5;
+    border: 1px solid #2b00ff;
+    padding: 5px 10px;
+    margin: 0 0 10px 10px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-block;
+    user-select: none;
+}
+
+.footer .button:hover {
+    background-color: #332c57;
+}
+
+.sidebar {
+    position: fixed;
+    height: 100%;
+    width: 16%;
     left: 0;
     top: 0;
     background: #364a7c;
     border: 5px solid #755fc5;
     border-radius: 0px 20px 0px 20px;
-    padding-right: 4px;
+    padding: 4px;
     word-wrap: break-word;
     overflow-wrap: break-word;
     white-space: normal;
 }
 
 .sidebar img {
-    max-width: 50%;
-    max-height: 50%;
-    width: auto;
+    max-width: 70%;
     height: auto;
-    image-rendering: pixelated;
-    justify-content: center;
-    align-items: center;
     display: block;
-    margin: 0 auto;
+    margin: 10px auto;
 }
-.map img{
+
+.map img {
     max-width: 100%;
     max-height: 100%;
     width: auto;
     height: auto;
-    justify-content: center;
-    align-items: center;
     display: block;
     margin: 0 auto;
     border: 4px solid #755fc5;
     margin-top: 8px;
+   
 }
-/* .map{
-    position:relative;
-} */
-/* Responsive adjustments */
-@media (max-width: 768px) {
+
+.map {
+    margin-top: 20px;
+    position: relative;
+    padding-right: 8px;
+}
+
+.pointer {
+    position: absolute;
+    display:block;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 35px;
+    transform: translate(-50%, -50%) scale(1);
+}
+@media (max-width: 1300px) {
     .sidebar {
-        width: 30%; /* Increase width for smaller screens */
-        border-radius: 0px 10px 0px 10px; /* Adjust border-radius */
+        width: 20%;
+    }
+    
+    .header,
+    .footer,
+    .content {
+        padding-left: 20%; /* Adjust padding to match sidebar width */
+    }
+    .title{
+        padding-left: 10%;
     }
 
-    .sidebar img {
-        max-width: 70%; /* Allow images to take more space if needed */
-        margin-left: 15%; /* Adjust margin to keep the image centered */
+    .pointer {
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+}
+@media (max-width: 998px) {
+    .sidebar {
+        width: 30%;
+    }
+    
+    .header,
+    .footer,
+    .content {
+        padding-left: 40%; /* Adjust padding to match sidebar width */
+    }
+    .title{
+        padding-left: 20%;
+    }
+
+    .pointer {
+        transform: translate(-50%, -50%) scale(0.12);
     }
 }
 
 @media (max-width: 480px) {
     .sidebar {
-        width: 40%; /* Further increase width for very small screens */
+        width: 40%;
+    }
+   
+    .header,
+    .footer,
+    .content {
+        padding-left: 40%;
+    }
+    .title{
+        padding-left: 20%;
     }
 
-    .sidebar img {
-        max-width: 80%; /* Allow even more space for the image */
-        margin-left: 10%; /* Adjust margin to keep the image centered */
+    .pointer {
+        transform: translate(-50%, -50%) scale(0.6);
     }
-}
-.pointer {
-    position: absolute;
-    top: 0;
-    left: 0;
-    /* Ensure width and height are set so it displays correctly */
-    will-change: transform; /* Optimizes animations */
-    width: 20px; /* Set the width of the pointer */
-            height: 30px; /* Set the height of the pointer */
 }
 
 
@@ -219,12 +253,12 @@ export class GameCanvas extends LitElement {
             console.error("Error fetching game state:", error);
         }
     }
-    
+
 
     private updateState(state: GameState): void {
         if (this.gameState?.pointerPosition && state.pointerPosition) {
             this.animatePointerToNewPosition(state.pointerPosition);
-          }
+        }
         //Reset the component
         this.gameState = state;
         this.requestUpdate();
@@ -251,20 +285,20 @@ export class GameCanvas extends LitElement {
     private animatePointerToNewPosition(newPosition: { x: number, y: number }): void {
         const pointerElement: Element | null | undefined = this.shadowRoot?.querySelector(".pointer");
         if (pointerElement) {
-          gsap.fromTo(pointerElement, {
-            x: this.pointerInitialPosition.x,
-            y: this.pointerInitialPosition.y
-          }, {
-            x: newPosition.x,
-            y: newPosition.y,
-            duration: 2, 
-            ease: "power2.out",
-            onComplete: () => {
-              this.pointerInitialPosition = { ...newPosition };
-            }
-          });
+            gsap.fromTo(pointerElement, {
+                x: this.pointerInitialPosition.x,
+                y: this.pointerInitialPosition.y
+            }, {
+                x: newPosition.x,
+                y: newPosition.y,
+                duration: 2,
+                ease: "power2.out",
+                onComplete: () => {
+                    this.pointerInitialPosition = { ...newPosition };
+                }
+            });
         }
-      }
+    }
     public displayText(text: string, paragraphIndex: number): void {
         if (this.isTextDisplaying || !this.contentText) {
             return;
@@ -310,8 +344,12 @@ export class GameCanvas extends LitElement {
         }
     }
 
-    
+
     public updated(changedProperties: Map<PropertyKey, unknown>): void {
+        super.updated(changedProperties);
+        if (changedProperties.has("roomTitle")) {
+            this.animateTitle();
+        }
         if (changedProperties.has("gameState")) {
             console.log("Game state updated:", this.gameState);
             if (this.gameState && this.gameState.pointerPosition) {
@@ -321,7 +359,7 @@ export class GameCanvas extends LitElement {
             }
         }
     }
-     private updatePointerPosition(newPosition: { x: number, y: number }): void {
+    private updatePointerPosition(newPosition: { x: number, y: number }): void {
         console.log("Pointer will move to:", newPosition);
         this.animatePointerToNewPosition(newPosition);
     }
@@ -350,9 +388,23 @@ export class GameCanvas extends LitElement {
 
         this.updateState(state);
     }
+    private animateTitle(): void {
+        const titleElement: HTMLElement | null |undefined= this.shadowRoot?.getElementById("title");
+        if (titleElement) {
+            gsap.to(titleElement.querySelectorAll(".letter"), {
+                duration: 0.8,
+                opacity: 1,
+                scale: 1,
+                stagger: 0.05,
+                ease: "back.out(1.7)",
+            });
+        }
+    }
+    
+    
 
     protected render(): TemplateResult {
-    
+
         const pointerPosition: { x: number, y: number } = this.gameState?.pointerPosition || { x: 0, y: 0 };
         return html`
             <div class="game">
@@ -379,13 +431,14 @@ export class GameCanvas extends LitElement {
             </div>
         `;
     }
-   
-    
+
+
     private renderTitle(): TemplateResult {
         if (this.roomTitle) {
-            return html`<div class="title">${this.roomTitle}</div>`;
+            const letters: TemplateResult<1>[] = this.roomTitle.split("").map((letter) => 
+                html`<span class="letter" style="opacity: 0; transform: scale(0);">${letter}</span>`);
+            return html`<div class="title" id="title">${letters}</div>`;
         }
-
         return html`${nothing}`;
     }
     private renderHeader(): TemplateResult {

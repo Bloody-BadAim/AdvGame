@@ -13,7 +13,7 @@ export const StartupRoomAlias: string = "startup";
 
 export class StartupRoom extends Room {
     public getPointerPosition(): { x: number; y: number; } {
-        return { x: 120, y: 235 };
+        return { x: 0, y: 0 };
     }
    
     public constructor() {
