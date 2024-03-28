@@ -14,32 +14,34 @@ export class BackDoorRoom extends Room{
     public constructor(){
         super(BackDoorRoomAlias);
     }
-
+    // examine function with text.
     public examine(): ActionResult | undefined{
         return new TextActionResult(["This gate will lead you to the castle"])
     }
-
+    // Name of the room.
     public name(): string {
         return "Backdoor"   
      }
-
+     // The background image.
     public images(): string[] {
         return [
             "BackDoor",
         ];
     }
     public actions(): Action[] {
+        // The actions you can click on as user.
         return [new ExamineAction(), new TalkAction()];
     }
 
     public objects(): GameObject[]{
-        //These are the gameobject. We have a Key and a dwarf.
+        //This is the gameobject for the gate.  
         return [this, new GateCharacter];
     }
-
+    //The pointer on the map so you can see where you are.
     public getPointerPosition(): { x: number; y: number } {
         return { x: 160, y: 260 };
     }
+    //The map image. 
     public image(): string[] {
         return ["map"];
     }

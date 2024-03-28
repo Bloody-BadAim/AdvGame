@@ -6,7 +6,6 @@ import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
 import { BackDoorRoom } from "../rooms/BackDoorRoom";
-// import { BackDoorRoom, } from "../rooms/BackDoorRoom";
 import { LakeSideRoom } from "../rooms/lakeSideRoom";
 
 export const GatecharacterAlias: string = "gate";
@@ -43,13 +42,13 @@ export class GateCharacter extends Character implements Examine {
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }
-        // these are the first 2 options when you talk to the dwarf.
+        // these are the first 2 options when you talk to the gate.
         return new TalkActionResult(this, ["You are standing in front of a gate. What are you doing?"], [
             new TalkChoiceAction(1, "Enter key"),
             new TalkChoiceAction(2, "drop key")
         ]);
     }
-
+    //Name of the character. 
     public name(): string {
         return "gate";
     }
