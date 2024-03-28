@@ -5,15 +5,15 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession } from "../instances";
-import { DwergRoom } from "./DwergRoom";
-// import { LakeSideRoom } from "./lakeSideRoom";
+import { LakeSideRoom } from "./lakeSideRoom";
+
 
 
 export const StartupRoomAlias: string = "startup";
 
 export class StartupRoom extends Room {
     public getPointerPosition(): { x: number; y: number; } {
-        return { x: 120, y: 235 };
+        return { x: 0, y: 0 };
     }
    
     public constructor() {
@@ -44,9 +44,8 @@ export class StartupRoom extends Room {
 
     public custom(alias: string, _gameObjects?: GameObject[]): ActionResult | undefined {
         if (alias === "start-game") {
-            const room: DwergRoom = new DwergRoom();
-            // const room: LakeSideRoom = new LakeSideRoom();
-
+            const room: LakeSideRoom = new LakeSideRoom();
+            
 
             //Set the current room to the example room
             getPlayerSession().currentRoom = room.alias;
