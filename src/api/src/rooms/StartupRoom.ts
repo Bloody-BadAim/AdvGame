@@ -5,13 +5,18 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession } from "../instances";
-//import { ExampleRoom } from "./ExampleRoom";
-import { LakeSideRoom } from "./lakeSideRoom";
+import { DwergRoom } from "./DwergRoom";
+// import { LakeSideRoom } from "./lakeSideRoom";
+
 
 
 export const StartupRoomAlias: string = "startup";
 
 export class StartupRoom extends Room {
+    public getPointerPosition(): { x: number; y: number; } {
+        return { x: 0, y: 0 };
+    }
+   
     public constructor() {
         super(StartupRoomAlias);
     }
@@ -19,7 +24,10 @@ export class StartupRoom extends Room {
     public name(): string {
         return "Start";
     }
-
+   
+    public image(): string[] {
+        return ["map"];
+    }
     public images(): string[] {
         return ["gamechangers"];
     }

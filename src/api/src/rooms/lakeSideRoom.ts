@@ -17,6 +17,9 @@ export class LakeSideRoom extends Room {
     public name(): string {
         return "Lakeside";
     }
+    public getPointerPosition(): { x: number; y: number } {
+        return { x: 70, y: 23 };
+    }
     public examine(): ActionResult | undefined {
        return new TextActionResult(["In a realm shrouded in mystery, you awaken on a mist covered shore, your past a whisper lost in the wind. Ahead lies the Echoes of Valor, a fortress amidst a land of shadows and secrets, beckoning you to uncover the truth of who you are. This journey is your canvas, painted with challenges and revelations, each step a clue to your forgotten identity. Let courage guide you through this enigmatic landscape, for within the trials and the mysteries that enfold, lies the key to your true self. Embrace the adventure, for in the quest to discover your identity, every moment is a story waiting to unfold."]);
     }
@@ -24,7 +27,7 @@ export class LakeSideRoom extends Room {
         return ["lakeside"];
     }
     public image(): string[] {
-        return ["map1"];
+        return ["map"];
     }
     public objects(): GameObject[] {
         return [this];
@@ -53,6 +56,9 @@ if (alias === "exit") {
 }
 
 
+
     return undefined;
-}
+    }
+
+  
 }

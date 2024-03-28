@@ -50,6 +50,8 @@ export abstract class Room extends GameObject implements Examine, Custom {
     public image(): string[] {
         return [];
     }
+    // Define an abstract method to get the pointer position
+    public abstract getPointerPosition():{x: number; y: number ;}
 
     public abstract examine(): ActionResult | undefined;
 

@@ -1,6 +1,7 @@
 import { GameObject } from "./base/gameObjects/GameObject";
 import { Room } from "./base/gameObjects/Room";
 import { getPlayerSessionFromContext, resetPlayerSessionInContext } from "./base/playerSessionMiddleware";
+import { DwergCharacter, DwergcharacterAlias } from "./characters/DwergCharachter";
 import { ExampleCharacter, ExampleCharacterAlias } from "./characters/ExampleCharacter";
 import { KingCharacter, KingCharacterAlias } from "./characters/kingCharacter";
 import { RiddleCharacterAlias, RiddlerCharacter } from "./characters/riddlerCharacter";
@@ -9,13 +10,19 @@ import { RiddleBookItem, RiddleBookItemAlias } from "./items/riddleBook";
 import { RiddlePaperItem, RiddlePaperItemAlias } from "./items/riddlePaper";
 import { ThroneBannerItem, ThroneBannerItemAlias } from "./items/throneBanner";
 import { ThronePaintingItem, ThronePaintingItemAlias } from "./items/thronePainting";
+import { GateCharacter, GatecharacterAlias } from "./characters/GateCharacter";
+import { KeyItem, KeyItemAlias} from "./items/KeyItem";
+import { BackDoorRoom, BackDoorRoomAlias } from "./rooms/BackDoorRoom";
+import { DwergRoom, DwergRoomAlias } from "./rooms/DwergRoom";
 import { ExampleRoom, ExampleRoomAlias } from "./rooms/ExampleRoom";
 import { StartupRoom, StartupRoomAlias } from "./rooms/StartupRoom";
 import { GameOverRoom, GameOverRoomAlias } from "./rooms/gameOver";
 import { JungleRoom, JungleRoomAlias } from "./rooms/jungle";
+import { kopmuntRoom, kopmuntRoomAlias } from "./rooms/kopmuntRoom";
 import { LakeSideRoom, LakeSideRoomAlias } from "./rooms/lakeSideRoom";
 import { RiddleRoom, RiddleRoomAlias } from "./rooms/riddleRoom";
 import { ThroneRoom, ThroneRoomAlias } from "./rooms/throneRoom";
+import { portRoom, portRoomAlias } from "./rooms/portRoom";
 import { PlayerSession } from "./types";
 
 /**
@@ -76,6 +83,18 @@ export function getRoomByAlias(alias: string): Room | undefined {
         case GameOverRoomAlias:
             return new GameOverRoom();
 
+        case portRoomAlias:
+            return new portRoom();
+
+        case kopmuntRoomAlias:
+            return new kopmuntRoom();
+
+               case DwergRoomAlias:
+            return new DwergRoom();
+
+             case BackDoorRoomAlias:
+                    return new BackDoorRoom();
+
     }
 
     return undefined;
@@ -113,6 +132,14 @@ export function getGameObjectByAlias(alias: string): GameObject | undefined {
 
         case RiddleCharacterAlias:
             return new RiddlerCharacter();
+        case KeyItemAlias:
+            return new KeyItem();
+
+        case DwergcharacterAlias:
+            return new DwergCharacter();
+
+        case GatecharacterAlias:
+            return new GateCharacter();
 
         //NOTE: Fall back to rooms, since those are game objects too.
         default:
