@@ -8,10 +8,15 @@ import { resetPlayerSession } from "../instances";
 
 export const GameOverRoomAlias: string = "gameover";
 export class GameOverRoom extends Room {
+   
     public examine(): ActionResult | undefined {
         return new TextActionResult (["You made a wrong decision!"]);
     }
 
+    public getPointerPosition(): { x: number; y: number; } {
+        throw new Error("Method not implemented.");
+    }
+    
     public constructor() {
         super(GameOverRoomAlias);
     }

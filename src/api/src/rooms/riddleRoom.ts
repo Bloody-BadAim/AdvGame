@@ -14,9 +14,15 @@ import { RiddlePaperItem } from "../items/riddlePaper";
 export const RiddleRoomAlias: string = "riddleroom";
 
 export class RiddleRoom extends Room {
+    
     public constructor() {
         super(RiddleRoomAlias);
     }
+
+    public getPointerPosition(): { x: number; y: number; } {
+        throw new Error("Method not implemented.");
+    }
+    
     public name(): string {
         return "Riddleroom";
     }
