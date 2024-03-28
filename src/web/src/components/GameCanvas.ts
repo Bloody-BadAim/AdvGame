@@ -115,7 +115,7 @@ export class GameCanvas extends LitElement {
     position: absolute;
     max-width: 100%;
     height: 100%;
-    width: 20%;
+    width: 10%;
     left: 0;
     top: 0;
     background: #364a7c;

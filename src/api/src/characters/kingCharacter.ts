@@ -4,6 +4,9 @@ import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
+import { getPlayerSession } from "../instances";
+import { GameOverRoom } from "../rooms/gameOver";
+import { LakeSideRoom } from "../rooms/lakeSideRoom";
 
 
 export const KingCharacterAlias: string = "king";
@@ -59,17 +62,28 @@ export class KingCharacter extends Character implements Examine {
         // Simulate the game against the computer
         const computerChoice: RPSChoice = [RPSChoice.Rock, RPSChoice.Paper, RPSChoice.Scissors][Math.floor(Math.random() * 3)];
         let resultMessage: string;
-
+    
         if (userChoice === computerChoice) {
             resultMessage = "It's a tie! Let's play again.";
         } else if ((userChoice === RPSChoice.Rock && computerChoice === RPSChoice.Scissors) || 
                    (userChoice === RPSChoice.Paper && computerChoice === RPSChoice.Rock) || 
                    (userChoice === RPSChoice.Scissors && computerChoice === RPSChoice.Paper)) {
             resultMessage = "You win!";
-        } else {
-            resultMessage = "You lose!";
-        }
 
+            const room = new LakeSideRoom();
+            getPlayerSession().currentRoom = room.alias;
+            room.examine();
+        } else {
+            // Default message in case of loss
+            resultMessage = "You lose!";
+            
+            const room = new GameOverRoom();
+            getPlayerSession().currentRoom = room.alias;
+            room.examine();
+        }
+    
         return new TextActionResult([`You chose ${RPSChoice[userChoice]}, the king chose ${RPSChoice[computerChoice]}. ${resultMessage}`]);
     }
+    
+    
 }

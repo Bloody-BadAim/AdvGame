@@ -28,6 +28,11 @@ export class ThroneRoom extends Room {
         return ["throneroom"];
     }
 
+    public image(): string[] {
+        return ["map"];
+    }
+
+
     public actions(): Action[] {
         return [ new ExamineAction(), new TalkAction(),new CustomAction("exit", "Exit the game", false), new CustomAction("riddle", "go to riddler", false)];
 
@@ -50,7 +55,6 @@ export class ThroneRoom extends Room {
 
         if (alias === "riddle") {
             const room: RiddleRoom = new RiddleRoom();
-
 
             getPlayerSession().currentRoom = room.alias;
 

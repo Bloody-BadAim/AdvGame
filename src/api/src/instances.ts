@@ -11,6 +11,7 @@ import { ThroneBannerItem, ThroneBannerItemAlias } from "./items/throneBanner";
 import { ThronePaintingItem, ThronePaintingItemAlias } from "./items/thronePainting";
 import { ExampleRoom, ExampleRoomAlias } from "./rooms/ExampleRoom";
 import { StartupRoom, StartupRoomAlias } from "./rooms/StartupRoom";
+import { GameOverRoom, GameOverRoomAlias } from "./rooms/gameOver";
 import { JungleRoom, JungleRoomAlias } from "./rooms/jungle";
 import { LakeSideRoom, LakeSideRoomAlias } from "./rooms/lakeSideRoom";
 import { RiddleRoom, RiddleRoomAlias } from "./rooms/riddleRoom";
@@ -71,6 +72,9 @@ export function getRoomByAlias(alias: string): Room | undefined {
         
         case RiddleRoomAlias:
             return new RiddleRoom();
+        
+        case GameOverRoomAlias:
+            return new GameOverRoom();
 
     }
 
