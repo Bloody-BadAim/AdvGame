@@ -11,7 +11,9 @@ import { DwergRoom, DwergRoomAlias } from "./rooms/DwergRoom";
 import { ExampleRoom, ExampleRoomAlias } from "./rooms/ExampleRoom";
 import { StartupRoom, StartupRoomAlias } from "./rooms/StartupRoom";
 import { JungleRoom, JungleRoomAlias } from "./rooms/jungle";
+import { kopmuntRoom, kopmuntRoomAlias } from "./rooms/kopmuntRoom";
 import { LakeSideRoom, LakeSideRoomAlias } from "./rooms/lakeSideRoom";
+import { portRoom, portRoomAlias } from "./rooms/portRoom";
 import { PlayerSession } from "./types";
 
 /**
@@ -57,19 +59,23 @@ export function getRoomByAlias(alias: string): Room | undefined {
         case ExampleRoomAlias:
             return new ExampleRoom();
 
-        case DwergRoomAlias:
+        case LakeSideRoomAlias:
+            return new LakeSideRoom();
+
+        case JungleRoomAlias:
+            return new JungleRoom();
+
+        case portRoomAlias:
+            return new portRoom();
+
+        case kopmuntRoomAlias:
+            return new kopmuntRoom();
+
+               case DwergRoomAlias:
             return new DwergRoom();
 
-            case LakeSideRoomAlias:
-                return new LakeSideRoom();
-
-                case JungleRoomAlias:
-                    return new JungleRoom();
-
-                    
-                case BackDoorRoomAlias:
+             case BackDoorRoomAlias:
                     return new BackDoorRoom();
-
 
     }
 
