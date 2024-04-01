@@ -13,7 +13,7 @@ import { ThroneRoom } from "./throneRoom";
 export const kopmuntRoomAlias: string = "kopmuntRoom";
 //deffinieert een klasse uit "kopmuntRoom", en bereidt die uit de basis "room" klasse
 export class kopmuntRoom extends Room {
-    // deze wordt geroepen wanneer een neiuwe instatie van 'kopmuntRoom' wordt gemaakt.
+    // constructor van de klasse, deze wordt geroepen wanneer een neiuwe instatie van 'kopmuntRoom' wordt gemaakt.
     public constructor() {
         super(kopmuntRoomAlias);
     }
@@ -21,7 +21,7 @@ export class kopmuntRoom extends Room {
     public name(): string {
         return "port";
     }
-    // geeft weer dat de plaats van de speler, in de ruimte
+    // geeft weer dat de plaats van de speler, in de map
     public getPointerPosition(): { x: number; y: number } {
         return { x: 118, y: 121 };
     }
@@ -43,8 +43,8 @@ export class kopmuntRoom extends Room {
     public image(): string[] {
         return ["map"];
     }
-    //methode die een lijst van 'GameObject'-instansties retourneert die in deze kamer bevinden.
-    //Het retourneert 'this' wat deze kamer inhoudt
+    /*methode die een lijst van 'GameObject'-instansties retourneert die in deze kamer bevinden.
+    Het retourneert 'this' wat deze kamer inhoudt*/
     public objects(): GameObject[] {
         return [this];
     }
