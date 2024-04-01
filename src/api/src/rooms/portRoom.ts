@@ -42,7 +42,7 @@ export class portRoom extends Room {
     public image(): string[] {
         return ["map"];
     }
-        /*methode die een lijst van 'GameObject'-instansties retourneert die in deze kamer bevinden.
+    /*methode die een lijst van 'GameObject'-instansties retourneert die in deze kamer bevinden.
     Het retourneert 'this' wat deze kamer inhoudt*/
     public objects(): GameObject[] {
         return [this];
