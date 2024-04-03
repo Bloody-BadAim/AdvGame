@@ -5,9 +5,11 @@ import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
-import { BackDoorRoom } from "../rooms/BackDoorRoom";
-// import { BackDoorRoom } from "../rooms/BackDoorRoom";
+import { RockItemAlias } from "../items/RockItem";
+import { JungleRoom } from "../rooms/jungle";
 import { LakeSideRoom } from "../rooms/lakeSideRoom";
+import { PlayerSession } from "../types";
+import { KeyItemAlias } from "../items/KeyItem";
 
 export const GatecharacterAlias: string = "gate";
 export class GateCharacter extends Character implements Examine {
@@ -18,36 +20,48 @@ export class GateCharacter extends Character implements Examine {
 
     public talk(choiceId?: number | undefined): ActionResult | undefined {
         // If user chooses option 1, the code below will happen.
+        const playerSession: PlayerSession = getPlayerSession();
         if (choiceId === 1) {
             //This text will show when user chooses option 1
-            return new TalkActionResult(this, ["You entered the key! well done."], [
-                new TalkChoiceAction(5, "push the gate open.")
+            return new TalkActionResult(this, ["You entered the key! Well done."], [
+                new TalkChoiceAction(5, "Push the gate open.")
             ]);
         }
         if (choiceId === 2) {
-            return new TalkActionResult(this, ["You dropped the key and lost it. Now you dont have anything to open the gate. you lost."], [
-                new TalkChoiceAction(3, "back to menus"),
+            return new TalkActionResult(this, ["The guard heard you smash the stone to the gate. He caught you and now you lost."], [
+                new TalkChoiceAction(3, "Back to menu"),
             ]);
         }
     
         if (choiceId === 3) {
-            const room: BackDoorRoom = new BackDoorRoom();
-            getPlayerSession().currentRoom = room.alias;
-            return room.examine();}
+             // If they choose 4, this code wil lead them to the next room so they can continue their journey.
+             const room: JungleRoom = new JungleRoom();
+             getPlayerSession().currentRoom = room.alias;
+             return room.examine();
+        }
 
         if (choiceId === 5) {
             // Same for option 5.
-            const room: LakeSideRoom = new LakeSideRoom();
+            const room: RiddleRoom = new RiddleRoom();
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }
-        // these are the first 2 options when you talk to the gate.
-        return new TalkActionResult(this, ["You are standing in front of a gate. What are you doing?"], [
-            new TalkChoiceAction(1, "Enter key"),
-            new TalkChoiceAction(2, "drop key")
-        ]);
+
+        // Controleer of de speler de sleutel in zijn inventaris heeft
+        const inventory: string[] = getPlayerSession().inventory;
+        if (inventory.includes(KeyItemAlias)) {
+            return new TalkActionResult(this, ["You are standing in front of a gate. What are you doing?"], [
+                new TalkChoiceAction(1, "Enter key")
+            ]);
+        } 
+        else if (inventory.includes(RockItemAlias)) {
+            return new TalkActionResult(this, ["You are standing in front of a gate. What are you doing?"], [
+                new TalkChoiceAction(2, "smash rock")
+            ]);
+        }
     }
-    //Name of the character. 
+
+    // Naam van het karakter.
     public name(): string {
         return "gate";
     }

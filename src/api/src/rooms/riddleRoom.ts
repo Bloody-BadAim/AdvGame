@@ -14,12 +14,19 @@ import { RiddlePaperItem } from "../items/riddlePaper";
 export const RiddleRoomAlias: string = "riddleroom";
 
 export class RiddleRoom extends Room {
+    
     public constructor() {
         super(RiddleRoomAlias);
     }
+
     public getPointerPosition(): { x: number; y: number; } {
-        return { x: 0, y: 0 };
+        return { x: 138, y: 76 };
     }
+
+    public image(): string[] {
+        return ['map'];
+    }
+    
     public name(): string {
         return "Riddleroom";
     }
@@ -27,6 +34,9 @@ export class RiddleRoom extends Room {
     public images(): string[] {
         return ["riddler"];
         
+    }
+    public image(): string[] {
+        return ["map7"]; 
     }
 
     public actions(): Action[] {
@@ -44,7 +54,7 @@ export class RiddleRoom extends Room {
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "exit") {
             resetPlayerSession();
-            return (["Welcome back!!"]);
+            return (["Welcome back!"]);
         }
         return undefined;
     }

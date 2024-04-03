@@ -6,6 +6,7 @@ import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { DwergCharacter } from "../characters/DwergCharachter";
+import { resetPlayerSession } from "../instances";
 import { KeyItem } from "../items/KeyItem";
 
 export const DwergRoomAlias: string = "Dwerg";
@@ -45,9 +46,10 @@ export class DwergRoom extends Room {
     }
 
     public getPointerPosition(): { x: number; y: number } {
-        return { x: 105, y: 275 };
+        return { x: 45, y: 139 };
     }
     public image(): string[] {
-        return ["map"];
+        return ["map3"];
     }
+    
 }

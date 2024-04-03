@@ -8,6 +8,7 @@ import { getPlayerSession } from "../instances";
 import { JungleRoom } from "./jungle";
 
 
+
 export const StartupRoomAlias: string = "startup";
 
 export class StartupRoom extends Room {
@@ -57,6 +58,7 @@ export class StartupRoom extends Room {
                 "At GameChanngers, we're not just a team; we are a dynamic quartet of first-year software engineers, Ibtisam, Koen, Matin, and Taco. We bring together a diverse array of skills, passion, and creativity under one flag. But it's precisely this diversity that makes us strong and unique, enabling us to form an invincible unity.",
                 "Our mission? To deliver an experience that takes the player on an unprecedented journey full of challenges, depth, and imagination. At GameChanngers, we are determined to push the boundaries of the known and to successfully complete this project."]);
         }
+
         return undefined;
     }
 }
