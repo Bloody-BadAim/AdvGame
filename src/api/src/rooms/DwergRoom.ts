@@ -45,9 +45,9 @@ export class DwergRoom extends Room {
     }
 
     public getPointerPosition(): { x: number; y: number } {
-        return { x: 105, y: 275 };
+        return { x: 45, y: 139 };
     }
     public image(): string[] {
-        return ["map"];
+        return ["map3"];
     }
 }

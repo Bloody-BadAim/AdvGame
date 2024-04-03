@@ -17,18 +17,24 @@ export class JungleRoom extends Room {
         return "Jungle";
     }
     public getPointerPosition(): { x: number; y: number } {
-        return { x: 20, y: 90 };
+        return { x: 18, y: 86 };
     }
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            "As your journey toward the fortress, a peculiar gleam diverts your path. Hidden among the wilderness, you discover a rock emitting a mysterious, otherworldly glow. Unlike any mundane stone, its surface is eerily smooth, and it vibrates with a faint, yet unsettling hum, as if containing a storm within its bounds.The choice you face now is filled with uncertainty. Leave it, and you continue your journey untouched by its potential peril. This decision is more than a mere fork in the road.",
+            `As your journey toward the fortress,
+             a peculiar gleam diverts your path.
+              Hidden among the wilderness, you discover a rock emitting a mysterious, 
+              otherworldly glow. Unlike any mundane stone, its surface is eerily smooth, 
+              and it vibrates with a faint, yet unsettling hum, as if containing a storm within its
+               bounds.The choice you face now is filled with uncertainty. Leave it, and you continue your 
+               journey untouched by its potential peril. This decision is more than a mere fork in the road.`,
         ]);
     }
     public images(): string[] {
         return ["jungle"];
     }
     public image(): string[] {
-        return ["map"];
+        return ["map2","loading"];
     }
     public objects(): GameObject[] {
         return [this];
