@@ -20,7 +20,7 @@ export class ThroneRoom extends Room {
         super(ThroneRoomAlias);
     }
     public getPointerPosition(): { x: number; y: number; } {
-        return { x: 0, y: 0 };
+        return { x: 138, y: 76 };
     }
 
     public name(): string {
@@ -32,7 +32,7 @@ export class ThroneRoom extends Room {
     }
 
     public image(): string[] {
-        return ["map"];
+        return ["map7"];
     }
 
 

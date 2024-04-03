@@ -17,7 +17,7 @@ export class JungleRoom extends Room {
         return "Jungle";
     }
     public getPointerPosition(): { x: number; y: number } {
-        return { x: 20, y: 90 };
+        return { x: 18, y: 86 };
     }
     public examine(): ActionResult | undefined {
         return new TextActionResult([
@@ -34,7 +34,7 @@ export class JungleRoom extends Room {
         return ["jungle"];
     }
     public image(): string[] {
-        return ["map"];
+        return ["map2","loading"];
     }
     public objects(): GameObject[] {
         return [this];

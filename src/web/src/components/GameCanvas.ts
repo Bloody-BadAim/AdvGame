@@ -49,15 +49,11 @@ export class GameCanvas extends LitElement {
             justify-content: space-between;
             height: 100%;
         }
-
         .title {
             text-align: center;
             height: 20px;
             width: auto;
-        }
-        .letter {
-            display: inline-block;
-            transform-origin: center;
+            opacity: 0;
         }
 
         .header {
@@ -181,14 +177,14 @@ export class GameCanvas extends LitElement {
             .header,
             .footer,
             .content {
-                padding-left: 20%; /* Adjust padding to match sidebar width */
+                padding-left: 20%;
             }
             .title {
                 padding-left: 10%;
             }
 
             .pointer {
-                transform: translate(-50%, -50%) scale(0.8);
+                display: none;
             }
         }
         @media (max-width: 998px) {
@@ -199,14 +195,14 @@ export class GameCanvas extends LitElement {
             .header,
             .footer,
             .content {
-                padding-left: 40%; /* Adjust padding to match sidebar width */
+                padding-left: 40%;
             }
             .title {
                 padding-left: 20%;
             }
 
             .pointer {
-                transform: translate(-50%, -50%) scale(0.12);
+                display: none;
             }
         }
 
@@ -225,7 +221,7 @@ export class GameCanvas extends LitElement {
             }
 
             .pointer {
-                transform: translate(-50%, -50%) scale(0.6);
+                display: none;
             }
         }
     `;
@@ -288,7 +284,10 @@ export class GameCanvas extends LitElement {
                 this.displayText(text, index);
             }
         });
+
+        this.animateTitle();
     }
+
     private animatePointerToNewPosition(newPosition: { x: number; y: number }): void {
         const pointerElement: Element | null | undefined = this.shadowRoot?.querySelector(".pointer");
         if (pointerElement) {
@@ -399,14 +398,16 @@ export class GameCanvas extends LitElement {
         this.updateState(state);
     }
     private animateTitle(): void {
-        const titleElement: HTMLElement | null | undefined = this.shadowRoot?.getElementById("title");
+        const titleElement: HTMLElement | null | undefined = this.shadowRoot?.querySelector("#title");
         if (titleElement) {
-            gsap.to(titleElement.querySelectorAll(".letter"), {
-                duration: 0.8,
-                opacity: 1,
-                scale: 1,
-                stagger: 0.05,
-                ease: "back.out(1.7)",
+            // Ensure the title is initially invisible for the fade-in effect
+            gsap.set(titleElement, { opacity: 0 });
+
+            // Animate the title to fade in
+            gsap.to(titleElement, {
+                duration: 1, // Duration of 1 second for the fade-in effect
+                opacity: 1, // Animate to full opacity
+                ease: "power2.inOut", // Smooth easing for the animation
             });
         }
     }
@@ -436,7 +437,7 @@ export class GameCanvas extends LitElement {
                   25.4616C61.056 25.6604 60.6042 25.8598 60 25.8598ZM31.5034 49.2861C31.5039 49.2862 31.5035 49.2905 31.5006 49.2988C31.5015 49.2901 31.5029 49.286 31.5034 
                   49.2861ZM28.4966 49.2861C28.4971 49.286 28.4985 49.2901 28.4994 49.2988C28.4965 49.2905 28.4961 49.2862 28.4966 49.2861ZM61.5035 25.2776C61.503 25.2779 61.5015
                    25.2738 61.5006 25.265C61.5035 25.273 61.5039 25.2774 61.5035 25.2776ZM61.5006 25.2358C61.5015 25.2271 61.5029 25.223 61.5034 25.2231C61.5039 25.2232 61.5035 25.2276 61.5006 25.2358Z"
-                                fill="#FF0202"
+                                fill="darkblue"
                                 stroke="white"
                                 stroke-width="5"
                             />
@@ -447,19 +448,13 @@ export class GameCanvas extends LitElement {
             </div>
         `;
     }
-
     private renderTitle(): TemplateResult {
         if (this.roomTitle) {
-            const letters: TemplateResult<1>[] = this.roomTitle
-                .split("")
-                .map(
-                    (letter) =>
-                        html`<span class="letter" style="opacity: 0; transform: scale(0);">${letter}</span>`
-                );
-            return html`<div class="title" id="title">${letters}</div>`;
+            return html`<div class="title" id="title">${this.roomTitle}</div>`;
         }
         return html`${nothing}`;
     }
+
     private renderHeader(): TemplateResult {
         if (this.roomImages && this.roomImages.length > 0) {
             return html`
