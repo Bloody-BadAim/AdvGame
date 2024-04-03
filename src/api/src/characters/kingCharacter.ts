@@ -31,13 +31,15 @@ export class KingCharacter extends Character implements Examine {
     }
     
     public talk(choiceId?: number): ActionResult | undefined {
+        
         if (choiceId === 1) {
-            return new TextActionResult(["The king grabs your ass"]);
-        } 
-        if (choiceId === 2) {
-            return new TextActionResult(["You start a fist fight with the king and end up kissing"]);
+            return new TalkActionResult(this, ["Yes I am your father. Now let's play this game to decide your fate."], [
+                new TalkChoiceAction(3, "Play the game")
+            ]);
         }
-        if (choiceId === 3) {
+        
+
+        if (choiceId === 2 || choiceId === 3) {
             // Provide options for rock, paper, and scissors
             return new TalkActionResult(this, ["We are going to play a game of Rock-Paper-Scissors untill one of us wins. Choose your move:"], [
                 new TalkChoiceAction(RPSChoice.Rock, "Rock"), 
@@ -51,10 +53,9 @@ export class KingCharacter extends Character implements Examine {
         }
     
         // Handle the case where the player wants to play a game
-        return new TalkActionResult(this, ["hallo schatje ik heb je gemist"], [
-            new TalkChoiceAction(1, "kiss the king"), 
-            new TalkChoiceAction(2, "punch the king"),
-            new TalkChoiceAction(3, "Play a game")
+        return new TalkActionResult(this, ["After enduring tremendous challenges, you have demonstrated unwavering loyalty and bravery. Now, the final test is but a game from your childhood. If you win this game, your memories will be returned to you. Yes, I confess, I was the one who took your memories. I needed to ensure that my heir, my son, was prepared to inherit and rule my kingdom. So, my son, are you ready? "], [
+            new TalkChoiceAction(1, "Son?"), 
+            new TalkChoiceAction(2, "Play the game")
         ]);
     }
 

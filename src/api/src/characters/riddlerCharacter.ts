@@ -1,3 +1,4 @@
+import { chownSync } from "fs";
 import { ActionResult } from "../base/actionResults/ActionResult";
 import { TalkActionResult } from "../base/actionResults/TalkActionResult";
 import { TextActionResult } from "../base/actionResults/TextActionResult";
@@ -21,16 +22,16 @@ export class RiddlerCharacter extends Character implements Examine {
     private riddles: EquationAnswerPair[] = [
         { 
             equation: "If a circle has a radius of 5 units, what is its circumference?", 
-            correctAnswer: "25π units", 
-            wrongAnswers: ["15π units", "10π units"]
+            correctAnswer: "10π units", 
+            wrongAnswers: ["15π units", "25π units"]
         },
         { 
             equation: "Solve for x: 4(x - 3) = 2(x + 5)", 
-            correctAnswer: "x = 2", 
+            correctAnswer: "x = 11", 
             wrongAnswers: ["x = -8", "x = 8"]
         },
         { 
-            equation: "What is the value of 5!", 
+            equation: "What is the value of 5!?", 
             correctAnswer: "120", 
             wrongAnswers: ["5", "25"]
         },
@@ -41,8 +42,8 @@ export class RiddlerCharacter extends Character implements Examine {
         },
         {
             equation: "If f(x) = 3x^2 - 5x + 2, what is f(2)?",
-            correctAnswer: "6",
-            wrongAnswers: ["2", "-6"]
+            correctAnswer: "4",
+            wrongAnswers: ["2", "6"]
         },
         {
             equation: "Solve for x: 2^(x + 1) = 16",
@@ -65,25 +66,26 @@ export class RiddlerCharacter extends Character implements Examine {
     
     public talk(choiceId?: number): ActionResult | undefined {
         if (choiceId === 1) {
-            return new TextActionResult(["Even if you refrain from answering, I've already discerned your thoughts, and regrettably, it's an incorrect assumption; the correct answer is a cucumber! Anyway what is it you want from me?"]);
-        } 
-        if (choiceId === 2) {
-            return new TalkActionResult(this, ["No no no you dirty minded silly goose, its a cucumber. What do you want from me?"], [
-                new TalkChoiceAction(3, "Go to the king"),
-                new TalkChoiceAction(4, "Another riddle")
+            return new TalkActionResult(this, ["The doorway you entered through has been locked from the outside, compelling you to solve the riddle."], [
+                new TalkChoiceAction(3, "Solve Riddle")
             ]);
         }
 
-        if (choiceId === 3) {
+        if (choiceId === 2 || choiceId === 3) {
             const randomRiddle: EquationAnswerPair = this.getRandomRiddle();
-            return new TalkActionResult(this, [`I won't allow you to reach the king until you solve one of my riddles. If you answer incorrectly, I'll end your life, but if you answer correctly, I'll permit you to proceed. ${randomRiddle.equation}`], [
+            return new TalkActionResult(this, [`The riddle goes like this: ${randomRiddle.equation}`], [
                 new TalkChoiceAction(5, randomRiddle.correctAnswer),
                 new TalkChoiceAction(6, randomRiddle.wrongAnswers[0]),
                 new TalkChoiceAction(7, randomRiddle.wrongAnswers[1])
             ]);
         }
-
         if (choiceId === 5) {
+            return new TalkActionResult(this, ["You solved the riddle, now proceed to the throneroom"], [
+                new TalkChoiceAction(8, "Go to Throneroom")
+            ])
+        }
+
+        if (choiceId === 8) {
             const room: ThroneRoom = new ThroneRoom();
 
             getPlayerSession().currentRoom = room.alias;
@@ -101,9 +103,9 @@ export class RiddlerCharacter extends Character implements Examine {
 
 
     
-        return new TalkActionResult(this, ["Greetings, I am Rizzler the Riddler and I have a riddle for you!", "What is long, hard and has cum in the middle? "], [
-            new TalkChoiceAction(1, "<STAY SILENT>"), 
-            new TalkChoiceAction(2, "A penis"),
+        return new TalkActionResult(this, ["You've been summoned to solve this riddle. If you provide the correct answer, I will grant you passage through the doors to your king. However, should you fail, your life will be the price for this mistake."], [
+            new TalkChoiceAction(1, "Leave the Riddler"), 
+            new TalkChoiceAction(2, "Solve Riddle"),
         ]);
     }
 

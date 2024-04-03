@@ -20,7 +20,11 @@ export class RiddleRoom extends Room {
     }
 
     public getPointerPosition(): { x: number; y: number; } {
-        throw new Error("Method not implemented.");
+        return { x: 170, y: 122 };
+    }
+
+    public image(): string[] {
+        return ['map'];
     }
     
     public name(): string {

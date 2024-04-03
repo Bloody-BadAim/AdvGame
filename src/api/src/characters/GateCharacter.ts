@@ -7,7 +7,7 @@ import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
 import { BackDoorRoom } from "../rooms/BackDoorRoom";
 // import { BackDoorRoom } from "../rooms/BackDoorRoom";
-import { LakeSideRoom } from "../rooms/lakeSideRoom";
+import { RiddleRoom } from "../rooms/riddleRoom";
 
 export const GatecharacterAlias: string = "gate";
 export class GateCharacter extends Character implements Examine {
@@ -37,7 +37,7 @@ export class GateCharacter extends Character implements Examine {
 
         if (choiceId === 5) {
             // Same for option 5.
-            const room: LakeSideRoom = new LakeSideRoom();
+            const room: RiddleRoom = new RiddleRoom();
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }

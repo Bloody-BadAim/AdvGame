@@ -14,7 +14,7 @@ export class GameOverRoom extends Room {
     }
 
     public getPointerPosition(): { x: number; y: number; } {
-        throw new Error("Method not implemented.");
+        return { x: 0, y: 0 };
     }
     
     public constructor() {
