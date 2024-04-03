@@ -52,6 +52,9 @@ export class JungleRoom extends Room {
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         const playerSession: PlayerSession = getPlayerSession();
         if (alias === "take") {
+            playerSession.inventory.push(RockItemAlias);
+            console.log(playerSession.inventory);
+
             return new TextActionResult([
                 `The stone in your grasp was heavy,laden with an invisible burden that now rested on your shoulders.
                  And yet, there was an undeniable urge to claim it, to make it yours. Its gleam and subtle vibrations hinted at

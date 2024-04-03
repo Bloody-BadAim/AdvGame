@@ -36,10 +36,6 @@ export class ThroneRoom extends Room {
         return ["map7"];
     }
 
-    public getPointerPosition(): { x: number; y: number; } {
-        return { x: 159, y: 96 };
-    }
-
     public actions(): Action[] {
         return [ new ExamineAction(), new TalkAction()];
 

@@ -6,7 +6,6 @@ import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { DwergCharacter } from "../characters/DwergCharachter";
-import { resetPlayerSession } from "../instances";
 import { KeyItem } from "../items/KeyItem";
 
 export const DwergRoomAlias: string = "Dwerg";
