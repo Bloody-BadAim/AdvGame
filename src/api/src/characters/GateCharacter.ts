@@ -42,7 +42,7 @@ export class GateCharacter extends Character implements Examine {
 
         if (choiceId === 5) {
             // Same for option 5.
-            const room: LakeSideRoom = new LakeSideRoom();
+            const room: RiddleRoom = new RiddleRoom();
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }

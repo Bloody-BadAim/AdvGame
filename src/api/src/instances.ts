@@ -89,12 +89,12 @@ export function getRoomByAlias(alias: string): Room | undefined {
         case kopmuntRoomAlias:
             return new kopmuntRoom();
 
-               case DwergRoomAlias:
+        case DwergRoomAlias:
             return new DwergRoom();
 
-             case BackDoorRoomAlias:
-                    return new BackDoorRoom();
-
+        case BackDoorRoomAlias:
+            return new BackDoorRoom();
+        
     }
 
     return undefined;
