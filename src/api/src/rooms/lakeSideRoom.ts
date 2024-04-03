@@ -11,6 +11,9 @@ import { JungleRoom } from "./jungle";
 
 export const LakeSideRoomAlias:string = "lakeside";
 export class LakeSideRoom extends Room {
+    public getPointerPosition(): { x: number; y: number; } {
+        throw new Error("Method not implemented.");
+    }
     public constructor () {
         super(LakeSideRoomAlias);
     }
@@ -33,13 +36,13 @@ export class LakeSideRoom extends Room {
         return [this];
     }
     public actions(): Action[] {
-        return [new ExamineAction(), new CustomAction("swim","Swim",false),new CustomAction("nextrooml", "choose the right path", false),new CustomAction("nextroomr", "choose the left path", false),new CustomAction("exit", "Exit the game", false)];
+        return [new ExamineAction(), new CustomAction("swim","Swim",false),new CustomAction("nextroom", "Walk to the castle", false),new CustomAction("exit", "Exit the game", false)];
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "swim") {
-            return new TextActionResult(["What a delight it was to feel the river's embrace, its waters caressing your hair and skin, washing away the days gone by, cleansing you anew. Yet, amidst this tranquility, a puzzle begged to be solved, a mystery awaited your touch."]);
+            return new TextActionResult(["Nice fresh water ahh..."]);
     }
-    if (alias === "nextrooml") {
+    if (alias === "nextroom") {
         const room: JungleRoom = new JungleRoom();
 
        
@@ -47,18 +50,12 @@ export class LakeSideRoom extends Room {
 
         return room.examine();
 }
-if (alias === "nextroomr") {
-    return new TextActionResult(["Oh, how the journey twisted and turned! There you were, meandering along a path fraught with deceit, when the silhouette of a wolf materialized before you. Alas, this choice had led you astray, a misstep in the murk. Now, you were compelled to backtrack, to seek out the correct trail,the Other path."]);
-}
 if (alias === "exit") {
     resetPlayerSession();
-    return (["Welcome back!!"]);
+    return new TextActionResult(["Welcome back!!"]);
 }
-
 
 
     return undefined;
-    }
-
-  
+}
 }
