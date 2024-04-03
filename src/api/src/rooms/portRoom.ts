@@ -19,7 +19,7 @@ export class portRoom extends Room {
         return "port";
     }
     public getPointerPosition(): { x: number; y: number } {
-        return { x: 118, y: 121 };
+        return { x: 122, y: 113 };
     }
     public examine(): ActionResult | undefined {
        //tekst
@@ -36,7 +36,7 @@ export class portRoom extends Room {
         return ["poort"];
     }
     public image(): string[] {
-        return ["map"];
+        return ["map4"];
     }
     public objects(): GameObject[] {
         return [this];

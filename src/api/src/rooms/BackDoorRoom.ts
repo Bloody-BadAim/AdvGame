@@ -41,11 +41,11 @@ export class BackDoorRoom extends Room{
     }
     //The pointer on the map so you can see where you are.
     public getPointerPosition(): { x: number; y: number } {
-        return { x: 160, y: 260 };
+        return { x: 161, y: 105 };
     }
     //The map image. 
     public image(): string[] {
-        return ["map"];
+        return ["map5"];
     }
 
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
