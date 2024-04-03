@@ -5,8 +5,7 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession } from "../instances";
-import { LakeSideRoom } from "./lakeSideRoom";
-
+import { JungleRoom } from "./jungle";
 
 
 export const StartupRoomAlias: string = "startup";
@@ -44,7 +43,7 @@ export class StartupRoom extends Room {
 
     public custom(alias: string, _gameObjects?: GameObject[]): ActionResult | undefined {
         if (alias === "start-game") {
-            const room: LakeSideRoom = new LakeSideRoom();
+            const room: JungleRoom = new JungleRoom();
             
 
             //Set the current room to the example room
