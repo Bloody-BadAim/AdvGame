@@ -29,6 +29,12 @@ export class LakeSideRoom extends Room {
     public image(): string[] {
         return ["map1","lakesideg"];
     }
+    public imageright(): string[] {
+        return["logo"];
+    }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
+    }
     public objects(): GameObject[] {
         return [this];
     }

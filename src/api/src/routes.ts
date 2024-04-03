@@ -149,9 +149,11 @@ function convertActionResultToGameState(actionResult?: ActionResult): GameState 
         roomTitle: room.name(),
         roomImages: room.images(),
         mapImages:room.image(),
+        rightImages:room.imageright(),
         text: (actionResult as TextActionResult)?.text || ["That doesn't make any sense."],
         actions: actions,
         objects: room.objects().map((e) => e.toReference()),
         pointerPosition: pointerPosition,
+        roomAudio: room.audio(),
     };
 }

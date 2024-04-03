@@ -46,8 +46,19 @@ export abstract class Room extends GameObject implements Examine, Custom {
     public objects(): GameObject[] {
         return [];
     }
+    /**
+     * Audio used to represent the background sound of this room
+     *
+     * @returns The audio file path
+     */
+    public audio(): string | undefined {
+        return undefined;
+    }
 
     public image(): string[] {
+        return [];
+    }
+    public imageright(): string[] {
         return [];
     }
     // Define an abstract method to get the pointer position

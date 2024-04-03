@@ -14,6 +14,8 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { EaselPlugin } from "gsap/EaselPlugin";
 import { PixiPlugin } from "gsap/PixiPlugin";
 import { TextPlugin } from "gsap/TextPlugin";
+import { ifDefined } from "lit/directives/if-defined.js";
+
 import "boxicons";
 
 gsap.registerPlugin(
@@ -35,6 +37,7 @@ gsap.registerPlugin(
 @customElement("game-canvas")
 export class GameCanvas extends LitElement {
     @property({ type: String }) public theme = localStorage.getItem("theme") || "light-mode";
+    @property({ type: String }) public currentAudio: string | undefined;
     public static styles = css`
         .mode-button {
             margin-right: 10px;
@@ -204,6 +207,19 @@ export class GameCanvas extends LitElement {
             display: block;
             margin: 10px auto;
         }
+        .logo img {
+            max-width: 70%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+        .pilar img {
+            max-height:100%;
+            max-width:100%;
+            height:100%;
+            width:98%;
+            margin: 0px auto;
+        }
 
         .map img {
             max-width: 100%;
@@ -214,6 +230,7 @@ export class GameCanvas extends LitElement {
             margin: 0 auto;
             border: 4px solid #000000;
         }
+        
 
         .map {
             position: relative;
@@ -300,6 +317,7 @@ export class GameCanvas extends LitElement {
     private roomTitle?: string;
     private roomImages?: string[];
     private mapImages?: string[];
+    private rightImages?: string[];
     public contentText?: string[] | undefined;
     private actionButtons?: ActionReference[];
     private gameObjectButtons?: GameObjectReference[];
@@ -344,9 +362,27 @@ export class GameCanvas extends LitElement {
         localStorage.setItem("theme", this.theme);
         this.applyTheme();
     }
+    
+    private updateAudio(newAudio: string | undefined): void {
+        this.currentAudio = newAudio;
+        const audioElement: HTMLAudioElement | null|undefined = this.shadowRoot?.querySelector("#background-audio");
+        if (audioElement) {
+            if (newAudio) {
+                audioElement.src = newAudio;
+                audioElement.play().catch(error => console.error("Error playing audio:", error));
+            } else {
+                audioElement.pause();
+                audioElement.src = "";
+            }
+        }
+    }
     private updateState(state: GameState): void {
         if (this.gameState?.pointerPosition && state.pointerPosition) {
             this.animatePointerToNewPosition(state.pointerPosition);
+        }
+        const newAudio: any = state.roomAudio;
+        if (newAudio !== this.currentAudio) {
+            this.updateAudio(newAudio);
         }
         //Reset the component
         this.gameState = state;
@@ -354,6 +390,7 @@ export class GameCanvas extends LitElement {
         this.roomTitle = state.roomTitle;
         this.roomImages = state.roomImages;
         this.mapImages = state.mapImages;
+        this.rightImages = state.rightImages;
         this.contentText = state.text;
         this.actionButtons = state.actions;
         this.gameObjectButtons = state.objects;
@@ -501,6 +538,10 @@ export class GameCanvas extends LitElement {
         const pointerPosition: { x: number; y: number } = this.gameState?.pointerPosition || { x: 0, y: 0 };
         return html`
             <div class="game">
+            <audio id="background-audio" loop autoplay>
+                    <source src="${ifDefined(this.currentAudio)}" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
                 <div class="sidebar">
                     ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/gamechangers.png" />`)}
                     <div class="box-icon">
@@ -551,7 +592,12 @@ export class GameCanvas extends LitElement {
                 ${this.renderTitle()} ${this.renderHeader()} ${this.renderContent()} ${this.renderFooter()}
             </div>
             <div class="right-sidebar">
-                <!-- Content of the right sidebar if any -->
+                <div class="logo">
+            ${this.rightImages?.map((url) => html`<img src="/assets/img/rooms/${url}.png" />`)}
+            </div>
+            <div class="pilar">
+            ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/pilar2.png" />`)}
+            </div>
             </div>
         `;
     }

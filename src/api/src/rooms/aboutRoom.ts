@@ -27,6 +27,9 @@ export class AboutRoom extends Room {
     public image(): string[] {
         return ["map","start"];
     }
+    public imageright(): string[] {
+        return["logo"];
+    }
     public images(): string[] {
         return ["gamechangers"];
     }

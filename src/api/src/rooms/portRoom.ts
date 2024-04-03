@@ -24,6 +24,9 @@ export class portRoom extends Room {
     public getPointerPosition(): { x: number; y: number } {
         return { x: 122, y: 113 };
     }
+    public imageright(): string[] {
+        return["logo"];
+    }
     //methode die een actie mogelijk maakt en resulteert in een tekst uitkomst
     public examine(): ActionResult | undefined {
         return new TextActionResult([

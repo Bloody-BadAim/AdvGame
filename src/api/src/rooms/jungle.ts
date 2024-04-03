@@ -41,6 +41,9 @@ export class JungleRoom extends Room {
     public objects(): GameObject[] {
         return [this];
     }
+    public imageright(): string[] {
+        return["logo"];
+    }
     public actions(): Action[] {
         const playerSession: PlayerSession = getPlayerSession();
         const actions: (ExamineAction | CustomAction)[] = [

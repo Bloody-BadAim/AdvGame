@@ -39,6 +39,9 @@ export class DwergRoom extends Room {
         //These are the standard action you can click on in the bottom.
         return [new ExamineAction(), new TalkAction()]; 
     }
+    public imageright(): string[] {
+        return["logo"];
+    }
 
     public objects(): GameObject[]{
         //These are the gameobject. We have a Key and a dwarf.

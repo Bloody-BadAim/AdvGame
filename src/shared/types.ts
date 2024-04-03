@@ -3,10 +3,12 @@ export type GameState = {
     roomTitle: string;
     roomImages: string[];
     mapImages:string[];
+    rightImages:string[];
     text: string[];
     actions: ActionReference[];
     objects: GameObjectReference[];
     pointerPosition?: { x: number; y: number };
+    roomAudio?: string;
 };
 
 export type GameObjectReference = {

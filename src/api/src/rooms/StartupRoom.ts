@@ -34,6 +34,9 @@ export class StartupRoom extends Room {
     public objects(): GameObject[] {
         return [this];
     }
+    public imageright(): string[] {
+        return["logo"];
+    }
 
     public actions(): Action[] {
         return [new CustomAction("start-game", "Start Game", false), new CustomAction("about", "About us", false)];

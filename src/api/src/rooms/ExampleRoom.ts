@@ -31,6 +31,9 @@ export class ExampleRoom extends Room implements Example {
     public actions(): Action[] {
         return [new ExamineAction(), new TalkAction(), new ExampleAction()];
     }
+    public imageright(): string[] {
+        return["logo"];
+    }
 
     public objects(): GameObject[] {
         const inventoryItems: GameObject[] = getGameObjectsFromInventory();
