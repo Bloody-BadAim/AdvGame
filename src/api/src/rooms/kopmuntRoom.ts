@@ -23,7 +23,7 @@ export class kopmuntRoom extends Room {
     }
     // geeft weer dat de plaats van de speler, in de map
     public getPointerPosition(): { x: number; y: number } {
-        return { x: 118, y: 121 };
+        return { x: 122, y: 113 };
     }
     //methode die een actie mogelijk maakt en resulteert in een tekst uitkomst
     public examine(): ActionResult | undefined {
@@ -41,7 +41,7 @@ export class kopmuntRoom extends Room {
     }
     //methode die een foto genaamd map uit de file images retourneert, voor deze kamer
     public image(): string[] {
-        return ["map"];
+        return ["map4","knight"];
     }
     /*methode die een lijst van 'GameObject'-instansties retourneert die in deze kamer bevinden.
     Het retourneert 'this' wat deze kamer inhoudt*/

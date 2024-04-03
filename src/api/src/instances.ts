@@ -24,6 +24,7 @@ import { RiddleRoom, RiddleRoomAlias } from "./rooms/riddleRoom";
 import { ThroneRoom, ThroneRoomAlias } from "./rooms/throneRoom";
 import { portRoom, portRoomAlias } from "./rooms/portRoom";
 import { PlayerSession } from "./types";
+import { AboutRoom, AboutRoomAlias } from "./rooms/aboutRoom";
 
 /**
  * Create a new player session object
@@ -95,6 +96,8 @@ export function getRoomByAlias(alias: string): Room | undefined {
         case BackDoorRoomAlias:
             return new BackDoorRoom();
         
+            case AboutRoomAlias:
+                return new AboutRoom();
     }
 
     return undefined;

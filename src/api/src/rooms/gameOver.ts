@@ -28,6 +28,9 @@ export class GameOverRoom extends Room {
     public images(): string[] {
         return ["YouLost"];
     }
+    public image(): string[] {
+        return ["youdead"];
+    }
 
     public actions(): Action[] {
         return [ new CustomAction("exit", "Exit the game", false)];

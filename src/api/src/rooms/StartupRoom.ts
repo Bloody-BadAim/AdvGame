@@ -5,6 +5,7 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession } from "../instances";
+import { AboutRoom } from "./aboutRoom";
 import { LakeSideRoom } from "./lakeSideRoom";
 
 
@@ -13,7 +14,7 @@ export const StartupRoomAlias: string = "startup";
 
 export class StartupRoom extends Room {
     public getPointerPosition(): { x: number; y: number; } {
-        return { x: 0, y: 0 };
+        return { x: -100, y: 0 };
     }
    
     public constructor() {
@@ -25,10 +26,10 @@ export class StartupRoom extends Room {
     }
    
     public image(): string[] {
-        return ["map"];
+        return ["map","start"];
     }
     public images(): string[] {
-        return ["gamechangers"];
+        return ["logo"];
     }
     public objects(): GameObject[] {
         return [this];
@@ -54,9 +55,10 @@ export class StartupRoom extends Room {
         }
 
         if (alias === "about") {
-            return new TextActionResult(["Welcome to GameChangers, where diversity meets passion and creativity.",
-                "At GameChanngers, we're not just a team; we are a dynamic quartet of first-year software engineers, Ibtisam, Koen, Matin, and Taco. We bring together a diverse array of skills, passion, and creativity under one flag. But it's precisely this diversity that makes us strong and unique, enabling us to form an invincible unity.",
-                "Our mission? To deliver an experience that takes the player on an unprecedented journey full of challenges, depth, and imagination. At GameChanngers, we are determined to push the boundaries of the known and to successfully complete this project."]);
+            const room: AboutRoom = new AboutRoom();
+            getPlayerSession().currentRoom = room.alias;
+
+            return room.examine();
         }
 
         return undefined;

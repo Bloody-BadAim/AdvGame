@@ -33,6 +33,7 @@ export class DwergRoom extends Room {
             "dwerg",
         ];
     }
+
     
     public actions(): Action[] { 
         //These are the standard action you can click on in the bottom.
@@ -48,7 +49,7 @@ export class DwergRoom extends Room {
         return { x: 45, y: 139 };
     }
     public image(): string[] {
-        return ["map3"];
+        return ["map3","dwarf"];
     }
     
 }

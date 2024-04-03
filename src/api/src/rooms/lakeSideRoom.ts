@@ -27,7 +27,7 @@ export class LakeSideRoom extends Room {
         return ["lakeside"];
     }
     public image(): string[] {
-        return ["map1","loading"];
+        return ["map1","lakesideg"];
     }
     public objects(): GameObject[] {
         return [this];

@@ -40,7 +40,7 @@ export class portRoom extends Room {
     }
     //methode dat een foto genaamd poort uit de file images retourneert, voor deze kamer
     public image(): string[] {
-        return ["map4"];
+        return ["map4","knight"];
     }
     /*methode die een lijst van 'GameObject'-instansties retourneert die in deze kamer bevinden.
     Het retourneert 'this' wat deze kamer inhoudt*/

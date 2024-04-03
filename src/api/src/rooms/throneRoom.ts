@@ -33,7 +33,7 @@ export class ThroneRoom extends Room {
     }
 
     public image(): string[] {
-        return ["map7"];
+        return ["map7","king"];
     }
 
     public actions(): Action[] {
