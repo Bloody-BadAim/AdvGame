@@ -7,7 +7,7 @@ import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { KingCharacter } from "../characters/kingCharacter";
-//import { getPlayerSession, resetPlayerSession } from "../instances";
+import { resetPlayerSession } from "../instances";
 import { ThroneBannerItem } from "../items/throneBanner";
 import { ThronePaintingItem } from "../items/thronePainting";
 //import { RiddleRoom } from "./riddleRoom";
@@ -52,12 +52,12 @@ export class ThroneRoom extends Room {
     }
 
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
-        /*
+        
         if (alias === "exit") {
             resetPlayerSession();
             return (["Welcome back!!"]);
         }
-
+        /*
         if (alias === "riddle") {
             const room: RiddleRoom = new RiddleRoom();
 

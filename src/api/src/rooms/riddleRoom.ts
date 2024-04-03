@@ -51,7 +51,7 @@ export class RiddleRoom extends Room {
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "exit") {
             resetPlayerSession();
-            return (["Welcome back!!"]);
+            return (["Welcome back!"]);
         }
         return undefined;
     }
