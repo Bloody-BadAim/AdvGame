@@ -1,0 +1,22 @@
+## Situatie:
+Tijdens de ontwikkeling van ons spel ontvingen we feedback tijdens de eerste product review. De feedback omvatte problemen met de hoeveelheid tekst in de kamers, de snelheid van het laden van tekst, een bug bij het gebruik van knoppen, en tekortkomingen in het uiterlijk van de kaart.
+
+## Taak:
+Onze taak was om deze ontvangen feedback te analyseren en te verwerken in verdere ontwikkeling van het spel, met als doel een verbeterde gebruikerservaring te bieden.
+
+## Actie:
+
+- **Hoeveelheid tekst:** We verminderden de hoeveelheid tekst die direct verschijnt in de kamers en laden meer tekst in na het uitvoeren van bepaalde acties.
+- **Snelheid tekst:** We verhoogden de snelheid van het laden van tekst om de algehele snelheid van het spel te verbeteren.
+- **Bug bij het gebruik van knoppen:** We deactiveerden de acties totdat de tekst volledig geladen is om problemen met tekstweergave te voorkomen. We pasten ook de visuele weergave van de knoppen aan tijdens het laden.
+- **Uiterlijk kaart:** We verbeterden de kaart door live weergave van de speler toe te voegen, waardoor gebruikers gemakkelijk kunnen zien waar ze zich bevinden.
+
+## Resultaat:
+Als resultaat van deze acties konden we de gebruikerservaring aanzienlijk verbeteren. Het spel vertoont minder tekst in kamers, laadt tekst sneller in, voorkomt bugs bij het gebruik van knoppen en biedt een verbeterde visuele weergave van de kaart, wat bijdraagt aan een verbeterde navigatie-ervaring voor de spelers.
+
+## Reflectie:
+We hebben geleerd hoe belangrijk het is om gebruikersfeedback serieus te nemen en actief te verwerken in de ontwikkeling van ons spel. Het proces van iteratief verbeteren heeft ons geholpen om inzicht te krijgen in de behoeften en verwachtingen van onze gebruikers en deze effectief te adresseren.
+
+## Transfer:
+We zullen deze ervaring gebruiken als een les voor toekomstige projecten, waarbij we proactief gebruikersfeedback verzamelen en implementeren om de kwaliteit van onze producten te verbeteren. 
+
