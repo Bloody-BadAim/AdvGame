@@ -27,11 +27,11 @@ export class portRoom extends Room {
     //methode die een actie mogelijk maakt en resulteert in een tekst uitkomst
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            `The bridge feels familiar, as if you've walked this path before. The same path., 
-       There's a sense of recognition, a connection that puzzles you. You wonder why this place seems known to you.,
-       Just when you thought your journey couldn't get more challenging, you find yourself at the entrance to a castle.,
-       "The castle doors seem to beckon you, as if calling you home. Standing before the entrance is a knight,, 
-       "his demeanor fearless, ready to confront whatever—or whoever—approaches.`,
+            `The bridge feels familiar, as if you've walked this path before. The same path. 
+       There's a sense of recognition, a connection that puzzles you. You wonder why this place seems known to you.
+       Just when you thought your journey couldn't get more challenging, you find yourself at the entrance to a castle.
+       The castle doors seem to beckon you, as if calling you home. Standing before the entrance is a knight,
+       his demeanor fearless, ready to confront whatever—or whoever—approaches.`,
         ]);
     }
     //methode dat een foto genaamd poort uit de file images retourneert, voor deze kamer
