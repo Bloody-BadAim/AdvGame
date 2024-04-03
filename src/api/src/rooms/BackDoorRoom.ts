@@ -1,11 +1,13 @@
 import { ActionResult } from "../base/actionResults/ActionResult";
 import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Action } from "../base/actions/Action";
+import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
 import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { GateCharacter } from "../characters/GateCharacter";
+import { resetPlayerSession } from "../instances";
 
 export const BackDoorRoomAlias: string = "BackDoor";
 
@@ -30,7 +32,7 @@ export class BackDoorRoom extends Room{
     }
     public actions(): Action[] {
         // The actions you can click on as user.
-        return [new ExamineAction(), new TalkAction()];
+        return [new ExamineAction(), new TalkAction(), new CustomAction("exit", "Exit the game", false)];
     }
 
     public objects(): GameObject[]{
@@ -44,5 +46,13 @@ export class BackDoorRoom extends Room{
     //The map image. 
     public image(): string[] {
         return ["map"];
+    }
+
+    public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
+        if (alias === "exit") {
+            resetPlayerSession();
+            return (["Welcome back!!"]);
+        }
+        return undefined;
     }
 }

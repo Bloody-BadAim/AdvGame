@@ -6,6 +6,8 @@ import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession, resetPlayerSession } from "../instances";
+import { RockItemAlias } from "../items/RockItem";
+import { PlayerSession } from "../types";
 import { DwergRoom } from "./DwergRoom";
 
 
@@ -39,7 +41,10 @@ export class JungleRoom extends Room {
 
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
+        const playerSession: PlayerSession = getPlayerSession();
         if (alias === "take") {
+            playerSession.inventory.push(RockItemAlias)
+            console.log(playerSession.inventory);
             return new TextActionResult(["The stone in your grasp was heavy, laden with an invisible burden that now rested on your shoulders. And yet, there was an undeniable urge to claim it, to make it yours. Its gleam and subtle vibrations hinted at a hidden splendor and arcane might, compelling you to shield it from the world's eyes. So, you tucked it away in your pocket, a secret gem, imbued with mystery and significance, too precious to expose to the daylight."]);
         }
     
