@@ -1,4 +1,4 @@
-<h1>STARTT</h1>
+<h1>STARRT</h1>
 
 <h3>Situatie:</h3>
 Tijdens het vorige blok zat ik samen met Yusuf in een team voor het project "Code Exchange". Ik probeer op dat ik veel meer werk verricht voor het project dan Yusuf. Hierdoor was de samenwerking onevenwichtig, en ik nam vaak de leiding door Yusuf te helpen in de plaats van hem uit de dagen om zelf meer bij te dragen.
