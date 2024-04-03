@@ -6,10 +6,9 @@ import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
 import { RockItemAlias } from "../items/RockItem";
-import { JungleRoom } from "../rooms/jungle";
-import { LakeSideRoom } from "../rooms/lakeSideRoom";
-import { PlayerSession } from "../types";
 import { KeyItemAlias } from "../items/KeyItem";
+import { StartupRoom } from "../rooms/StartupRoom";
+import { RiddleRoom } from "../rooms/riddleRoom";
 
 export const GatecharacterAlias: string = "gate";
 export class GateCharacter extends Character implements Examine {
@@ -20,7 +19,8 @@ export class GateCharacter extends Character implements Examine {
 
     public talk(choiceId?: number | undefined): ActionResult | undefined {
         // If user chooses option 1, the code below will happen.
-        const playerSession: PlayerSession = getPlayerSession();
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        
         if (choiceId === 1) {
             //This text will show when user chooses option 1
             return new TalkActionResult(this, ["You entered the key! Well done."], [
@@ -35,7 +35,7 @@ export class GateCharacter extends Character implements Examine {
     
         if (choiceId === 3) {
              // If they choose 4, this code wil lead them to the next room so they can continue their journey.
-             const room: JungleRoom = new JungleRoom();
+             const room: StartupRoom = new StartupRoom();
              getPlayerSession().currentRoom = room.alias;
              return room.examine();
         }
@@ -58,7 +58,9 @@ export class GateCharacter extends Character implements Examine {
             return new TalkActionResult(this, ["You are standing in front of a gate. What are you doing?"], [
                 new TalkChoiceAction(2, "smash rock")
             ]);
+            
         }
+        return undefined;
     }
 
     // Naam van het karakter.

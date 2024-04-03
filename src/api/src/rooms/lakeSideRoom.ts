@@ -11,9 +11,6 @@ import { JungleRoom } from "./jungle";
 
 export const LakeSideRoomAlias:string = "lakeside";
 export class LakeSideRoom extends Room {
-    public getPointerPosition(): { x: number; y: number; } {
-        throw new Error("Method not implemented.");
-    }
     public constructor () {
         super(LakeSideRoomAlias);
     }

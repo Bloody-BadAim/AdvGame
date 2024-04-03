@@ -14,7 +14,7 @@ export class GameOverRoom extends Room {
     }
 
     public getPointerPosition(): { x: number; y: number; } {
-        return { x: 0, y: 0 };
+        return { x: -110, y: 0 };
     }
     
     public constructor() {

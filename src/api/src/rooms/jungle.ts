@@ -42,19 +42,31 @@ export class JungleRoom extends Room {
         return [this];
     }
     public actions(): Action[] {
-        return [
+        const playerSession: PlayerSession = getPlayerSession();
+        const actions: (ExamineAction | CustomAction)[] = [
             new ExamineAction(),
-            new CustomAction("take", "Take the stone", false),
             new CustomAction("exit", "Exit the game", false),
-            new CustomAction("dwarf", "go to dwarf", false),
         ];
+    
+        // Only add the 'take' action if the stone has not been taken
+        if (!playerSession.stoneTaken) {
+            actions.push(new CustomAction("take", "Take the stone", false));
+        }
+    
+        // Add the 'dwarf' action only if the stone has been taken
+        if (playerSession.stoneTaken) {
+            actions.push(new CustomAction("dwarf", "Go to dwarf", false));
+        }
+    
+        return actions;
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         const playerSession: PlayerSession = getPlayerSession();
         if (alias === "take") {
             playerSession.inventory.push(RockItemAlias);
+            playerSession.stoneTaken = true;
             console.log(playerSession.inventory);
-
+            
             return new TextActionResult([
                 `The stone in your grasp was heavy,laden with an invisible burden that now rested on your shoulders.
                  And yet, there was an undeniable urge to claim it, to make it yours. Its gleam and subtle vibrations hinted at
@@ -62,8 +74,8 @@ export class JungleRoom extends Room {
                    a secret gem, imbued with mystery and significance, too precious to expose to the daylight.`
                 ,
             ]);
+            
         }
-
         if (alias === "exit") {
             resetPlayerSession();
             return new TextActionResult(["Welcom!!"]);
