@@ -6,6 +6,8 @@ import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { getPlayerSession, resetPlayerSession } from "../instances";
+import { RockItemAlias } from "../items/RockItem";
+import { PlayerSession } from "../types";
 import { DwergRoom } from "./DwergRoom";
 
 export const JungleRoomAlias: string = "Jungle";
@@ -48,6 +50,7 @@ export class JungleRoom extends Room {
         ];
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
+        const playerSession: PlayerSession = getPlayerSession();
         if (alias === "take") {
             return new TextActionResult([
                 `The stone in your grasp was heavy,laden with an invisible burden that now rested on your shoulders.
