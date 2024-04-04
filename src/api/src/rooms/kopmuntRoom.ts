@@ -19,7 +19,7 @@ export class kopmuntRoom extends Room {
     }
     //metode die de naam van de kamer retourneert als string. Geeft de locatie weer.
     public name(): string {
-        return "port";
+        return "Gate";
     }
     // geeft weer dat de plaats van de speler, in de map
     public getPointerPosition(): { x: number; y: number } {

@@ -43,7 +43,7 @@ export class StartupRoom extends Room {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["This is the beginning."]);
+        return new TextActionResult(["To start the game, press on START GAME"]);
     }
 
     public custom(alias: string, _gameObjects?: GameObject[]): ActionResult | undefined {
