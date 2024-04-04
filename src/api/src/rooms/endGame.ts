@@ -4,7 +4,7 @@ import { Action } from "../base/actions/Action";
 import { CustomAction } from "../base/actions/CustomAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
-import { getPlayerSession } from "../instances";
+import { getPlayerSession, resetPlayerSession } from "../instances";
 import { AboutRoom } from "./aboutRoom";
 import { LakeSideRoom } from "./lakeSideRoom";
 
@@ -52,6 +52,7 @@ export class EndGameRoom extends Room {
             const room: LakeSideRoom = new LakeSideRoom();
 
             //Set the current room to the example room
+            resetPlayerSession();
             getPlayerSession().currentRoom = room.alias;
 
             return room.examine();
