@@ -31,7 +31,8 @@ export class GateCharacter extends Character implements Examine {
         if (choiceId === 2) {
             const room: GameOverRoom = new GameOverRoom();
             getPlayerSession().currentRoom = room.alias;
-            return room.examine();
+            return new TextActionResult ([`t appears you're missing the essential key to open this. Instead, use the stone to unlock the door. 
+            Upon attempting to unlock it, the guard stopped you, who ended your life with a swift swing of his sword.`]);
             ;
         }
     

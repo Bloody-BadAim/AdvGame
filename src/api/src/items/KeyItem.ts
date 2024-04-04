@@ -14,6 +14,6 @@ export class KeyItem extends Item implements Examine {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["There is a key hidden in this room!"]);
+        return new TextActionResult(["The dwarw seems to be holding a key."]);
     }
 }
