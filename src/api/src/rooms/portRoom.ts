@@ -34,7 +34,7 @@ export class portRoom extends Room {
        There's a sense of recognition, a connection that puzzles you. You wonder why this place seems known to you.
        Just when you thought your journey couldn't get more challenging, you find yourself at the entrance to a castle.
        The castle doors seem to beckon you, as if calling you home. Standing before the entrance is a knight,
-       his demeanor fearless, ready to confront whatever—or whoever—approaches.`,
+       his demeanor fearless, ready to confront whatever or whoever approaches.`,
         ]);
     }
     //methode dat een foto genaamd poort uit de file images retourneert, voor deze kamer

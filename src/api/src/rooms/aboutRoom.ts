@@ -42,9 +42,12 @@ export class AboutRoom extends Room {
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["Welcome to GameChangers, where diversity meets passion and creativity.",
-        "At GameChanngers, we're not just a team; we are a dynamic quartet of first-year software engineers, Ibtisam, Koen, Matin, and Taco. We bring together a diverse array of skills, passion, and creativity under one flag. But it's precisely this diversity that makes us strong and unique, enabling us to form an invincible unity.",
-        "Our mission? To deliver an experience that takes the player on an unprecedented journey full of challenges, depth, and imagination. At GameChanngers, we are determined to push the boundaries of the known and to successfully complete this project."]);
+        return new TextActionResult([`Welcome to GameChangers, where diversity meets passion and creativity.
+        At GameChangers, we're not just a team; we are a dynamic quartet of first-year software engineers, 
+        Ibtisam, Koen, Matin, and Taco. We bring together a diverse array of skills, passion, and creativity under one flag. 
+        But it's precisely this diversity that makes us strong and unique, enabling us to form an invincible unity.
+        Our mission? To deliver an experience that takes the player on an unprecedented journey full of challenges, 
+        depth, and imagination. At GameChangers, we are determined to push the boundaries of the known and to successfully complete this project.`]);
     }
 
     public custom(alias: string, _gameObjects?: GameObject[]): ActionResult | undefined {
