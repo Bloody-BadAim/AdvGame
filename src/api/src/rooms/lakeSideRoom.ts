@@ -5,7 +5,8 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
-import { getPlayerSession, resetPlayerSession } from "../instances";
+import { getPlayerSession } from "../instances";
+import { GameOverRoom } from "./gameOver";
 import { JungleRoom } from "./jungle";
 
 export const LakeSideRoomAlias: string = "lakeside";
@@ -49,18 +50,19 @@ export class LakeSideRoom extends Room {
             new ExamineAction(),
             new CustomAction("swim", "Swim", false),
             new CustomAction("nextroom", "Walk to the castle", false),
-            new CustomAction("exit", "Exit the game", false),
         ];
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "swim") {
+            const room: GameOverRoom = new GameOverRoom();
+         
+            getPlayerSession().currentRoom = room.alias;
+
             return new TextActionResult([
-                `Before taking your next step, you are hit by an awful smell.
-             Astonishingly, it seems to be emanating from you. Without hesitation, you dive into the water,
-             allowing the currents to wash away your worries and the unpleasant odor. It is a sheer delight to feel the river's
-             embrace, its waters gently caressing your hair and skin, washing away the residue of days gone by, and cleansing you anew.
-             Amidst this tranquility, a feeling of deep fright sets in. In front of you, a beast, a crocodile, meaning to end your existence,
-             you try to swim away. But alas, this has become your end.`,
+                `
+                Although wary of the unusual shadow in the water, you choose to go for a swim. Regrettably,
+                 you weren't alone in the lake; a massive crocodile ambushed you, dragging you to the depths and leading to a
+                  tragic demise.`,
             ]);
         }
         if (alias === "nextroom") {
@@ -69,10 +71,6 @@ export class LakeSideRoom extends Room {
             getPlayerSession().currentRoom = room.alias;
 
             return room.examine();
-        }
-        if (alias === "exit") {
-            resetPlayerSession();
-            return new TextActionResult(["Welcome back!!"]);
         }
 
         return undefined;

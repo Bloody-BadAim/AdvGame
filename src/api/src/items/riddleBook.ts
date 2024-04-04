@@ -5,7 +5,6 @@ import { Item } from "../base/gameObjects/Item";
 
 export const RiddleBookItemAlias: string = "riddlebook";
 export class RiddleBookItem extends Item implements Examine {
-
     public constructor() {
         super(RiddleBookItemAlias, ExamineActionAlias);
     }
@@ -23,12 +22,15 @@ export class RiddleBookItem extends Item implements Examine {
             "Echoes of Camelot",
             "The Lost Scrolls of Avalon",
             "The Jester's Japes",
-            "Wisdom of the Ages"
+            "Wisdom of the Ages",
         ];
 
         const randomIndex: number = Math.floor(Math.random() * books.length);
         const selectedBook: string = books[randomIndex];
-        
-        return new TextActionResult(["You cast your eyes upon one of the books scattered across the room, noticing its title:", selectedBook]);
+
+        return new TextActionResult([
+            "You cast your eyes upon one of the books scattered across the room, noticing its title:",
+            selectedBook,
+        ]);
     }
 }

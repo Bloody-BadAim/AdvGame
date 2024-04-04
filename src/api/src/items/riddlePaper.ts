@@ -5,7 +5,6 @@ import { Item } from "../base/gameObjects/Item";
 
 export const RiddlePaperItemAlias: string = "riddlepaper";
 export class RiddlePaperItem extends Item implements Examine {
-
     public constructor() {
         super(RiddlePaperItemAlias, ExamineActionAlias);
     }
@@ -22,12 +21,15 @@ export class RiddlePaperItem extends Item implements Examine {
             "I have cities but no houses, forests but no trees, and rivers but no water. What am I?",
             "I have a head, a tail, but no body. What am I?",
             "I'm not alive, but I grow; I don't have lungs, but I need air; I don't have a mouth, but water kills me. What am I?",
-            "I run smoother than any rhyme, I love to fall but cannot climb. What am I?"
+            "I run smoother than any rhyme, I love to fall but cannot climb. What am I?",
         ];
 
         const randomIndex: number = Math.floor(Math.random() * papers.length);
         const selectedPaper: string = papers[randomIndex];
-        
-        return new TextActionResult(["You pick up a sheet of paper lying on the ground and glance at it. It contains a riddle, which reads as follows:", selectedPaper]);
+
+        return new TextActionResult([
+            "You pick up a sheet of paper lying on the ground and glance at it. It contains a riddle, which reads as follows:",
+            selectedPaper,
+        ]);
     }
 }

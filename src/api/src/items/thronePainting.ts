@@ -5,7 +5,6 @@ import { Item } from "../base/gameObjects/Item";
 
 export const ThronePaintingItemAlias: string = "thronepainting";
 export class ThronePaintingItem extends Item implements Examine {
-
     public constructor() {
         super(ThronePaintingItemAlias, ExamineActionAlias);
     }
@@ -22,12 +21,15 @@ export class ThronePaintingItem extends Item implements Examine {
             "a stirring portrayal of a knight defending the realm against a fearsome dragon, embodying the virtues of bravery and selflessness in the face of danger.",
             "a mystical depiction of knights embarking on a quest to retrieve a legendary artifact, their noble mission guided by honor, chivalry, and divine providence.",
             "a panoramic landscape painting capturing the beauty and prosperity of the realm, with lush forests, towering castles, and bustling towns showcasing the kingdom's wealth and magnificence.",
-            "a solemn ceremony immortalized in paint, as the newly crowned monarch receives the blessings of clergy and nobles, marking the beginning of a new era of rule and prosperity."
+            "a solemn ceremony immortalized in paint, as the newly crowned monarch receives the blessings of clergy and nobles, marking the beginning of a new era of rule and prosperity.",
         ];
 
         const randomIndex: number = Math.floor(Math.random() * paintings.length);
         const selectedPainting: string = paintings[randomIndex];
-        
-        return new TextActionResult(["You turn your attention to one of the paintings, it's ", selectedPainting]);
+
+        return new TextActionResult([
+            "You turn your attention to one of the paintings, it's ",
+            selectedPainting,
+        ]);
     }
 }

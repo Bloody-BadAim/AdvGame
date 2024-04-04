@@ -8,20 +8,19 @@ import { resetPlayerSession } from "../instances";
 
 export const GameOverRoomAlias: string = "gameover";
 export class GameOverRoom extends Room {
-   
     public examine(): ActionResult | undefined {
-        return new TextActionResult (["You made a wrong decision!"]);
+        return new TextActionResult(["You made the wrong decision!"]);
     }
 
-    public getPointerPosition(): { x: number; y: number; } {
+    public getPointerPosition(): { x: number; y: number } {
         return { x: -110, y: 0 };
     }
-    
+
     public constructor() {
         super(GameOverRoomAlias);
     }
     public imageright(): string[] {
-        return["youdead"];
+        return ["youdead"];
     }
 
     public name(): string {
@@ -36,8 +35,7 @@ export class GameOverRoom extends Room {
     }
 
     public actions(): Action[] {
-        return [ new CustomAction("exit", "Exit the game", false)];
-
+        return [new CustomAction("exit", "Exit the game", false)];
     }
 
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {

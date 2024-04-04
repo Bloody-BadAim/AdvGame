@@ -5,12 +5,12 @@ import { Item } from "../base/gameObjects/Item";
 
 export const KeyItemAlias: string = "key";
 export class KeyItem extends Item implements Examine {
-    public constructor(){
+    public constructor() {
         super(KeyItemAlias, ExamineActionAlias);
     }
 
     public name(): string {
-       return "Key";
+        return "Key";
     }
 
     public examine(): ActionResult | undefined {

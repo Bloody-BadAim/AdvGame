@@ -5,7 +5,7 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
-import { getPlayerSession, resetPlayerSession } from "../instances";
+import { getPlayerSession } from "../instances";
 import { kopmuntRoom } from "./kopmuntRoom";
 
 //Hier wordt de Alias voor "portRoom" uit een constante string gexporteert
@@ -25,7 +25,7 @@ export class portRoom extends Room {
         return { x: 122, y: 113 };
     }
     public imageright(): string[] {
-        return["knight"];
+        return ["knight"];
     }
     //methode die een actie mogelijk maakt en resulteert in een tekst uitkomst
     public examine(): ActionResult | undefined {
@@ -58,11 +58,6 @@ export class portRoom extends Room {
     /* methode die een aangepaste actie mogelijk maakt op basis van de gegeven alias
     verwacht een alias en een lijst met GameObject */
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
-        // als de alias 'exit' is, wordt de speelsessie gerest. Om de spel te verlaten of opnieuw te starten
-        if (alias === "exit") {
-            resetPlayerSession();
-            return ["Welcome back!!"];
-        }
         // als de alias 'kop-munt' is, betekent dat dit dat de speler terug gaat naar 'kop-munt' kamer
         if (alias === "kop-munt") {
             const room: kopmuntRoom = new kopmuntRoom();

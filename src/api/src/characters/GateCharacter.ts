@@ -13,7 +13,6 @@ import { GameOverRoom } from "../rooms/gameOver";
 
 export const GatecharacterAlias: string = "guard";
 export class GateCharacter extends Character implements Examine {
-
     public constructor() {
         super(GatecharacterAlias, ExamineActionAlias);
     }
@@ -21,26 +20,29 @@ export class GateCharacter extends Character implements Examine {
     public talk(choiceId?: number | undefined): ActionResult | undefined {
         // If user chooses option 1, the code below will happen.
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        
+
         if (choiceId === 1) {
             //This text will show when user chooses option 1
-            return new TalkActionResult(this, ["You entered the key! Well done."], [
-                new TalkChoiceAction(5, "Push the gate open.")
-            ]);
+            return new TalkActionResult(
+                this,
+                ["You entered the key! Well done."],
+                [new TalkChoiceAction(5, "Push the gate open.")]
+            );
         }
         if (choiceId === 2) {
             const room: GameOverRoom = new GameOverRoom();
             getPlayerSession().currentRoom = room.alias;
-            return new TextActionResult ([`t appears you're missing the essential key to open this. Instead, use the stone to unlock the door. 
-            Upon attempting to unlock it, the guard stopped you, who ended your life with a swift swing of his sword.`]);
-            ;
+            return new TextActionResult([
+                `t appears you're missing the essential key to open this. Instead, use the stone to unlock the door. 
+            Upon attempting to unlock it, the guard stopped you, who ended your life with a swift swing of his sword.`,
+            ]);
         }
-    
+
         if (choiceId === 3) {
-             // If they choose 4, this code wil lead them to the next room so they can continue their journey.
-             const room: StartupRoom = new StartupRoom();
-             getPlayerSession().currentRoom = room.alias;
-             return room.examine();
+            // If they choose 4, this code wil lead them to the next room so they can continue their journey.
+            const room: StartupRoom = new StartupRoom();
+            getPlayerSession().currentRoom = room.alias;
+            return room.examine();
         }
 
         if (choiceId === 5) {
@@ -53,15 +55,21 @@ export class GateCharacter extends Character implements Examine {
         // Controleer of de speler de sleutel in zijn inventaris heeft
         const inventory: string[] = getPlayerSession().inventory;
         if (inventory.includes(KeyItemAlias)) {
-            return new TalkActionResult(this, ["The guard is really suspicious of you. You are lucky to have the key, otherwise he'd hurt you."], [
-                new TalkChoiceAction(1, "Enter key")
-            ]);
-        } 
-        else if (inventory.includes(RockItemAlias)) {
-            return new TalkActionResult(this, ["The guard does not want to talk to you because you dont have the key. Your last option is to smash open the gate and try to get in. "], [
-                new TalkChoiceAction(2, "smash rock")
-            ]);
-            
+            return new TalkActionResult(
+                this,
+                [
+                    "The guard is really suspicious of you. You are lucky to have the key, otherwise he'd hurt you.",
+                ],
+                [new TalkChoiceAction(1, "Enter key")]
+            );
+        } else if (inventory.includes(RockItemAlias)) {
+            return new TalkActionResult(
+                this,
+                [
+                    "The guard does not want to talk to you because you dont have the key. Your last option is to smash open the gate and try to get in. ",
+                ],
+                [new TalkChoiceAction(2, "smash rock")]
+            );
         }
         return undefined;
     }
