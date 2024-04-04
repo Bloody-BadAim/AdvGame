@@ -10,7 +10,7 @@ import { KeyItemAlias } from "../items/KeyItem";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { RiddleRoom } from "../rooms/riddleRoom";
 
-export const GatecharacterAlias: string = "gate";
+export const GatecharacterAlias: string = "guard";
 export class GateCharacter extends Character implements Examine {
 
     public constructor() {
@@ -28,7 +28,7 @@ export class GateCharacter extends Character implements Examine {
             ]);
         }
         if (choiceId === 2) {
-            return new TalkActionResult(this, ["The guard heard you smash the stone to the gate. He caught you and now you lost."], [
+            return new TalkActionResult(this, ["The guard stopped you and decided to end your life."], [
                 new TalkChoiceAction(3, "Back to menu"),
             ]);
         }
@@ -50,12 +50,12 @@ export class GateCharacter extends Character implements Examine {
         // Controleer of de speler de sleutel in zijn inventaris heeft
         const inventory: string[] = getPlayerSession().inventory;
         if (inventory.includes(KeyItemAlias)) {
-            return new TalkActionResult(this, ["You are standing in front of a gate. What are you doing?"], [
+            return new TalkActionResult(this, ["The guard is really suspicious of you. You are lucky to have the key, otherwise he'd hurt you."], [
                 new TalkChoiceAction(1, "Enter key")
             ]);
         } 
         else if (inventory.includes(RockItemAlias)) {
-            return new TalkActionResult(this, ["You are standing in front of a gate. What are you doing?"], [
+            return new TalkActionResult(this, ["The guard does not want to talk to you because you dont have the key. Your last option is to smash open the gate and try to get in. "], [
                 new TalkChoiceAction(2, "smash rock")
             ]);
             
@@ -65,10 +65,10 @@ export class GateCharacter extends Character implements Examine {
 
     // Naam van het karakter.
     public name(): string {
-        return "gate";
+        return "guard";
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["The gate wants to speak with you!"]);
+        return new TextActionResult(["The guard wants to speak with you!"]);
     }
 }
