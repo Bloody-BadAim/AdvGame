@@ -5,7 +5,6 @@ import { Item } from "../base/gameObjects/Item";
 
 export const ThroneBannerItemAlias: string = "thronebanner";
 export class ThroneBannerItem extends Item implements Examine {
-
     public constructor() {
         super(ThroneBannerItemAlias, ExamineActionAlias);
     }
@@ -21,12 +20,15 @@ export class ThroneBannerItem extends Item implements Examine {
             "In the name of honour and glory",
             "For King and Country",
             "With God's Grace, We Conquer",
-            "Honour Above All"
+            "Honour Above All",
         ];
 
         const randomIndex: number = Math.floor(Math.random() * banners.length);
         const selectedBanner: string = banners[randomIndex];
-        
-        return new TextActionResult(["You glance at one of the banners adorning the walls, you notice it proudly bears the title:", selectedBanner]);
+
+        return new TextActionResult([
+            "You glance at one of the banners adorning the walls, you notice it proudly bears the title:",
+            selectedBanner,
+        ]);
     }
 }

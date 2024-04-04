@@ -5,7 +5,7 @@ import { CustomAction } from "../base/actions/CustomAction";
 import { ExamineAction } from "../base/actions/ExamineAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
-import { getPlayerSession, resetPlayerSession } from "../instances";
+import { getPlayerSession } from "../instances";
 import { RockItemAlias } from "../items/RockItem";
 import { PlayerSession } from "../types";
 import { DwergRoom } from "./DwergRoom";
@@ -39,25 +39,22 @@ export class JungleRoom extends Room {
         return [this];
     }
     public imageright(): string[] {
-        return["jungleg"];
+        return ["jungleg"];
     }
     public actions(): Action[] {
         const playerSession: PlayerSession = getPlayerSession();
-        const actions: (ExamineAction | CustomAction)[] = [
-            new ExamineAction(),
-            new CustomAction("exit", "Exit the game", false),
-        ];
-    
+        const actions: (ExamineAction | CustomAction)[] = [new ExamineAction()];
+
         // Only add the 'take' action if the stone has not been taken
         if (!playerSession.stoneTaken) {
             actions.push(new CustomAction("take", "Take the stone", false));
         }
-    
+
         // Add the 'dwarf' action only if the stone has been taken
         if (playerSession.stoneTaken) {
             actions.push(new CustomAction("dwarf", "Go to dwarf", false));
         }
-    
+
         return actions;
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
@@ -66,18 +63,12 @@ export class JungleRoom extends Room {
             playerSession.inventory.push(RockItemAlias);
             playerSession.stoneTaken = true;
             console.log(playerSession.inventory);
-            
+
             return new TextActionResult([
                 `The stone you hold is heavy, carrying a weight that now rests on your shoulders. As you examine the stone,
                  you feel its rough edges and the warmth it emits. Despite this, you can't shake off the strong desire to claim it,
-                  to make it your own. Its gleam and the slight vibrations it gives off suggest a hidden mystery, enticing you further.`
-                ,
+                  to make it your own. Its gleam and the slight vibrations it gives off suggest a hidden mystery, enticing you further.`,
             ]);
-            
-        }
-        if (alias === "exit") {
-            resetPlayerSession();
-            return new TextActionResult(["Welcom!!"]);
         }
         if (alias === "dwarf") {
             const room: DwergRoom = new DwergRoom();

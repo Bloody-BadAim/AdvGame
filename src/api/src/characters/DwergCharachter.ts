@@ -5,7 +5,7 @@ import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
-import {  KeyItem, KeyItemAlias } from "../items/KeyItem";
+import { KeyItemAlias } from "../items/KeyItem";
 import { PlayerSession } from "../types";
 import { portRoom } from "../rooms/portRoom";
 
@@ -27,7 +27,7 @@ export class DwergCharacter extends Character implements Examine {
                     `Deciding against giving up the stone, you hold onto it, feeling its presence in 
                     your pocket. The Dwarf of Letters watches you, waiting. You choose to keep the
                      mysterious stone, ready to face whatever comes from this decision as you
-                      continue on your journey.`
+                      continue on your journey.`,
                 ],
                 [new TalkChoiceAction(5, "next room")]
             );
@@ -36,7 +36,6 @@ export class DwergCharacter extends Character implements Examine {
             playerSession.inventory = [];
             console.log(playerSession.inventory);
             return new TalkActionResult(
-            
                 this,
                 [
                     `Yet, something inside you trusts him; you feel a compelling urge to give him the stone.
@@ -51,7 +50,7 @@ export class DwergCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 ["the key you received may be used for a gate in the future, keep it safe!"],
-                [new TalkChoiceAction(4, "next room")]
+                [new TalkChoiceAction(4, "venture further")]
             );
         }
         if (choiceId === 4) {
@@ -67,7 +66,7 @@ export class DwergCharacter extends Character implements Examine {
             getPlayerSession().currentRoom = room.alias;
             return room.examine();
         }
-        console.log(playerSession.inventory)
+        console.log(playerSession.inventory);
         // these are the first 2 options when you talk to the dwarf.
         return new TalkActionResult(
             this,
@@ -80,7 +79,6 @@ export class DwergCharacter extends Character implements Examine {
             ],
             [new TalkChoiceAction(1, "keep stone"), new TalkChoiceAction(2, "give stone")]
         );
-        
     }
 
     public name(): string {

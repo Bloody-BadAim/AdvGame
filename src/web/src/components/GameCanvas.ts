@@ -221,7 +221,7 @@ export class GameCanvas extends LitElement {
             bottom: 0;
             left: 0;
             width: 95%;
-            padding-right: 8px;
+            padding-left: 6px;
         }
         .gif img {
             max-width: 100%;
@@ -230,7 +230,6 @@ export class GameCanvas extends LitElement {
             height: auto;
             display: block;
             margin: 0 auto;
-            border: 4px solid #000000;
         }
 
         .logo img {
@@ -239,12 +238,20 @@ export class GameCanvas extends LitElement {
             display: block;
             margin: 10px auto;
         }
+        .pilar{
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: auto;
+            text-align: center;
+            margin: 10px auto;
+        }
         .pilar img {
             max-height: 100%;
             max-width: 100%;
             height: 100%;
-            width: 98%;
-            margin: 0px auto;
+            width: 100%;
+            margin-left:16px;
         }
 
         .map img {

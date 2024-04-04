@@ -5,12 +5,12 @@ import { Item } from "../base/gameObjects/Item";
 
 export const RockItemAlias: string = "rock";
 export class RockItem extends Item implements Examine {
-    public constructor(){
+    public constructor() {
         super(RockItemAlias, ExamineActionAlias);
     }
 
     public name(): string {
-       return "rock";
+        return "rock";
     }
 
     public examine(): ActionResult | undefined {

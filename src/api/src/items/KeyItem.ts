@@ -5,15 +5,15 @@ import { Item } from "../base/gameObjects/Item";
 
 export const KeyItemAlias: string = "key";
 export class KeyItem extends Item implements Examine {
-    public constructor(){
+    public constructor() {
         super(KeyItemAlias, ExamineActionAlias);
     }
 
     public name(): string {
-       return "Key";
+        return "Key";
     }
 
     public examine(): ActionResult | undefined {
-        return new TextActionResult(["There is a key hidden in this room!"]);
+        return new TextActionResult(["The dwarw seems to be holding a key."]);
     }
 }

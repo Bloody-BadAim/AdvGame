@@ -11,39 +11,36 @@ import { KeyItem } from "../items/KeyItem";
 export const DwergRoomAlias: string = "Dwerg";
 
 export class DwergRoom extends Room {
-
     public constructor() {
         super(DwergRoomAlias);
     }
 
     public examine(): ActionResult | undefined {
         // if you examine the dwarf, this text will show.
-        return new TextActionResult(["After pocketing the stone, you wander through the wilderness, navigating its many paths. Suddenly, you come across a small figure who introduces himself as the Dwarf of entrence. He calls out to you, capturing your attention."]);
-    
+        return new TextActionResult([
+            "After pocketing the stone, you wander through the wilderness, navigating its many paths. Suddenly, you come across a small figure who introduces himself as the Dwarf of entrence. He calls out to you, capturing your attention.",
+        ]);
     }
 
     public name(): string {
         //name of the room in the top
-        return "room";
-    } 
-
-    public images(): string[]{
-        // The image of the room
-        return [
-            "dwerg",
-        ];
+        return "bridge";
     }
 
-    
-    public actions(): Action[] { 
+    public images(): string[] {
+        // The image of the room
+        return ["dwerg"];
+    }
+
+    public actions(): Action[] {
         //These are the standard action you can click on in the bottom.
-        return [new ExamineAction(), new TalkAction()]; 
+        return [new ExamineAction(), new TalkAction()];
     }
     public imageright(): string[] {
         return["dwarfG"];
     }
 
-    public objects(): GameObject[]{
+    public objects(): GameObject[] {
         //These are the gameobject. We have a Key and a dwarf.
         return [this, new KeyItem(), new DwergCharacter()];
     }
@@ -54,5 +51,4 @@ export class DwergRoom extends Room {
     public image(): string[] {
         return ["map3"];
     }
-    
 }
