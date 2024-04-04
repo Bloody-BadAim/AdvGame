@@ -49,7 +49,7 @@ export class DwergCharacter extends Character implements Examine {
             console.log(playerSession.inventory);
             return new TalkActionResult(
                 this,
-                ["the key you received may be used for a gate in the future, keep it safe!"],
+                ["You decide to keep the key you've received safe, as it may unlock a gate in the future."],
                 [new TalkChoiceAction(4, "venture further")]
             );
         }

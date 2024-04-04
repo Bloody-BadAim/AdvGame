@@ -31,7 +31,7 @@ export class kopmuntRoom extends Room {
     //methode die een actie mogelijk maakt en resulteert in een tekst uitkomst
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            `The knight welcomes you to your castle, but before you can enter, 
+            `The knight welcomes you to the castle, but before you can enter, 
        he asks for you to choose a side on his coin.
        The coin glows under the moonlight, and you feel a pressing urge to make a choice immediately.
        THe tosses it into the air. 

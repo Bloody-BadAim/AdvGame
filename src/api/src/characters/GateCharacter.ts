@@ -41,7 +41,7 @@ export class GateCharacter extends Character implements Examine {
             const room: GameOverRoom = new GameOverRoom();
             getPlayerSession().currentRoom = room.alias;
             return new TextActionResult([
-                `t appears you're missing the essential key to open this. Instead, use the stone to unlock the door. 
+                `It appears you're missing the essential key to open this. Instead, you decide to use the stone to unlock the door. 
             Upon attempting to unlock it, the guard stopped you, who ended your life with a swift swing of his sword.`,
             ]);
         }
@@ -66,7 +66,7 @@ export class GateCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "The guard is really suspicious of you. You are lucky to have the key, otherwise he'd hurt you.",
+                    "The guard harbors significant suspicion toward you. You're fortunate to possess the key; otherwise, he might have inflicted harm upon you.",
                 ],
                 [new TalkChoiceAction(1, "Enter key")]
             );
@@ -74,9 +74,9 @@ export class GateCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 [
-                    "The guard does not want to talk to you because you dont have the key. Your last option is to smash open the gate and try to get in. ",
+                    "The guard refuses to engage with you due to your lack of the key. Your final recourse is to forcibly open the gate and attempt entry.",
                 ],
-                [new TalkChoiceAction(2, "smash rock")]
+                [new TalkChoiceAction(2, "Smash rock")]
             );
         }
         return undefined;

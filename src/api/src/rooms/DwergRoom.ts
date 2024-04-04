@@ -18,7 +18,9 @@ export class DwergRoom extends Room {
     public examine(): ActionResult | undefined {
         // if you examine the dwarf, this text will show.
         return new TextActionResult([
-            "After pocketing the stone, you wander through the wilderness, navigating its many paths. Suddenly, you come across a small figure who introduces himself as the Dwarf of entrence. He calls out to you, capturing your attention.",
+            `After stashing the stone away, you venture through the wilderness, navigating its intricate paths.
+             Unexpectedly, you encounter a diminutive figure positioned by the bridge that spans towards the castle.
+             This individual identifies themselves as the Dwarf of Entry, calling out to you and immediately seizing your focus.`,
         ]);
     }
 
