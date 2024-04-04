@@ -40,7 +40,7 @@ export class DwergRoom extends Room {
         return [new ExamineAction(), new TalkAction()]; 
     }
     public imageright(): string[] {
-        return["logo"];
+        return["dwarf"];
     }
 
     public objects(): GameObject[]{
@@ -52,7 +52,7 @@ export class DwergRoom extends Room {
         return { x: 45, y: 139 };
     }
     public image(): string[] {
-        return ["map3","dwarf"];
+        return ["map3"];
     }
     
 }

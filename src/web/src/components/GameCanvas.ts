@@ -53,6 +53,13 @@ export class GameCanvas extends LitElement {
             padding: 3px;
             cursor: pointer;
             margin-left: 90px;
+            /* background-color:white; */
+            width:60px;
+            margin-top:40px;
+        }
+        h2{
+            text-align:center;
+            color:black;
         }
 
         .light-button {
@@ -82,13 +89,13 @@ export class GameCanvas extends LitElement {
         :host([theme="light-mode"]) {
             --background-color: #f0f0f0; /* Default light mode background */
             --text-color: #000000; /* Default light mode text color */
-            --border-color: 4px solid #000000;
+            --border-color: #747171;
         }
 
         :host([theme="dark-mode"]) {
             --background-color: #000000; /* Dark mode background */
             --text-color: #ffffff;
-            --border-color: 4px solid #ffffff; /* Dark mode text color */
+            --border-color:#000000; /* Dark mode text color */
         }
 
         .game {
@@ -105,6 +112,7 @@ export class GameCanvas extends LitElement {
             width: 100%;
         }
         .title {
+            background-color: var(--border-color);
             text-align: center;
             height: 20px;
             width: auto;
@@ -117,6 +125,7 @@ export class GameCanvas extends LitElement {
             align-items: center;
             position: relative;
             height: 350px;
+            background-color: var(--border-color);
         }
 
         .header img {
@@ -146,8 +155,8 @@ export class GameCanvas extends LitElement {
 
         .footer {
             border-radius: 10px 10px 0 0;
-            background: linear-gradient(to right, #f3832c 0%, #01192c 100%);
-            border: 2px solid #f3832c;
+            background: linear-gradient(to bottom, #64b779 0%, #0b3258 100%);
+            border: 2px solid #64b779;
             display: flex;
             height: auto;
             width: auto;
@@ -163,17 +172,29 @@ export class GameCanvas extends LitElement {
         }
 
         .footer .button {
-            background: linear-gradient(to bottom, #ea1d4a 0%, #21607d 100%);
+            background-color: var(--background-color);
+            color: var(--text-color);
             padding: 5px 10px;
             margin: 0 0 10px 10px;
             text-transform: uppercase;
             cursor: pointer;
             display: inline-block;
             user-select: none;
+            border: 3px solid black;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0);
+  outline: 1px solid;
+  outline-color: rgba(255, 255, 255, .5);
+  outline-offset: 0px;
+  text-shadow: none;
+  transition: all 1250ms cubic-bezier(0.19, 1, 0.22, 1);
         }
 
         .footer .button:hover {
-            background: linear-gradient(to bottom, #21607d 0%, #ea1d4a 100%);
+            border: 3px solid;
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, .5), 0 0 20px rgba(255, 255, 255, .2);
+  outline-color: rgba(255, 255, 255, 0);
+  outline-offset: 15px;
+  text-shadow: 1px 1px 2px #427388; 
         }
 
         .sidebar {
@@ -182,7 +203,7 @@ export class GameCanvas extends LitElement {
             width: 16%;
             left: 0;
             top: 0;
-            background: linear-gradient(to bottom, #01192c 0%, #f3832c 90%);
+            background: linear-gradient(to bottom, #64b779 0%, #0b3258 90%);
             padding: 4px;
             word-wrap: break-word;
             overflow-wrap: break-word;
@@ -194,19 +215,28 @@ export class GameCanvas extends LitElement {
             width: 16%;
             right: 0;
             top: 0;
-            background: linear-gradient(to bottom, #f3832c  0%, #01192c 90%);
+            background: linear-gradient(to bottom, #64b779  0%, #0b3258 90%);
             padding: 4px;
             word-wrap: break-word;
             overflow-wrap: break-word;
             white-space: normal;
         }
-
-        .sidebar img {
-            max-width: 70%;
+        .gif{
+            position: relative;
+            padding-right: 8px;
+            margin-top:80px;
+        }
+        .gif img{
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
             height: auto;
             display: block;
-            margin: 10px auto;
+            margin: 0 auto;
+            border: 4px solid #000000;
+            
         }
+
         .logo img {
             max-width: 70%;
             height: auto;
@@ -543,26 +573,7 @@ export class GameCanvas extends LitElement {
                     Your browser does not support the audio element.
                 </audio>
                 <div class="sidebar">
-                    ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/gamechangers.png" />`)}
-                    <div class="box-icon">
-                        ${this.theme === "dark-mode"
-                            ? html`<box-icon name="sun" @click="${this.setLightMode}"></box-icon>`
-                            : html`<box-icon
-                                  name="sun"
-                                  type="solid"
-                                  @click="${this.setLightMode}"
-                              ></box-icon>`}
-
-                        <!-- Dark Mode Icon -->
-                        ${this.theme === "light-mode"
-                            ? html`<box-icon name="moon" @click="${this.setDarkMode}"></box-icon>`
-                            : html`<box-icon
-                                  name="moon"
-                                  type="solid"
-                                  @click="${this.setDarkMode}"
-                              ></box-icon>`}
-                    </div>
-                    <div class="map">
+                <div class="map">
                         ${this.mapImages?.map((url) => html`<img src="/assets/img/rooms/${url}.png" />`)}
                         <svg
                             class="pointer"
@@ -587,13 +598,36 @@ export class GameCanvas extends LitElement {
                             />
                         </svg>
                     </div>
+                    <h2>Theme:</h2>
+                  
+                    <div class="box-icon">
+                        ${this.theme === "dark-mode"
+                            ? html`<box-icon name="sun" @click="${this.setLightMode}"></box-icon>`
+                            : html`<box-icon
+                                  name="sun"
+                                  type="solid"
+                                  @click="${this.setLightMode}"
+                              ></box-icon>`}
+
+                        <!-- Dark Mode Icon -->
+                        ${this.theme === "light-mode"
+                            ? html`<box-icon name="moon" @click="${this.setDarkMode}"></box-icon>`
+                            : html`<box-icon
+                                  name="moon"
+                                  type="solid"
+                                  @click="${this.setDarkMode}"
+                              ></box-icon>`}
+                    </div>
+                    <div class="gif">
+                    ${this.rightImages?.map((url) => html`<img src="/assets/img/rooms/${url}.png" />`)}
+                    </div>
                    
                 </div>
                 ${this.renderTitle()} ${this.renderHeader()} ${this.renderContent()} ${this.renderFooter()}
             </div>
             <div class="right-sidebar">
                 <div class="logo">
-            ${this.rightImages?.map((url) => html`<img src="/assets/img/rooms/${url}.png" />`)}
+                ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/logo.png" />`)}
             </div>
             <div class="pilar">
             ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/pilar2.png" />`)}

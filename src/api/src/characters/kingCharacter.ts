@@ -5,8 +5,8 @@ import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
+import { EndGameRoom } from "../rooms/endGame";
 import { GameOverRoom } from "../rooms/gameOver";
-import { LakeSideRoom } from "../rooms/lakeSideRoom";
 
 
 export const KingCharacterAlias: string = "king";
@@ -71,14 +71,14 @@ export class KingCharacter extends Character implements Examine {
                    (userChoice === RPSChoice.Scissors && computerChoice === RPSChoice.Paper)) {
             resultMessage = "You win!";
 
-            const room = new LakeSideRoom();
+            const room: EndGameRoom = new EndGameRoom();
             getPlayerSession().currentRoom = room.alias;
             room.examine();
         } else {
             // Default message in case of loss
             resultMessage = "You lose!";
             
-            const room = new GameOverRoom();
+            const room:GameOverRoom = new GameOverRoom();
             getPlayerSession().currentRoom = room.alias;
             room.examine();
         }

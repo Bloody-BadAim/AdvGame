@@ -31,10 +31,10 @@ export class RiddleRoom extends Room {
         
     }
     public image(): string[] {
-        return ["map7","riddlerg"]; 
+        return ["map7"]; 
     }
     public imageright(): string[] {
-        return["logo"];
+        return["riddlerg"];
     }
 
     public actions(): Action[] {

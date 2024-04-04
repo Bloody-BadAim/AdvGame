@@ -21,7 +21,7 @@ export class GameOverRoom extends Room {
         super(GameOverRoomAlias);
     }
     public imageright(): string[] {
-        return["logo"];
+        return["youdead"];
     }
 
     public name(): string {
@@ -32,7 +32,7 @@ export class GameOverRoom extends Room {
         return ["YouLost"];
     }
     public image(): string[] {
-        return ["youdead"];
+        return ["map"];
     }
 
     public actions(): Action[] {
