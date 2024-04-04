@@ -24,7 +24,7 @@ export class DwergRoom extends Room {
 
     public name(): string {
         //name of the room in the top
-        return "bridge";
+        return "Bridge";
     }
 
     public images(): string[] {

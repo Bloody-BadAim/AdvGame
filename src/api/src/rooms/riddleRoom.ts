@@ -1,5 +1,8 @@
 import { ActionResult } from "../base/actionResults/ActionResult";
 import { TextActionResult } from "../base/actionResults/TextActionResult";
+import { Action } from "../base/actions/Action";
+import { ExamineAction } from "../base/actions/ExamineAction";
+import { TalkAction } from "../base/actions/TalkAction";
 import { GameObject } from "../base/gameObjects/GameObject";
 import { Room } from "../base/gameObjects/Room";
 import { RiddlerCharacter } from "../characters/riddlerCharacter";
@@ -21,7 +24,7 @@ export class RiddleRoom extends Room {
     }
 
     public images(): string[] {
-        return ["riddler"];
+        return ["riddler2"];
     }
     public image(): string[] {
         return ["map7"];
@@ -31,7 +34,7 @@ export class RiddleRoom extends Room {
     }
 
     public actions(): Action[] {
-        return [ new ExamineAction(), new TalkAction(),new CustomAction("exit", "Exit the game", false)];
+        return [ new ExamineAction(), new TalkAction()];
 
     }
 

@@ -4,7 +4,7 @@ import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
-import { getPlayerSession, resetPlayerSession } from "../instances";
+import { getPlayerSession } from "../instances";
 import { EndGameRoom } from "../rooms/endGame";
 import { GameOverRoom } from "../rooms/gameOver";
 
@@ -89,7 +89,6 @@ export class KingCharacter extends Character implements Examine {
     
             const room: EndGameRoom = new EndGameRoom();
             getPlayerSession().currentRoom = room.alias;
-            resetPlayerSession();
             room.examine();
         } else {
             // Default message in case of loss
@@ -97,12 +96,14 @@ export class KingCharacter extends Character implements Examine {
             
             const room: GameOverRoom = new GameOverRoom();
             getPlayerSession().currentRoom = room.alias;
-            resetPlayerSession();
             room.examine();
         }
 
         return new TextActionResult([
-            `You chose ${RPSChoice[userChoice]}, the king chose ${RPSChoice[computerChoice]}. ${resultMessage}`,
+            `You chose ${RPSChoice[userChoice]}, the king chose ${RPSChoice[computerChoice]}. ${resultMessage},
+            Congratulations on conquering the game! We sincerely appreciate your participation and thank you for playing. 
+            Your dedication and skills have led you to this moment of victory, and we hope you enjoyed the journey as much 
+            as we enjoyed creating it for you. Please vote for us and be a Game Changer.`,
         ]);
     }
     

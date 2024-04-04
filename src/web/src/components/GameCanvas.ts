@@ -80,6 +80,8 @@ export class GameCanvas extends LitElement {
         }
 
         .game {
+            background-color: var(--background-color);
+            color: var(--text-color);
             display: flex;
             grid-template-columns: 1fr;
             grid-template-rows: auto auto 1fr auto;
@@ -87,8 +89,6 @@ export class GameCanvas extends LitElement {
             grid-row-gap: 0px;
             flex-direction: column;
             justify-content: space-between;
-            background-color: var(--background-color);
-            color: var(--text-color);
             max-width: 100%;
             height: 100vh;
         }
@@ -98,14 +98,7 @@ export class GameCanvas extends LitElement {
             padding-right: 5%;
             text-align: center;
         }
-        .header img,
-        .footer img,
-        .content img {
-            max-width: 100%;
-            height: auto;
-        }
         .title {
-            background-color: var(--border-color);
             text-align: center;
             height: 20px;
             width: auto;
@@ -118,14 +111,13 @@ export class GameCanvas extends LitElement {
             width: auto;
             overflow: wrap;
             flex-direction: column;
-            background-color: var(--border-color);
             justify-content: center;
             margin-top: 1em;
         }
 
         .header img {
             max-width: calc(80% - 15%);
-            max-height: 90%;
+            max-height: 80%;
             width: auto;
             height: auto;
             display: block;

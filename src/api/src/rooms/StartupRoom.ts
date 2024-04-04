@@ -27,14 +27,14 @@ export class StartupRoom extends Room {
         return ["map"];
     }
     public images(): string[] {
-        return ["logo"];
+        return ["logo2"];
     }
     public objects(): GameObject[] {
         return [this];
     }
-    public imageright(): string[] {
-        return ["start"];
-    }
+    // public imageright(): string[] {
+    //     return ["start"];
+    // }
 
     public actions(): Action[] {
         return [

@@ -17,6 +17,14 @@ export class GateCharacter extends Character implements Examine {
         super(GatecharacterAlias, ExamineActionAlias);
     }
 
+    public name(): string {
+        return "guard";
+    }
+
+    public examine(): ActionResult | undefined {
+        return new TextActionResult(["The guard wants to speak with you!"]);
+    }
+
     public talk(choiceId?: number | undefined): ActionResult | undefined {
         // If user chooses option 1, the code below will happen.
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -72,14 +80,5 @@ export class GateCharacter extends Character implements Examine {
             );
         }
         return undefined;
-    }
-
-    // Naam van het karakter.
-    public name(): string {
-        return "guard";
-    }
-
-    public examine(): ActionResult | undefined {
-        return new TextActionResult(["The guard wants to speak with you!"]);
     }
 }
