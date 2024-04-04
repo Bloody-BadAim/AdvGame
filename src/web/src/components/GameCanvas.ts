@@ -324,7 +324,7 @@ export class GameCanvas extends LitElement {
             .header,
             .footer,
             .content {
-                padding-left: 10px;
+                padding-left: 30%;
                 padding-right: 10px;
             }
 
