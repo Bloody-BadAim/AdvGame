@@ -4,7 +4,7 @@ import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
-import { getPlayerSession } from "../instances";
+import { getPlayerSession, resetPlayerSession } from "../instances";
 import { GameOverRoom } from "../rooms/gameOver";
 import { ThroneRoom } from "../rooms/throneRoom";
 
@@ -106,6 +106,7 @@ export class RiddlerCharacter extends Character implements Examine {
             const room: GameOverRoom = new GameOverRoom();
 
             getPlayerSession().currentRoom = room.alias;
+            resetPlayerSession();
 
             return room.examine();
         }

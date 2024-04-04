@@ -4,7 +4,7 @@ import { TextActionResult } from "../base/actionResults/TextActionResult";
 import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
-import { getPlayerSession } from "../instances";
+import { getPlayerSession, resetPlayerSession } from "../instances";
 import { EndGameRoom } from "../rooms/endGame";
 import { GameOverRoom } from "../rooms/gameOver";
 
@@ -75,23 +75,29 @@ export class KingCharacter extends Character implements Examine {
         let resultMessage: string;
 
         if (userChoice === computerChoice) {
+            // If it's a tie, display the message and return to the RPS choices prompt
             resultMessage = "It's a tie! Let's play again.";
-        } else if (
-            (userChoice === RPSChoice.Rock && computerChoice === RPSChoice.Scissors) ||
-            (userChoice === RPSChoice.Paper && computerChoice === RPSChoice.Rock) ||
-            (userChoice === RPSChoice.Scissors && computerChoice === RPSChoice.Paper)
-        ) {
+            return new TalkActionResult(this, [resultMessage], [
+                new TalkChoiceAction(RPSChoice.Rock, "Rock"), 
+                new TalkChoiceAction(RPSChoice.Paper, "Paper"),
+                new TalkChoiceAction(RPSChoice.Scissors, "Scissors")
+            ]);
+        } else if ((userChoice === RPSChoice.Rock && computerChoice === RPSChoice.Scissors) || 
+                   (userChoice === RPSChoice.Paper && computerChoice === RPSChoice.Rock) || 
+                   (userChoice === RPSChoice.Scissors && computerChoice === RPSChoice.Paper)) {
             resultMessage = "You win!";
-
+    
             const room: EndGameRoom = new EndGameRoom();
             getPlayerSession().currentRoom = room.alias;
+            resetPlayerSession();
             room.examine();
         } else {
             // Default message in case of loss
             resultMessage = "You lose!";
-
+            
             const room: GameOverRoom = new GameOverRoom();
             getPlayerSession().currentRoom = room.alias;
+            resetPlayerSession();
             room.examine();
         }
 
@@ -99,4 +105,7 @@ export class KingCharacter extends Character implements Examine {
             `You chose ${RPSChoice[userChoice]}, the king chose ${RPSChoice[computerChoice]}. ${resultMessage}`,
         ]);
     }
+    
+    
+    
 }

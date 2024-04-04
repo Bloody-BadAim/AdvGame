@@ -27,7 +27,12 @@ export class RiddleRoom extends Room {
         return ["map7"];
     }
     public imageright(): string[] {
-        return ["riddlerg"];
+        return["riddleG"];
+    }
+
+    public actions(): Action[] {
+        return [ new ExamineAction(), new TalkAction(),new CustomAction("exit", "Exit the game", false)];
+
     }
 
     public objects(): GameObject[] {
