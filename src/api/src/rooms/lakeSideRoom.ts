@@ -27,10 +27,10 @@ export class LakeSideRoom extends Room {
         return ["lakeside"];
     }
     public image(): string[] {
-        return ["map1","lakesideg"];
+        return ["map1"];
     }
     public imageright(): string[] {
-        return["logo"];
+        return["lakesideg"];
     }
     public audio(): string {
         return "assets/audio/rooms/lakeside.mp3";
