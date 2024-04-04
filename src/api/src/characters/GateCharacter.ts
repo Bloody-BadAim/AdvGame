@@ -9,6 +9,7 @@ import { RockItemAlias } from "../items/RockItem";
 import { KeyItemAlias } from "../items/KeyItem";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { RiddleRoom } from "../rooms/riddleRoom";
+import { GameOverRoom } from "../rooms/gameOver";
 
 export const GatecharacterAlias: string = "guard";
 export class GateCharacter extends Character implements Examine {
@@ -28,9 +29,10 @@ export class GateCharacter extends Character implements Examine {
             ]);
         }
         if (choiceId === 2) {
-            return new TalkActionResult(this, ["The guard stopped you and decided to end your life."], [
-                new TalkChoiceAction(3, "Back to menu"),
-            ]);
+            const room: GameOverRoom = new GameOverRoom();
+            getPlayerSession().currentRoom = room.alias;
+            return room.examine();
+            ;
         }
     
         if (choiceId === 3) {

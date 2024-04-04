@@ -18,7 +18,8 @@ export class BackDoorRoom extends Room{
     }
     // examine function with text.
     public examine(): ActionResult | undefined{
-        return new TextActionResult(["This gate will lead you to the castle"]);
+        return new TextActionResult([`Terrified, you sprint away from the crazed knight, whose sole intent appears to be your demise. 
+        Frantically, you seek an alternate entrance to the grand castle, hoping for safety within its walls.`]);
     }
     // Name of the room.
     public name(): string {
