@@ -45,7 +45,10 @@ export class BackDoorRoom extends Room{
     }
     //The map image. 
     public image(): string[] {
-        return ["map5"];
+        return ["map5","back"];
+    }
+    public imageright(): string[] {
+        return["logo"];
     }
 
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {

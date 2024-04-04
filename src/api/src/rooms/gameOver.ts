@@ -20,6 +20,9 @@ export class GameOverRoom extends Room {
     public constructor() {
         super(GameOverRoomAlias);
     }
+    public imageright(): string[] {
+        return["logo"];
+    }
 
     public name(): string {
         return "Game Over";
@@ -27,6 +30,9 @@ export class GameOverRoom extends Room {
 
     public images(): string[] {
         return ["YouLost"];
+    }
+    public image(): string[] {
+        return ["youdead"];
     }
 
     public actions(): Action[] {

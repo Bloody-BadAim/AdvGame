@@ -36,10 +36,13 @@ export class JungleRoom extends Room {
         return ["jungle"];
     }
     public image(): string[] {
-        return ["map2","loading"];
+        return ["map2","jungleg"];
     }
     public objects(): GameObject[] {
         return [this];
+    }
+    public imageright(): string[] {
+        return["logo"];
     }
     public actions(): Action[] {
         const playerSession: PlayerSession = getPlayerSession();

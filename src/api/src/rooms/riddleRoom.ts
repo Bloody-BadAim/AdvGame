@@ -22,11 +22,6 @@ export class RiddleRoom extends Room {
     public getPointerPosition(): { x: number; y: number; } {
         return { x: 138, y: 76 };
     }
-
-    public image(): string[] {
-        return ['map'];
-    }
-    
     public name(): string {
         return "Riddleroom";
     }
@@ -36,7 +31,10 @@ export class RiddleRoom extends Room {
         
     }
     public image(): string[] {
-        return ["map7"]; 
+        return ["map7","riddlerg"]; 
+    }
+    public imageright(): string[] {
+        return["logo"];
     }
 
     public actions(): Action[] {

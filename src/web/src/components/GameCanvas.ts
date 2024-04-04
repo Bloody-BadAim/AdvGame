@@ -1,6 +1,6 @@
 import { ActionReference, GameObjectReference, GameState } from "@shared/types";
 import { LitElement, TemplateResult, css, html, nothing } from "lit";
-import { customElement } from "lit/decorators.js";
+import { customElement, property } from "lit/decorators.js";
 import { getState, performAction } from "../services/routeService";
 import { gsap } from "gsap";
 import { CustomEase } from "gsap/CustomEase";
@@ -14,6 +14,9 @@ import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { EaselPlugin } from "gsap/EaselPlugin";
 import { PixiPlugin } from "gsap/PixiPlugin";
 import { TextPlugin } from "gsap/TextPlugin";
+import { ifDefined } from "lit/directives/if-defined.js";
+
+import "boxicons";
 
 gsap.registerPlugin(
     Flip,
@@ -33,12 +36,61 @@ gsap.registerPlugin(
 
 @customElement("game-canvas")
 export class GameCanvas extends LitElement {
+    @property({ type: String }) public theme = localStorage.getItem("theme") || "light-mode";
+    @property({ type: String }) public currentAudio: string | undefined;
     public static styles = css`
+        .mode-button {
+            margin-right: 10px;
+            font-size: 16px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .box-icon {
+            color: white;
+            padding: 3px;
+            cursor: pointer;
+            margin-left: 90px;
+        }
+
+        .light-button {
+            background-color: #fff;
+            color: #333;
+        }
+
+        .dark-button {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .light-button[disabled] {
+            border-color: #333;
+            opacity: 0.4;
+        }
+
+        .dark-button[disabled] {
+            border-color: #fff;
+            opacity: 0.4;
+        }
         .footer .button.disabled {
             opacity: 0.5;
             cursor: not-allowed;
             pointer-events: none;
         }
+        :host([theme="light-mode"]) {
+            --background-color: #f0f0f0; /* Default light mode background */
+            --text-color: #000000; /* Default light mode text color */
+            --border-color: 4px solid #000000;
+        }
+
+        :host([theme="dark-mode"]) {
+            --background-color: #000000; /* Dark mode background */
+            --text-color: #ffffff;
+            --border-color: 4px solid #ffffff; /* Dark mode text color */
+        }
+
         .game {
             display: flex;
             grid-template-columns: 1fr;
@@ -47,7 +99,10 @@ export class GameCanvas extends LitElement {
             grid-row-gap: 0px;
             flex-direction: column;
             justify-content: space-between;
+            background-color: var(--background-color);
+            color: var(--text-color);
             height: 100%;
+            width: 100%;
         }
         .title {
             text-align: center;
@@ -74,12 +129,13 @@ export class GameCanvas extends LitElement {
         }
 
         .content {
+            background-color: var(--background-color);
+            color: var(--text-color);
             flex-grow: 1;
             margin-top: 2px;
-            padding: 0 10px;
             overflow: wrap;
-            margin-left: 20px;
             display: inline-block;
+            border-radius: 5px;
         }
 
         .content p {
@@ -90,8 +146,8 @@ export class GameCanvas extends LitElement {
 
         .footer {
             border-radius: 10px 10px 0 0;
-            background-color: #364a7c;
-            border: 1px solid #6b56d2;
+            background: linear-gradient(to right, #f3832c 0%, #01192c 100%);
+            border: 2px solid #f3832c;
             display: flex;
             height: auto;
             width: auto;
@@ -107,8 +163,7 @@ export class GameCanvas extends LitElement {
         }
 
         .footer .button {
-            background-color: #664fd5;
-            border: 1px solid #2b00ff;
+            background: linear-gradient(to bottom, #ea1d4a 0%, #21607d 100%);
             padding: 5px 10px;
             margin: 0 0 10px 10px;
             text-transform: uppercase;
@@ -118,7 +173,7 @@ export class GameCanvas extends LitElement {
         }
 
         .footer .button:hover {
-            background-color: #332c57;
+            background: linear-gradient(to bottom, #21607d 0%, #ea1d4a 100%);
         }
 
         .sidebar {
@@ -127,9 +182,19 @@ export class GameCanvas extends LitElement {
             width: 16%;
             left: 0;
             top: 0;
-            background: #364a7c;
-            border: 5px solid #755fc5;
-            border-radius: 0px 20px 0px 20px;
+            background: linear-gradient(to bottom, #01192c 0%, #f3832c 90%);
+            padding: 4px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+        }
+        .right-sidebar {
+            position: fixed;
+            height: 100%;
+            width: 16%;
+            right: 0;
+            top: 0;
+            background: linear-gradient(to bottom, #f3832c  0%, #01192c 90%);
             padding: 4px;
             word-wrap: break-word;
             overflow-wrap: break-word;
@@ -142,6 +207,19 @@ export class GameCanvas extends LitElement {
             display: block;
             margin: 10px auto;
         }
+        .logo img {
+            max-width: 70%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+        .pilar img {
+            max-height:100%;
+            max-width:100%;
+            height:100%;
+            width:98%;
+            margin: 0px auto;
+        }
 
         .map img {
             max-width: 100%;
@@ -150,12 +228,11 @@ export class GameCanvas extends LitElement {
             height: auto;
             display: block;
             margin: 0 auto;
-            border: 4px solid #755fc5;
-            margin-top: 8px;
+            border: 4px solid #000000;
         }
+        
 
         .map {
-            margin-top: 20px;
             position: relative;
             padding-right: 8px;
         }
@@ -170,7 +247,7 @@ export class GameCanvas extends LitElement {
             transform: translate(-50%, -50%) scale(1);
         }
         @media (max-width: 1300px) {
-            .sidebar {
+            .sidebar,.right-sidebar {
                 width: 20%;
             }
 
@@ -178,9 +255,11 @@ export class GameCanvas extends LitElement {
             .footer,
             .content {
                 padding-left: 20%;
+                padding-right: 20%;
             }
             .title {
                 padding-left: 10%;
+                padding-right: 10%;
             }
 
             .pointer {
@@ -188,7 +267,7 @@ export class GameCanvas extends LitElement {
             }
         }
         @media (max-width: 998px) {
-            .sidebar {
+            .sidebar,.right-sidebar {
                 width: 30%;
             }
 
@@ -196,9 +275,11 @@ export class GameCanvas extends LitElement {
             .footer,
             .content {
                 padding-left: 40%;
+                padding-right: 40%;
             }
             .title {
                 padding-left: 20%;
+                padding-right: 20%;
             }
 
             .pointer {
@@ -207,7 +288,7 @@ export class GameCanvas extends LitElement {
         }
 
         @media (max-width: 480px) {
-            .sidebar {
+            .sidebar,.right-sidebar {
                 width: 40%;
             }
 
@@ -215,9 +296,11 @@ export class GameCanvas extends LitElement {
             .footer,
             .content {
                 padding-left: 40%;
+                padding-right: 40%;
             }
             .title {
                 padding-left: 20%;
+                padding-right: 20%;
             }
 
             .pointer {
@@ -225,10 +308,16 @@ export class GameCanvas extends LitElement {
             }
         }
     `;
+    public constructor() {
+        super();
+        // Apply the theme based on local storage or default value
+        this.applyTheme();
+    }
     private pointerInitialPosition = { x: 0, y: 0 };
     private roomTitle?: string;
     private roomImages?: string[];
     private mapImages?: string[];
+    private rightImages?: string[];
     public contentText?: string[] | undefined;
     private actionButtons?: ActionReference[];
     private gameObjectButtons?: GameObjectReference[];
@@ -258,10 +347,42 @@ export class GameCanvas extends LitElement {
             console.error("Error fetching game state:", error);
         }
     }
+    private applyTheme(): void {
+        this.setAttribute("theme", this.theme);
+    }
 
+    private setLightMode(): void {
+        this.theme = "light-mode";
+        localStorage.setItem("theme", this.theme);
+        this.applyTheme();
+    }
+
+    private setDarkMode(): void {
+        this.theme = "dark-mode";
+        localStorage.setItem("theme", this.theme);
+        this.applyTheme();
+    }
+    
+    private updateAudio(newAudio: string | undefined): void {
+        this.currentAudio = newAudio;
+        const audioElement: HTMLAudioElement | null|undefined = this.shadowRoot?.querySelector("#background-audio");
+        if (audioElement) {
+            if (newAudio) {
+                audioElement.src = newAudio;
+                audioElement.play().catch(error => console.error("Error playing audio:", error));
+            } else {
+                audioElement.pause();
+                audioElement.src = "";
+            }
+        }
+    }
     private updateState(state: GameState): void {
         if (this.gameState?.pointerPosition && state.pointerPosition) {
             this.animatePointerToNewPosition(state.pointerPosition);
+        }
+        const newAudio: any = state.roomAudio;
+        if (newAudio !== this.currentAudio) {
+            this.updateAudio(newAudio);
         }
         //Reset the component
         this.gameState = state;
@@ -269,6 +390,7 @@ export class GameCanvas extends LitElement {
         this.roomTitle = state.roomTitle;
         this.roomImages = state.roomImages;
         this.mapImages = state.mapImages;
+        this.rightImages = state.rightImages;
         this.contentText = state.text;
         this.actionButtons = state.actions;
         this.gameObjectButtons = state.objects;
@@ -416,8 +538,30 @@ export class GameCanvas extends LitElement {
         const pointerPosition: { x: number; y: number } = this.gameState?.pointerPosition || { x: 0, y: 0 };
         return html`
             <div class="game">
+            <audio id="background-audio" loop autoplay>
+                    <source src="${ifDefined(this.currentAudio)}" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
                 <div class="sidebar">
-                    ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/logo.png" />`)}
+                    ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/gamechangers.png" />`)}
+                    <div class="box-icon">
+                        ${this.theme === "dark-mode"
+                            ? html`<box-icon name="sun" @click="${this.setLightMode}"></box-icon>`
+                            : html`<box-icon
+                                  name="sun"
+                                  type="solid"
+                                  @click="${this.setLightMode}"
+                              ></box-icon>`}
+
+                        <!-- Dark Mode Icon -->
+                        ${this.theme === "light-mode"
+                            ? html`<box-icon name="moon" @click="${this.setDarkMode}"></box-icon>`
+                            : html`<box-icon
+                                  name="moon"
+                                  type="solid"
+                                  @click="${this.setDarkMode}"
+                              ></box-icon>`}
+                    </div>
                     <div class="map">
                         ${this.mapImages?.map((url) => html`<img src="/assets/img/rooms/${url}.png" />`)}
                         <svg
@@ -443,8 +587,17 @@ export class GameCanvas extends LitElement {
                             />
                         </svg>
                     </div>
+                   
                 </div>
                 ${this.renderTitle()} ${this.renderHeader()} ${this.renderContent()} ${this.renderFooter()}
+            </div>
+            <div class="right-sidebar">
+                <div class="logo">
+            ${this.rightImages?.map((url) => html`<img src="/assets/img/rooms/${url}.png" />`)}
+            </div>
+            <div class="pilar">
+            ${this.roomImages?.map(() => html`<img src="/assets/img/rooms/pilar2.png" />`)}
+            </div>
             </div>
         `;
     }
