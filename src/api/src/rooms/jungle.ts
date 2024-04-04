@@ -23,13 +23,10 @@ export class JungleRoom extends Room {
     }
     public examine(): ActionResult | undefined {
         return new TextActionResult([
-            `As your journey toward the fortress,
-             a peculiar gleam diverts your path.
-              Hidden among the wilderness, you discover a rock emitting a mysterious, 
-              otherworldly glow. Unlike any mundane stone, its surface is eerily smooth, 
-              and it vibrates with a faint, yet unsettling hum, as if containing a storm within its
-               bounds.The choice you face now is filled with uncertainty. Leave it, and you continue your 
-               journey untouched by its potential peril. This decision is more than a mere fork in the road.`,
+            `As you keep moving towards the fortress, a shining light pulls you off the path. Hidden in the bushes,
+            you find a rock giving off a strange glow. This isn't just any rock; it hums in an odd way, as if it's hiding a secret.
+             Now, you have to make a tough choice. If you leave it behind, you can keep going on your journey without worrying about 
+             what it might bring. This decision is more than just a fork in the road .`,
         ]);
     }
     public images(): string[] {
@@ -71,10 +68,9 @@ export class JungleRoom extends Room {
             console.log(playerSession.inventory);
             
             return new TextActionResult([
-                `The stone in your grasp was heavy,laden with an invisible burden that now rested on your shoulders.
-                 And yet, there was an undeniable urge to claim it, to make it yours. Its gleam and subtle vibrations hinted at
-                  a hidden splendor and arcane might, compelling you to shield it from the world's eyes. So, you tucked it away in your pocket,
-                   a secret gem, imbued with mystery and significance, too precious to expose to the daylight.`
+                `The stone you hold is heavy, carrying a weight that now rests on your shoulders. As you examine the stone,
+                 you feel its rough edges and the warmth it emits. Despite this, you can't shake off the strong desire to claim it,
+                  to make it your own. Its gleam and the slight vibrations it gives off suggest a hidden mystery, enticing you further.`
                 ,
             ]);
             
