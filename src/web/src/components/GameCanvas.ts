@@ -221,7 +221,7 @@ export class GameCanvas extends LitElement {
             bottom: 0;
             left: 0;
             width: 95%;
-            padding-right: 8px;
+            padding-left: 6px;
         }
         .gif img {
             max-width: 100%;
@@ -230,7 +230,6 @@ export class GameCanvas extends LitElement {
             height: auto;
             display: block;
             margin: 0 auto;
-            border: 4px solid #000000;
         }
 
         .logo img {
