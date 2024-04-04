@@ -25,7 +25,7 @@ export class portRoom extends Room {
         return { x: 122, y: 113 };
     }
     public imageright(): string[] {
-        return["logo"];
+        return["knight"];
     }
     //methode die een actie mogelijk maakt en resulteert in een tekst uitkomst
     public examine(): ActionResult | undefined {
@@ -43,7 +43,7 @@ export class portRoom extends Room {
     }
     //methode dat een foto genaamd poort uit de file images retourneert, voor deze kamer
     public image(): string[] {
-        return ["map4","knight"];
+        return ["map4"];
     }
     /*methode die een lijst van 'GameObject'-instansties retourneert die in deze kamer bevinden.
     Het retourneert 'this' wat deze kamer inhoudt*/

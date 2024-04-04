@@ -26,7 +26,7 @@ export class StartupRoom extends Room {
     }
    
     public image(): string[] {
-        return ["map","start"];
+        return ["map"];
     }
     public images(): string[] {
         return ["logo"];
@@ -35,7 +35,7 @@ export class StartupRoom extends Room {
         return [this];
     }
     public imageright(): string[] {
-        return["logo"];
+        return["start"];
     }
 
     public actions(): Action[] {
