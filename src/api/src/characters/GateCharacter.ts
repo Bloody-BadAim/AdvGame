@@ -9,6 +9,7 @@ import { RockItemAlias } from "../items/RockItem";
 import { KeyItemAlias } from "../items/KeyItem";
 import { StartupRoom } from "../rooms/StartupRoom";
 import { RiddleRoom } from "../rooms/riddleRoom";
+import { GameOverRoom } from "../rooms/gameOver";
 
 export const GatecharacterAlias: string = "guard";
 export class GateCharacter extends Character implements Examine {
@@ -28,9 +29,11 @@ export class GateCharacter extends Character implements Examine {
             ]);
         }
         if (choiceId === 2) {
-            return new TalkActionResult(this, ["The guard stopped you and decided to end your life."], [
-                new TalkChoiceAction(3, "Back to menu"),
-            ]);
+            const room: GameOverRoom = new GameOverRoom();
+            getPlayerSession().currentRoom = room.alias;
+            return new TextActionResult ([`t appears you're missing the essential key to open this. Instead, use the stone to unlock the door. 
+            Upon attempting to unlock it, the guard stopped you, who ended your life with a swift swing of his sword.`]);
+            ;
         }
     
         if (choiceId === 3) {

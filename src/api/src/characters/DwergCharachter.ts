@@ -5,7 +5,7 @@ import { Examine, ExamineActionAlias } from "../base/actions/ExamineAction";
 import { TalkChoiceAction } from "../base/actions/TalkAction";
 import { Character } from "../base/gameObjects/Character";
 import { getPlayerSession } from "../instances";
-import {  KeyItem, KeyItemAlias } from "../items/KeyItem";
+import { KeyItemAlias } from "../items/KeyItem";
 import { PlayerSession } from "../types";
 import { portRoom } from "../rooms/portRoom";
 
@@ -51,7 +51,7 @@ export class DwergCharacter extends Character implements Examine {
             return new TalkActionResult(
                 this,
                 ["the key you received may be used for a gate in the future, keep it safe!"],
-                [new TalkChoiceAction(4, "next room")]
+                [new TalkChoiceAction(4, "venture further")]
             );
         }
         if (choiceId === 4) {
