@@ -27,7 +27,7 @@ export class BackDoorRoom extends Room{
      // The background image.
     public images(): string[] {
         return [
-            "BackDoor",
+            "backdoorN",
         ];
     }
     public actions(): Action[] {
