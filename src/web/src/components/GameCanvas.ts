@@ -317,14 +317,17 @@ export class GameCanvas extends LitElement {
             }
         }
         @media only screen and (max-width: 768px) {
-            .right-sidebar,.sidebar {
+            .right-sidebar {
                 display: none;
+            }
+            .sidebar{
+                width:20%;
             }
 
             .header,
             .footer,
             .content {
-                padding-left: 30%;
+                padding-left: 20%;
                 padding-right: 10px;
             }
 
@@ -342,8 +345,11 @@ export class GameCanvas extends LitElement {
             .header,
             .footer,
             .content {
-                padding-left: 5px;
+                padding-left: 20%;
                 padding-right: 5px;
+            }
+            h3{
+                display:none;
             }
 
             .footer .button {
