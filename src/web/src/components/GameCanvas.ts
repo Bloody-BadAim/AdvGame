@@ -317,7 +317,7 @@ export class GameCanvas extends LitElement {
             }
         }
         @media only screen and (max-width: 768px) {
-            .right-sidebar {
+            .right-sidebar,.sidebar {
                 display: none;
             }
 
