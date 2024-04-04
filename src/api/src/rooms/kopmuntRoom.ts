@@ -26,7 +26,7 @@ export class kopmuntRoom extends Room {
         return { x: 122, y: 113 };
     }
     public imageright(): string[] {
-        return["knight"];
+        return["gateG"];
     }
     //methode die een actie mogelijk maakt en resulteert in een tekst uitkomst
     public examine(): ActionResult | undefined {
