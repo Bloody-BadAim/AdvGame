@@ -1,6 +1,6 @@
 # Feedback eindproduct
 
-In de laatste week van dit blok hebben wij als groep afgesproken om nog één keer feedback te vragen over ons eindproduct om dit nog eventueel te kunnen verbeteren. Na feedback ontvangen te hebben van Rob Kiebert werd ons erop gewezen dat het belangrijk is om niet alleen het eindresultaat te presenteren maar ook het proces. Dit hebben wij dus exact uitgevoerd. Wij zijn langs meerdere studenten gegaan en hebben gevraagd of zij kritisch konden zijn over een kamer in ons spel. Wij hebben feedback gevraagd aan twee SE-studenten, één BIM-student en aan onze student-mentor. De deelnemers hebben allemaal de onderstaande kamer bekeken:  
+In de laatste week van dit blok hebben wij als groep afgesproken om nog één keer feedback te vragen over ons eindproduct om dit nog eventueel te kunnen verbeteren. Na feedback ontvangen te hebben van Rob Kiebert werd ons erop gewezen dat het belangrijk is om niet alleen het eindresultaat te presenteren maar ook het proces. Dit hebben wij dus exact uitgevoerd. Wij zijn langs meerdere studenten gegaan en hebben gevraagd of zij kritisch konden zijn over een kamer in ons spel. Wij hebben feedback gevraagd aan twee SE-studenten, één BIM-student en aan onze student-mentor. De deelnemers hebben allemaal de onderstaande kamer bekeken:  https://gitlab.fdmci.hva.nl/propedeuse-hbo-ict/onderwijs/2023-2024/out-b-se-bim/blok-3/tootoociipee31/-/blob/main/docs/Documents/image.png
 
 ## Feedback Aariz (SE):
 - De pagina is te vol, wat hoofdpijn kan veroorzaken.
