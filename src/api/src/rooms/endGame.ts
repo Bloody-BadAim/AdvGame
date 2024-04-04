@@ -35,6 +35,9 @@ export class EndGameRoom extends Room {
     public imageright(): string[] {
         return ["dwarf"];
     }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
+    }
 
     public actions(): Action[] {
         return [

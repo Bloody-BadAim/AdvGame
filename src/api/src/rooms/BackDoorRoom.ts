@@ -41,6 +41,9 @@ export class BackDoorRoom extends Room {
     public getPointerPosition(): { x: number; y: number } {
         return { x: 161, y: 105 };
     }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
+    }
     //The map image.
     public image(): string[] {
         return ["map5"];

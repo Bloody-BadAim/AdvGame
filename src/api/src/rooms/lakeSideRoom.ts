@@ -49,7 +49,7 @@ export class LakeSideRoom extends Room {
         return [
             new ExamineAction(),
             new CustomAction("swim", "Swim", false),
-            new CustomAction("nextroom", "Venture furthur", false),
+            new CustomAction("nextroom", "Venture further", false),
         ];
     }
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {

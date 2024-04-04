@@ -37,6 +37,9 @@ export class GameOverRoom extends Room {
     public actions(): Action[] {
         return [new CustomAction("exit", "Exit the game", false)];
     }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
+    }
 
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
         if (alias === "exit") {

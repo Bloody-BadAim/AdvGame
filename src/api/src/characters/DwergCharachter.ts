@@ -29,7 +29,7 @@ export class DwergCharacter extends Character implements Examine {
                      mysterious stone, ready to face whatever comes from this decision as you
                       continue on your journey.`,
                 ],
-                [new TalkChoiceAction(5, "next room")]
+                [new TalkChoiceAction(5, "Venture further")]
             );
         }
         if (choiceId === 2) {

@@ -41,6 +41,9 @@ export class RiddleRoom extends Room {
     public objects(): GameObject[] {
         return [this, new RiddleBookItem(), new RiddlePaperItem(), new RiddlerCharacter()];
     }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
+    }
     public examine(): ActionResult | undefined {
         return new TextActionResult([
             "The castle's rear entrance leads straight into the chamber of the infamous Riddler. Within, darkness envelops the space, with books and papers strewn about. Candles cast a flickering glow, and at the room's center, the Riddler sits behind his desk.",

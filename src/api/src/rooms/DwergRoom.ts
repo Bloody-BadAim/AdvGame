@@ -21,6 +21,9 @@ export class DwergRoom extends Room {
             "After pocketing the stone, you wander through the wilderness, navigating its many paths. Suddenly, you come across a small figure who introduces himself as the Dwarf of entrence. He calls out to you, capturing your attention.",
         ]);
     }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
+    }
 
     public name(): string {
         //name of the room in the top

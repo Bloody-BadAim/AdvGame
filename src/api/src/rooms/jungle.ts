@@ -38,6 +38,9 @@ export class JungleRoom extends Room {
     public objects(): GameObject[] {
         return [this];
     }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
+    }
     public imageright(): string[] {
         return ["jungleg"];
     }

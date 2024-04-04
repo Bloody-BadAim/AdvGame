@@ -34,7 +34,7 @@ export class kopmuntRoom extends Room {
             `The knight welcomes you to your castle, but before you can enter, 
        he asks for you to choose a side on his coin.
        The coin glows under the moonlight, and you feel a pressing urge to make a choice immediately.
-       THe tosses it into the air. 
+       He tosses it into the air. 
        As it spins, he asks you to choose which side of the coin you want it to land on.`,
         ]);
     }
@@ -45,6 +45,9 @@ export class kopmuntRoom extends Room {
     //methode die een foto genaamd map uit de file images retourneert, voor deze kamer
     public image(): string[] {
         return ["map4"];
+    }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
     }
     /*methode die een lijst van 'GameObject'-instansties retourneert die in deze kamer bevinden.
     Het retourneert 'this' wat deze kamer inhoudt*/

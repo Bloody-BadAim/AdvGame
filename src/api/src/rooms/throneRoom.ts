@@ -42,6 +42,9 @@ export class ThroneRoom extends Room {
     public objects(): GameObject[] {
         return [this, new ThroneBannerItem(), new ThronePaintingItem(), new KingCharacter()];
     }
+    public audio(): string {
+        return "assets/audio/rooms/king.mp3";
+    }
 
     public examine(): ActionResult | undefined {
         return new TextActionResult([

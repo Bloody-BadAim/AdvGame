@@ -55,6 +55,9 @@ export class portRoom extends Room {
     public actions(): Action[] {
         return [new ExamineAction(), new CustomAction("kop-munt", "talk to Knight", false)];
     }
+    public audio(): string {
+        return "assets/audio/rooms/lakeside.mp3";
+    }
     /* methode die een aangepaste actie mogelijk maakt op basis van de gegeven alias
     verwacht een alias en een lijst met GameObject */
     public custom(alias: string, _gameObjects: GameObject[] | undefined): ActionResult | undefined {
