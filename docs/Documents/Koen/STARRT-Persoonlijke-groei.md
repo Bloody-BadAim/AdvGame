@@ -14,4 +14,4 @@ Als resultaat van deze acties ben ik dit blok mensgerichter geworden. Ik ben min
 Dit leerdoel heeft mij geleerd hoe belangrijk het is om zowel taakgericht als mensgericht te zijn in een teamomgeving. Door vriendelijker te zijn en minder de touwtjes in handen te nemen, ontstaat er een kans voor mijn teamgenoten om nieuwe ideeën op tafel te brengen. Dit zorgt ook voor een gevoel van vertrouwen binnen het team.
 
 ## Transfer:
-Ik zal deze ervaring meenemen naar toekomstige projecten, waaronder het volgende blok, waarbij ik mijn focus zal blijven leggen op mensgericht leiderschap en het opbouwen van een positieve teamcultuur.
+Ik zal deze ervaring meenemen naar toekomstige projecten, waaronder het volgende blok, waarbij ik mijn focus zal blijven leggen op mensgericht leiderschap en het opbouwen van een positieve teamcultuur. Voor mijn gevoel ben ik wel nog meer aan de "taakgerichte" kant aangezien dit bij mij past. Echter heb ik nu wel het gevoel dat ik fijner ben geworden voor mijn teamleden om mee samen te werken.
