@@ -1,12 +1,12 @@
-Situatie
+**Situatie**
 <br>
 Bij de ontwikkeling van het spel hebben we verschillende features geïmplementeerd om de gebruikerservaring te verbeteren, waaronder dark en light mode, geluidsveranderingen, interactieve elementen, en een dynamisch verhaal.
 
-Taak 
+**Taak** 
 <br>
 Het was onze taak om een spel te creëren dat niet alleen uitdagend en engaging is, maar ook visueel aantrekkelijk en gebruiksvriendelijk.
 
-Actie
+**Actie**
 <br>
 Geïmplementeerde Features:
 <br>
@@ -21,11 +21,11 @@ Ontvangen Feedback:
 Positieve feedback op de bovengenoemde features.
 Aanbevelingen voor verbetering op het gebied van tekststructuur, lengte van de tekst, en de focus van het spel.
 
-Resultaat
+**Resultaat**
 <br>
 De feedback wijst op een algemeen positieve ontvangst van de game, met specifieke lof voor de interactieve elementen, de audiovisuele presentatie, en de gameplay. Er zijn echter ook waardevolle suggesties voor verbetering ontvangen.
 
-Reflectie
+**Reflectie**
 <br>
 Positief: 
 <br>
