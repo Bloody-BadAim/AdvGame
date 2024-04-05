@@ -2,7 +2,8 @@ Situatie
 
 Bij de ontwikkeling van het spel hebben we verschillende features geïmplementeerd om de gebruikerservaring te verbeteren, waaronder dark en light mode, geluidsveranderingen, interactieve elementen, en een dynamisch verhaal.
 
-Taak
+Taak 
+<br>
 Het was onze taak om een spel te creëren dat niet alleen uitdagend en engaging is, maar ook visueel aantrekkelijk en gebruiksvriendelijk.
 
 Actie
