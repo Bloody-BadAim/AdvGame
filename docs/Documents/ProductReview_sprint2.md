@@ -5,6 +5,7 @@ Bij de ontwikkeling van het spel hebben we verschillende functies geïmplementee
 **Taak** 
 <br>
 Onze taak was het creëren van een spel dat zowel uitdagend als visueel aantrekkelijk voor de gebruiker was. Het spel moest verder ook nog eens een boeiend verhaallijn hebben, gebruiksvriendelijk zijn en succesvol gelanceerd zijn.
+
 **Actie**
 <br>
 Geïmplementeerde Features:
