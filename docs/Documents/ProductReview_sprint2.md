@@ -4,7 +4,7 @@ Bij de ontwikkeling van het spel hebben we verschillende features geïmplementee
 
 **Taak** 
 <br>
-Onze opdracht was om een spel te ontwikkelen dat uitdagend en boeiend is, maar tegelijkertijd visueel aantrekkelijk en gebruiksvriendelijk, en dat succesvol gelanceerd is.
+Onze taak was een spel te creëren dat zowel uitdagend en boeiend als visueel aantrekkelijk en gebruiksvriendelijk is, en dat succesvol gelanceerd is.
 
 **Actie**
 <br>
