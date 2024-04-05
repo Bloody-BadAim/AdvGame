@@ -48,7 +48,7 @@
 
 - Ik wil mijn werk en tijdindeling verbeteren door te werken volgens een opgestelde planning.
 
-**Meetbaar: **
+**Meetbaar:**
 
 - Ik kan mijn vooruitgang meten door mijn dagelijkse taken en doelen te vergelijken met de planning die ik heb opgesteld. Ik wil bijhouden hoe goed ik erin slaag om mijn taken/doelen volgens de planning te volgen.
 
@@ -56,10 +56,10 @@
 
 - Het is belangrijk voor mij om mijn werk en tijdindeling te verbeteren zodat ik goed gebruik kan maken van mijn tijd. Door volgens een planning te werken, staat mijn tijdindeling op papier en kan ik zelf bepalen hoeveel ik per dag ga doen en wanneer.
 
-**Relevant: **
+**Relevant:**
 
 - Volgens een planning werken is erg belangrijk in de ICT wereld. Door dit te doen blijft alles duidelijk voor jezelf en raak je niet in de war. Ook vermindert het stress.
 
-**Tijdgebonden: **
+**Tijdgebonden:**
 
 - Ik wil binnen sprint 0 van blok 4, een planning maken en mij hier goed aan houden. Aan het eind van de sprint kan ik dan mijn ervaring vergelijken met sprint zonder planning.
