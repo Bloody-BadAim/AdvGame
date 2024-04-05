@@ -40,7 +40,7 @@
     - Ik ga zorgvuldiger via een planning werken. Ik ga niet midden in mijn actie stoppen, om even snel een andere actie af te     maken. Als ik dat de hele tijd ga doen ben ik uiteindelijk met veel acties tegelijk bezig.
 
 
-** SMART leerdoel:**
+**SMART leerdoel:**
 
 - Ik wil volgens een planning werken.
 
@@ -52,7 +52,7 @@
 
 - Ik kan mijn vooruitgang meten door mijn dagelijkse taken en doelen te vergelijken met de planning die ik heb opgesteld. Ik wil bijhouden hoe goed ik erin slaag om mijn taken/doelen volgens de planning te volgen.
 
-**Acceptabel: **
+**Acceptabel:**
 
 - Het is belangrijk voor mij om mijn werk en tijdindeling te verbeteren zodat ik goed gebruik kan maken van mijn tijd. Door volgens een planning te werken, staat mijn tijdindeling op papier en kan ik zelf bepalen hoeveel ik per dag ga doen en wanneer.
 
