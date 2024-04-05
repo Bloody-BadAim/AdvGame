@@ -16,10 +16,6 @@ Maakte knoppen interactief met hover-effecten en hebben GIF's toegevoegd om een 
 Schreven een pakkende verhaallijn met meerdere routes die naar hetzelfe einde leidde.
 Creëerde een responsief design met aantrekkelijke interface, graphics, en animaties.
 
-Ontvangen Feedback:
-<br>
-Positieve feedback op de bovengenoemde features.
-Aanbevelingen voor verbetering op het gebied van tekststructuur, lengte van de tekst, en de focus van het spel.
 
 **Resultaat**
 <br>
