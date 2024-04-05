@@ -1,10 +1,10 @@
 **Situatie**
 <br>
-Bij de ontwikkeling van het spel hebben we verschillende features geïmplementeerd om de gebruikerservaring te verbeteren, waaronder dark en light mode, geluidsveranderingen, interactieve elementen, en een dynamisch verhaal.
+Bij de ontwikkeling van het spel hebben we verschillende features geïmplementeerd om de gebruikerservaring te verbeteren, waaronder dark en light mode, geluidsveranderingen, interactieve elementen, en een dynamisch verhaal
 
 **Taak** 
 <br>
-Het was onze taak om een spel te creëren dat niet alleen uitdagend en engaging is, maar ook visueel aantrekkelijk en gebruiksvriendelijk.
+Onze opdracht was om een spel te ontwikkelen dat uitdagend en boeiend is, maar tegelijkertijd visueel aantrekkelijk en gebruiksvriendelijk, en dat succesvol gelanceerd is.
 
 **Actie**
 <br>
