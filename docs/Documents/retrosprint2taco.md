@@ -40,11 +40,11 @@
     - Ik ga zorgvuldiger via een planning werken. Ik ga niet midden in mijn actie stoppen, om even snel een andere actie af te     maken. Als ik dat de hele tijd ga doen ben ik uiteindelijk met veel acties tegelijk bezig.
 
 
-**SMART leerdoel:**
+** SMART leerdoel:**
 
 - Ik wil volgens een planning werken.
 
-**Specifiek: **
+**Specifiek:** 
 
 - Ik wil mijn werk en tijdindeling verbeteren door te werken volgens een opgestelde planning.
 
